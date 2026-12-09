@@ -1,0 +1,47 @@
+.project-page {
+  min-height: 100svh;
+  padding: clamp(2rem, 5vw, 4.5rem) var(--project-gutter);
+  background-color: var(--color-black);
+}
+
+.project-page__back-link {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--color-light-blue);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.project-page__back-link:hover {
+  color: var(--color-purple);
+}
+
+.project-page__back-link:focus-visible {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 6px;
+}
+
+.project-page__header {
+  margin-top: clamp(3rem, 8vw, 7rem);
+}
+
+.project-page__title {
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(2.25rem, 5vw, 5rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.project-page__content {
+  margin-top: 2rem;
+  color: var(--color-light-blue);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.project-page__placeholder {
+  max-width: 40rem;
+}

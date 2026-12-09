@@ -1,5 +1,5 @@
 .education-wrapper {
-  --education-horizontal-padding: 140px;
+  --education-horizontal-padding: var(--home-gutter);
   --education-card-width: min(28rem, 88vw);
 
   background-color: var(--color-white);
@@ -46,24 +46,16 @@
   inline-size: 100%;
   min-inline-size: 0;
   padding: var(--indent-m);
-  border-radius: 20px;
+  border-radius: var(--card-radius);
 }
 
 .education-wrapper__card--light {
   background-color: var(--color-light-blue);
+  color: var(--color-dark-blue);
 }
 
 .education-wrapper__card--dark {
   background-color: var(--color-dark-blue);
-}
-
-.education-wrapper__card--light,
-.education-wrapper__card--light :where(*) {
-  color: var(--color-dark-blue);
-}
-
-.education-wrapper__card--dark,
-.education-wrapper__card--dark :where(*) {
   color: var(--color-white);
 }
 
@@ -95,40 +87,22 @@
 
 @media (max-width: 1024px) {
   .education-wrapper__canvas {
-    padding: 0px 0px 0px 105px;
-  }
-  .education-wrapper {
-    --education-horizontal-padding: 105px;
+    padding: 0 0 0 var(--education-horizontal-padding);
   }
 
   .education-wrapper__header {
     margin-block-end: var(--indent-l);
-    padding: 0px 0px 0px 105px;
-  }
-
-  .education-wrapper__steps {
-    gap: var(--indent-m);
-  }
-
-  .education-wrapper__card {
-    gap: var(--indent-m);
-    padding: var(--indent-m);
-    border-radius: 20px;
+    padding: 0 0 0 var(--education-horizontal-padding);
   }
 }
 
 @media (max-width: 768px) {
-  .education-wrapper__canvas {
-    padding: 0px 0px 0px 70px;
-  }
-
   .education-wrapper {
     --education-card-width: min(20rem, 88vw);
   }
 
   .education-wrapper__header {
     margin-block-end: var(--indent-m);
-    padding: 0px 0px 0px 70px;
   }
 
   .education-wrapper__steps {
@@ -138,31 +112,5 @@
   .education-wrapper__card {
     gap: var(--indent-s);
     padding: var(--indent-s);
-    border-radius: 10px;
-  }
-}
-
-@media (max-width: 360px) {
-  .education-wrapper__canvas {
-    padding: 0px 0px 0px 35px;
-  }
-
-  .education-wrapper {
-    --education-card-width: min(20rem, 88vw);
-  }
-
-  .education-wrapper__header {
-    margin-block-end: var(--indent-s);
-    padding: 0px 0px 0px 35px;
-  }
-
-  .education-wrapper__steps {
-    gap: var(--indent-s);
-  }
-
-  .education-wrapper__card {
-    gap: var(--indent-s);
-    padding: var(--indent-s);
-    border-radius: 10px;
   }
 }

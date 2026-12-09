@@ -1,0 +1,47 @@
+export type ProjectMetadata = {
+  readonly title: string;
+  readonly path: `/projects/${string}`;
+  readonly year: number;
+  readonly isDateApproximate: boolean;
+  readonly description: string;
+};
+
+export const PROJECTS = {
+  'nebons-007': {
+    title: 'Проект «Nebons.007»',
+    path: '/projects/nebons-007',
+    year: 2024,
+    isDateApproximate: false,
+    description: 'Ребрендинг компании Nebons.007 и редизайн интерфейса — проект Екатерины Постой.',
+  },
+  brrro: {
+    title: 'Проект «BRRRO»',
+    path: '/projects/brrro',
+    year: 2024,
+    isDateApproximate: true,
+    description: 'Проект «BRRRO» в портфолио Екатерины Постой. Подробное описание готовится.',
+  },
+  logobook: {
+    title: 'Проект «Логобук»',
+    path: '/projects/logobook',
+    year: 2025,
+    isDateApproximate: true,
+    description: 'Проект «Логобук» в портфолио Екатерины Постой. Подробное описание готовится.',
+  },
+  brandbook: {
+    title: 'Проект «Брендбук»',
+    path: '/projects/brandbook',
+    year: 2025,
+    isDateApproximate: true,
+    description: 'Проект «Брендбук» в портфолио Екатерины Постой. Подробное описание готовится.',
+  },
+  logopediya: {
+    title: 'Проект «ЛОГОПЕДиЯ»',
+    path: '/projects/logopediya',
+    year: 2026,
+    isDateApproximate: false,
+    description: 'Айдентика, брендбук и веб-сайт образовательной студии «ЛОГОПЕДиЯ» — проект Екатерины Постой.',
+  },
+} as const satisfies Record<string, ProjectMetadata>;
+
+export type ProjectId = keyof typeof PROJECTS;

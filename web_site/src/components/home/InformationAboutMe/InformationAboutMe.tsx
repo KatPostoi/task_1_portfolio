@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import ProfilePicture from '../../../assets/images/profile_picture.png';
 import { ProfileImageModal } from './ProfileImageModal';
 import './information-about-me.css';
@@ -8,15 +8,6 @@ const PROFILE_PICTURE_ALT = 'Портрет Екатерины Постой';
 export const InformationAboutMe = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const imageTriggerRef = useRef<HTMLButtonElement>(null);
-  const wasModalOpenRef = useRef(false);
-
-  useEffect(() => {
-    if (wasModalOpenRef.current && !isModalOpen) {
-      imageTriggerRef.current?.focus();
-    }
-
-    wasModalOpenRef.current = isModalOpen;
-  }, [isModalOpen]);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -27,8 +18,8 @@ export const InformationAboutMe = () => {
   };
 
   return (
-    <div className="information-about-me">
-      <h2 className="text-cell text-block__xl">
+    <section className="information-about-me" aria-labelledby="profile-title">
+      <h1 className="text-cell text-block__xl" id="profile-title">
         <span className="title-part1">
           Екатерина <br />
           Постой – <br />
@@ -38,7 +29,7 @@ export const InformationAboutMe = () => {
           with <br />
           an artistic background
         </span>
-      </h2>
+      </h1>
       <button
         aria-label="Открыть фото профиля Екатерины Постой"
         className="text-cell img-cell"
@@ -48,10 +39,10 @@ export const InformationAboutMe = () => {
       >
         <img src={ProfilePicture} alt={PROFILE_PICTURE_ALT} />
       </button>
-      <h2 className="text-cell text-block__l">
+      <p className="text-cell text-block__l">
         Разрабатываю лендинги, корпоративные <br />
         сайты, а также айдентику
-      </h2>
+      </p>
       <a
         className="bottom text-cell text-block__s"
         href="https://t.me/Kat_postoi"
@@ -68,14 +59,15 @@ export const InformationAboutMe = () => {
       >
         Behance @Ekaterina_Postoi
       </a>
-      <h2 className="text-cell text-block__s">katpostoy@gmail.com</h2>
-      <h2 className="text-cell text-block__s">2018-2026</h2>
+      <a className="bottom text-cell text-block__s" href="mailto:katpostoy@gmail.com">katpostoy@gmail.com</a>
+      <p className="text-cell text-block__s"><time dateTime="2018">2018</time>-<time dateTime="2026">2026</time></p>
       <ProfileImageModal
         alt={PROFILE_PICTURE_ALT}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
+        returnFocusRef={imageTriggerRef}
         src={ProfilePicture}
       />
-    </div>
+    </section>
   );
 };

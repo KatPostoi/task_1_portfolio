@@ -1,0 +1,44 @@
+:root {
+  --color-white: #ffffff;
+  --color-purple: #909fcd;
+  --color-light-blue: #cdd8e5;
+  --color-dark-blue: #223e5c;
+  --color-black: #0e0d0d;
+  --indent-s: 10px;
+  --indent-m: 30px;
+  --indent-l: 40px;
+  --indent-xl: 70px;
+  --font-family-body: 'Roboto', sans-serif;
+  --font-size-s: 24px;
+  --font-size-m: 36px;
+  --font-size-l: 48px;
+  --font-size-xl: 64px;
+  --home-gutter: 140px;
+  --project-gutter: clamp(1.5rem, 8vw, 8.75rem);
+  --home-section-gap: 140px;
+  --card-radius: 20px;
+  --z-floating: 20;
+  --z-modal: 30;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --font-size-m: 28px;
+    --font-size-l: 42px;
+    --font-size-xl: 56px;
+    --home-gutter: 105px;
+    --home-section-gap: 105px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-s: clamp(16px, calc(13.142857px + 0.892857vw), 20px);
+    --font-size-m: clamp(24px, calc(22.571429px + 0.446429vw), 26px);
+    --font-size-l: clamp(32px, calc(27.714286px + 1.339286vw), 38px);
+    --font-size-xl: clamp(36px, calc(24.571429px + 3.571429vw), 52px);
+    --home-gutter: clamp(24px, 5vw, 32px);
+    --home-section-gap: 70px;
+    --card-radius: 10px;
+  }
+}

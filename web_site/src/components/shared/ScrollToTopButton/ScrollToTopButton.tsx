@@ -7,7 +7,7 @@ const getScrollButtonVisibility = () => window.scrollY > SCROLL_THRESHOLD;
 
 const getScrollBehavior = (): ScrollBehavior => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return 'auto';
+    return 'instant';
   }
 
   return 'smooth';
@@ -20,15 +20,7 @@ export const ScrollToTopButton = () => {
     let frameId = 0;
 
     const syncVisibility = () => {
-      const nextIsVisible = getScrollButtonVisibility();
-
-      setIsVisible((currentIsVisible) => {
-        if (currentIsVisible === nextIsVisible) {
-          return currentIsVisible;
-        }
-
-        return nextIsVisible;
-      });
+      setIsVisible(getScrollButtonVisibility());
     };
 
     const handleScroll = () => {

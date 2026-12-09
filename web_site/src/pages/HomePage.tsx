@@ -9,7 +9,9 @@ import { ScrollToTopButton } from '../components/shared/ScrollToTopButton';
 
 export const HomePage = () => {
   return (
-    <div className="HomePage roboto">
+    <div>
+      <title>Екатерина Постой — UX/UI дизайнер</title>
+      <meta name="description" content="Портфолио Екатерины Постой: UX/UI-дизайн, сайты и айдентика. Образование, навыки и избранные проекты." />
       <MainWrapper>
         <InformationAboutMe />
         <EducationWrapper />

@@ -1,15 +1,18 @@
 .profile-image-modal {
+  --profile-modal-padding: 24px;
+  --profile-modal-duration: 220ms;
+
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: var(--profile-modal-padding);
   background-color: rgba(14, 13, 13, 0.3);
   backdrop-filter: blur(14px);
   opacity: 0;
-  transition: opacity 220ms ease;
+  transition: opacity var(--profile-modal-duration) ease;
 }
 
 .profile-image-modal--visible {
@@ -20,25 +23,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
   transform: scale(0.94);
-  transition: transform 220ms ease;
+  transition: transform var(--profile-modal-duration) ease;
 }
 
 .profile-image-modal--visible .profile-image-modal__dialog {
-  transform: scale(1.5);
+  transform: scale(1);
 }
 
 .profile-image-modal__image-button {
-  width: clamp(320px, 55vw, 640px);
-  max-width: calc(100vw - 48px);
-  max-height: calc(100vh - 48px);
+  width: min(960px, calc(100vw - var(--profile-modal-padding) * 2));
+  max-width: 100%;
   padding: 0;
   border: none;
   background: none;
   color: inherit;
   cursor: zoom-out;
   appearance: none;
-  -webkit-appearance: none;
   line-height: 0;
 }
 
@@ -51,24 +54,14 @@
 .profile-image-modal__image {
   display: block;
   width: 100%;
-  max-width: 100%;
-  max-height: calc(100vh - 48px);
+  max-height: calc(100svh - var(--profile-modal-padding) * 2);
   height: auto;
   object-fit: contain;
 }
 
 @media (max-width: 768px) {
   .profile-image-modal {
-    padding: 16px;
-  }
-
-  .profile-image-modal__image-button {
-    max-width: calc(100vw - 32px);
-    max-height: calc(100vh - 32px);
-  }
-
-  .profile-image-modal__image {
-    max-height: calc(100vh - 32px);
+    --profile-modal-padding: 16px;
   }
 }
 
@@ -78,8 +71,7 @@
     transition: none;
   }
 
-  .profile-image-modal__dialog,
-  .profile-image-modal--visible .profile-image-modal__dialog {
+  .profile-image-modal__dialog {
     transform: none;
   }
 }

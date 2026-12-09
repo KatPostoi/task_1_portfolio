@@ -1,7 +1,10 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type FocusEvent } from 'react';
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const NATIVE_SCROLL_BREAKPOINT = 768;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const FOCUS_MARGIN = 8;
+const NATIVE_SCROLL_CLASS = 'scroll-driven-horizontal-section--native-scroll';
 
 export type ScrollDrivenHorizontalSectionHeightMode = 'viewport' | 'content';
 export type ScrollDrivenHorizontalSectionMobileScrollMode = 'driven' | 'native';
@@ -20,88 +23,112 @@ export const useScrollDrivenHorizontalSection = ({
   const trackRef = useRef<HTMLDivElement>(null);
   const visibleBlockSizeRef = useRef(0);
   const horizontalOverflowRef = useRef(0);
-  const isNativeScrollActiveRef = useRef(false);
   const sectionHeightRef = useRef(0);
+  const appliedOffsetRef = useRef(0);
   const [sectionHeight, setSectionHeight] = useState(0);
-  const [isNativeScrollActive, setIsNativeScrollActive] = useState(false);
+  const [isNativeScrollActive, setIsNativeScrollActive] = useState(() =>
+    window.matchMedia(REDUCED_MOTION_QUERY).matches ||
+    (mobileScrollMode === 'native' && window.innerWidth <= NATIVE_SCROLL_BREAKPOINT),
+  );
+  const isNativeScrollActiveRef = useRef(isNativeScrollActive);
+
+  const revealFocusedElement = useCallback((target: HTMLElement) => {
+    const section = sectionRef.current;
+    const viewport = viewportRef.current;
+
+    if (!section || !viewport || !section.contains(target)) return;
+
+    if (isNativeScrollActiveRef.current) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      return;
+    }
+
+    const overflow = horizontalOverflowRef.current;
+    const range = sectionHeightRef.current - visibleBlockSizeRef.current;
+
+    if (overflow <= 0 || range <= 0) return;
+
+    const bounds = viewport.getBoundingClientRect();
+    const focused = target.getBoundingClientRect();
+    const left = bounds.left + FOCUS_MARGIN;
+    const right = bounds.right - FOCUS_MARGIN;
+    const delta = focused.left < left
+      ? focused.left - left
+      : focused.right > right
+        ? focused.right - right
+        : 0;
+    const verticallyVisible = focused.top >= 0 && focused.bottom <= window.innerHeight;
+
+    if (delta === 0 && verticallyVisible) return;
+
+    const offset = clamp(appliedOffsetRef.current + delta, 0, overflow);
+    const sectionTop = window.scrollY + section.getBoundingClientRect().top;
+
+    window.scrollTo({ top: sectionTop + offset / overflow * range, behavior: 'instant' });
+  }, []);
+
+  const handleFocusCapture = (event: FocusEvent<HTMLElement>) => {
+    revealFocusedElement(event.target);
+  };
 
   const syncTrackOffset = useEffectEvent(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
+    if (!section || !track) return;
 
-    if (!section || !track) {
-      return;
-    }
-
-    if (isNativeScrollActiveRef.current) {
-      track.style.setProperty('--scroll-driven-track-offset', '0px');
-      return;
-    }
-
-    const visibleBlockSize = visibleBlockSizeRef.current;
-    const sectionHeightValue = sectionHeightRef.current;
-    const horizontalOverflow = horizontalOverflowRef.current;
-
-    if (!visibleBlockSize || !sectionHeightValue || horizontalOverflow <= 0) {
-      track.style.setProperty('--scroll-driven-track-offset', '0px');
-      return;
-    }
-
-    const scrollRange = Math.max(sectionHeightValue - visibleBlockSize, 1);
+    const overflow = horizontalOverflowRef.current;
+    const range = sectionHeightRef.current - visibleBlockSizeRef.current;
     const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-    const progress = clamp((window.scrollY - sectionTop) / scrollRange, 0, 1);
-    const offset = horizontalOverflow * progress;
+    const offset = !isNativeScrollActiveRef.current && overflow > 0 && range > 0
+      ? overflow * clamp((window.scrollY - sectionTop) / range, 0, 1)
+      : 0;
 
-    track.style.setProperty('--scroll-driven-track-offset', `${-offset}px`);
+    appliedOffsetRef.current = offset;
+    track.style.setProperty('--scroll-driven-track-offset', String(-offset) + 'px');
   });
 
   const measureLayout = useEffectEvent(() => {
+    const section = sectionRef.current;
     const viewport = viewportRef.current;
     const track = trackRef.current;
+    if (!section || !viewport || !track) return;
 
-    if (!viewport || !track) {
-      return;
-    }
+    const nextIsNative = window.matchMedia(REDUCED_MOTION_QUERY).matches ||
+      (mobileScrollMode === 'native' && window.innerWidth <= NATIVE_SCROLL_BREAKPOINT);
+    const visibleSize = heightMode === 'content' || nextIsNative
+      ? viewport.getBoundingClientRect().height
+      : viewport.clientHeight;
+    const overflow = nextIsNative ? 0 : Math.max(track.scrollWidth - viewport.clientWidth, 0);
+    const nextHeight = visibleSize + overflow;
 
-    const nextIsNativeScrollActive =
-      mobileScrollMode === 'native' && window.innerWidth <= NATIVE_SCROLL_BREAKPOINT;
-    const nextVisibleBlockSize =
-      heightMode === 'content' || nextIsNativeScrollActive
-        ? viewport.getBoundingClientRect().height || viewport.clientHeight
-        : viewport.clientHeight || window.innerHeight;
-    const horizontalOverflow = nextIsNativeScrollActive ? 0 : Math.max(track.scrollWidth - viewport.clientWidth, 0);
-    const nextSectionHeight = nextIsNativeScrollActive
-      ? nextVisibleBlockSize
-      : Math.max(nextVisibleBlockSize + horizontalOverflow, nextVisibleBlockSize);
-
-    visibleBlockSizeRef.current = nextVisibleBlockSize;
-    horizontalOverflowRef.current = horizontalOverflow;
-    isNativeScrollActiveRef.current = nextIsNativeScrollActive;
-    sectionHeightRef.current = nextSectionHeight;
-
-    setIsNativeScrollActive((currentValue) =>
-      currentValue === nextIsNativeScrollActive ? currentValue : nextIsNativeScrollActive,
-    );
-    setSectionHeight((currentHeight) => (currentHeight === nextSectionHeight ? currentHeight : nextSectionHeight));
+    if (!nextIsNative) track.scrollLeft = 0;
+    visibleBlockSizeRef.current = visibleSize;
+    horizontalOverflowRef.current = overflow;
+    sectionHeightRef.current = nextHeight;
+    isNativeScrollActiveRef.current = nextIsNative;
+    setIsNativeScrollActive(nextIsNative);
+    setSectionHeight(nextHeight);
     syncTrackOffset();
+
+    // Wait for the DOM to reflect a mode switch before revealing a focused item.
+    const focused = document.activeElement;
+    if (section.classList.contains(NATIVE_SCROLL_CLASS) === nextIsNative && focused instanceof HTMLElement) {
+      revealFocusedElement(focused);
+    }
   });
 
   useEffect(() => {
     const viewport = viewportRef.current;
     const track = trackRef.current;
-
-    if (!viewport || !track) {
-      return;
-    }
+    if (!viewport || !track) return;
 
     let scrollFrame = 0;
     let measureFrame = 0;
+    let disposed = false;
+    const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 
     const scheduleScrollSync = () => {
-      if (scrollFrame) {
-        return;
-      }
-
+      if (disposed || scrollFrame) return;
       scrollFrame = window.requestAnimationFrame(() => {
         scrollFrame = 0;
         syncTrackOffset();
@@ -109,48 +136,35 @@ export const useScrollDrivenHorizontalSection = ({
     };
 
     const scheduleMeasure = () => {
-      if (measureFrame) {
-        return;
-      }
-
+      if (disposed || measureFrame) return;
       measureFrame = window.requestAnimationFrame(() => {
         measureFrame = 0;
         measureLayout();
       });
     };
 
-    const resizeObserver = new ResizeObserver(() => {
-      scheduleMeasure();
-    });
-
+    const resizeObserver = new ResizeObserver(scheduleMeasure);
     resizeObserver.observe(viewport);
     resizeObserver.observe(track);
-
     window.addEventListener('scroll', scheduleScrollSync, { passive: true });
     window.addEventListener('resize', scheduleMeasure);
+    reducedMotion.addEventListener('change', scheduleMeasure);
     scheduleMeasure();
-
-    const fontsReady = document.fonts?.ready;
-    fontsReady?.then(() => {
-      scheduleMeasure();
-    }).catch(() => undefined);
+    document.fonts.ready.then(scheduleMeasure).catch(() => undefined);
 
     return () => {
-      if (scrollFrame) {
-        window.cancelAnimationFrame(scrollFrame);
-      }
-
-      if (measureFrame) {
-        window.cancelAnimationFrame(measureFrame);
-      }
-
+      disposed = true;
+      window.cancelAnimationFrame(scrollFrame);
+      window.cancelAnimationFrame(measureFrame);
       resizeObserver.disconnect();
       window.removeEventListener('scroll', scheduleScrollSync);
       window.removeEventListener('resize', scheduleMeasure);
+      reducedMotion.removeEventListener('change', scheduleMeasure);
     };
-  }, [measureLayout, syncTrackOffset]);
+  }, [heightMode, mobileScrollMode, isNativeScrollActive]);
 
   return {
+    handleFocusCapture,
     isNativeScrollActive,
     sectionHeight,
     sectionRef,

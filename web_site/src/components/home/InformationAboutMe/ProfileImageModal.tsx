@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import './profile-image-modal.css';
 
@@ -6,88 +6,107 @@ type ProfileImageModalProps = {
   alt: string;
   isOpen: boolean;
   onClose: () => void;
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
   src: string;
 };
 
-const MODAL_TRANSITION_DURATION_MS = 220;
-
-export const ProfileImageModal = ({ alt, isOpen, onClose, src }: ProfileImageModalProps) => {
+export const ProfileImageModal = ({ alt, isOpen, onClose, returnFocusRef, src }: ProfileImageModalProps) => {
   const [isMounted, setIsMounted] = useState(isOpen);
   const [isVisible, setIsVisible] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const imageButtonRef = useRef<HTMLButtonElement>(null);
+  const isPresent = isOpen || isMounted;
+
+  const completeClose = useEffectEvent(() => {
+    if (!isOpen) setIsMounted(false);
+  });
 
   useEffect(() => {
-    let frameId = 0;
-    let timeoutId = 0;
-
     if (isOpen) {
       setIsMounted(true);
-      frameId = window.requestAnimationFrame(() => {
+      const frame = window.requestAnimationFrame(() => {
         setIsVisible(true);
-        imageButtonRef.current?.focus();
+        imageButtonRef.current?.focus({ preventScroll: true });
       });
-
-      return () => {
-        window.cancelAnimationFrame(frameId);
-      };
+      return () => window.cancelAnimationFrame(frame);
     }
 
-    if (!isMounted) {
-      return;
-    }
+    const overlay = overlayRef.current;
+    if (!overlay) return;
 
     setIsVisible(false);
-    timeoutId = window.setTimeout(() => {
-      setIsMounted(false);
-    }, MODAL_TRANSITION_DURATION_MS);
+    const styles = getComputedStyle(overlay);
+    const duration = (parseFloat(styles.transitionDuration) + parseFloat(styles.transitionDelay)) * 1000;
 
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, [isMounted, isOpen]);
-
-  useEffect(() => {
-    if (!isMounted) {
+    if (duration === 0 || parseFloat(styles.opacity) === 0) {
+      completeClose();
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
-    const previousPaddingRight = document.body.style.paddingRight;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+    let timeout = 0;
+    const finish = () => {
+      window.clearTimeout(timeout);
+      overlay.removeEventListener('transitionend', handleTransitionEnd);
+      completeClose();
+    };
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === overlay && event.propertyName === 'opacity') finish();
     };
 
+    overlay.addEventListener('transitionend', handleTransitionEnd);
+    timeout = window.setTimeout(finish, duration + 50);
+    return () => {
+      window.clearTimeout(timeout);
+      overlay.removeEventListener('transitionend', handleTransitionEnd);
+    };
+  }, [isOpen]);
+
+  const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      imageButtonRef.current?.focus({ preventScroll: true });
+    } else if (event.key === 'Escape' && isOpen) {
+      event.preventDefault();
+      onClose();
+    }
+  });
+
+  useEffect(() => {
+    if (!isPresent) return;
+
+    const root = document.getElementById('root');
+    const trigger = returnFocusRef.current;
+    const previousInert = root?.inert ?? false;
+    const previousOverflow = document.body.style.overflow;
+    const previousPadding = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const padding = parseFloat(getComputedStyle(document.body).paddingRight) || 0;
+
+    if (root) root.inert = true;
+    if (scrollbarWidth > 0) document.body.style.paddingRight = String(padding + scrollbarWidth) + 'px';
+    document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      if (root) root.inert = previousInert;
       document.body.style.overflow = previousOverflow;
-      document.body.style.paddingRight = previousPaddingRight;
+      document.body.style.paddingRight = previousPadding;
+      if (trigger?.isConnected && !trigger.closest('[inert]')) trigger.focus({ preventScroll: true });
     };
-  }, [isMounted, onClose]);
+  }, [isPresent, returnFocusRef]);
 
   const handleDialogClick = (event: MouseEvent<HTMLDivElement>) => {
     event.stopPropagation();
   };
 
-  if (!isMounted || typeof document === 'undefined') {
-    return null;
-  }
+  if (!isPresent) return null;
 
   return createPortal(
     <div
-      className={`profile-image-modal${isVisible ? ' profile-image-modal--visible' : ''}`}
+      className={'profile-image-modal' + (isVisible ? ' profile-image-modal--visible' : '')}
       onClick={onClose}
+      ref={overlayRef}
       role="presentation"
     >
       <div

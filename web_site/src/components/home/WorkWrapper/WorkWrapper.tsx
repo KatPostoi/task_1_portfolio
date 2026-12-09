@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { PROJECTS } from '../../../data/projects';
 import backgroundImage from '../../../assets/images/background_3.png';
 import { ScrollDrivenHorizontalSection } from '../../shared/ScrollDrivenHorizontalSection';
 import { WORK_TIMELINE_EVENTS, WORK_TIMELINE_YEARS } from './work-timeline.data';
@@ -69,20 +70,22 @@ export const WorkWrapper = () => {
       </div>
 
       <ol className="work-wrapper__events" aria-label="Selected work timeline">
-        {WORK_TIMELINE_EVENTS.map((event) => (
-          <li className="work-wrapper__event" key={event.id} style={{ '--work-event-x': event.x } as WorkWrapperStyle}>
-            <span className="work-wrapper__event-stem" aria-hidden="true" />
-            <a
-              className="work-wrapper__event-card work-wrapper__event-link"
-              href={event.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={`${event.year}: ${event.description}`}
-            >
-              <p className="work-wrapper__event-description text-block__m">{event.description}</p>
-            </a>
-          </li>
-        ))}
+        {WORK_TIMELINE_EVENTS.map(({ projectId, x }) => {
+          const project = PROJECTS[projectId];
+
+          return (
+            <li className="work-wrapper__event" key={projectId} style={{ '--work-event-x': x } as WorkWrapperStyle}>
+              <span className="work-wrapper__event-stem" aria-hidden="true" />
+              <a
+                className="work-wrapper__event-card work-wrapper__event-link"
+                href={project.path}
+                aria-label={String(project.year) + ': ' + project.title}
+              >
+                <p className="work-wrapper__event-description text-block__m">{project.title}</p>
+              </a>
+            </li>
+          );
+        })}
       </ol>
     </ScrollDrivenHorizontalSection>
   );

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode, WheelEvent } from 'react';
+import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import {
   type ScrollDrivenHorizontalSectionHeightMode,
   type ScrollDrivenHorizontalSectionMobileScrollMode,
@@ -31,38 +31,36 @@ export const ScrollDrivenHorizontalSection = ({
   overlay,
   sectionStyle,
 }: ScrollDrivenHorizontalSectionProps) => {
-  const { isNativeScrollActive, sectionHeight, sectionRef, viewportRef, trackRef } = useScrollDrivenHorizontalSection({
+  const { handleFocusCapture, isNativeScrollActive, sectionHeight, sectionRef, viewportRef, trackRef } = useScrollDrivenHorizontalSection({
     heightMode,
     mobileScrollMode,
   });
 
-  const handleTrackWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (!isNativeScrollActive || event.ctrlKey) {
-      return;
-    }
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || !isNativeScrollActive) return;
 
-    const track = event.currentTarget;
-    const horizontalOverflow = track.scrollWidth - track.clientWidth;
+    const handleWheel = (event: WheelEvent) => {
+      if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
+        Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
 
-    if (horizontalOverflow <= 0) {
-      return;
-    }
+      const overflow = track.scrollWidth - track.clientWidth;
+      if (overflow <= 0) return;
 
-    const scrollDelta = Math.abs(event.deltaX) > 0 ? event.deltaX : event.deltaY;
+      const styles = getComputedStyle(track);
+      const lineHeight = parseFloat(styles.lineHeight) || parseFloat(styles.fontSize) * 1.2;
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? lineHeight
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? track.clientWidth : 1;
+      const next = Math.min(Math.max(track.scrollLeft + event.deltaY * unit, 0), overflow);
+      if (Math.abs(next - track.scrollLeft) < 0.5) return;
 
-    if (!scrollDelta) {
-      return;
-    }
+      event.preventDefault();
+      track.scrollLeft = next;
+    };
 
-    const nextScrollLeft = Math.min(Math.max(track.scrollLeft + scrollDelta, 0), horizontalOverflow);
-
-    if (nextScrollLeft === track.scrollLeft) {
-      return;
-    }
-
-    event.preventDefault();
-    track.scrollLeft = nextScrollLeft;
-  };
+    track.addEventListener('wheel', handleWheel, { passive: false });
+    return () => track.removeEventListener('wheel', handleWheel);
+  }, [isNativeScrollActive, trackRef]);
 
   const rootStyle = {
     ...sectionStyle,
@@ -79,6 +77,7 @@ export const ScrollDrivenHorizontalSection = ({
         className,
       )}
       ref={sectionRef}
+      onFocusCapture={handleFocusCapture}
       style={rootStyle}
     >
       <div className="scroll-driven-horizontal-section__sticky">
@@ -90,7 +89,7 @@ export const ScrollDrivenHorizontalSection = ({
           ref={viewportRef}
         >
           {overlay ? <div className="scroll-driven-horizontal-section__overlay">{overlay}</div> : null}
-          <div className="scroll-driven-horizontal-section__track" onWheel={handleTrackWheel} ref={trackRef}>
+          <div className="scroll-driven-horizontal-section__track" ref={trackRef}>
             <div
               className={joinClassNames('scroll-driven-horizontal-section__canvas', canvasClassName)}
               style={canvasStyle}

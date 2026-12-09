@@ -2,18 +2,6 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  gap: var(--home-section-gap);
   background-color: var(--color-white);
-  gap: 140px;
-}
-
-@media (max-width: 1024px) {
-  .main-wrapper {
-    gap: 105px;
-  }
-}
-
-@media (max-width: 768px) {
-  .main-wrapper {
-    gap: 70px;
-  }
 }

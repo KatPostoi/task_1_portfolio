@@ -6,5 +6,5 @@ type MainWrapperProps = {
 };
 
 export const MainWrapper = ({ children }: MainWrapperProps) => {
-  return <div className="main-wrapper">{children}</div>;
+  return <main className="main-wrapper">{children}</main>;
 };

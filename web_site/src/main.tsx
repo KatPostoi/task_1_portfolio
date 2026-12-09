@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './assets/styles/normalize.css';
+import './assets/styles/tokens.css';
 import './assets/styles/root.css';
 
 createRoot(document.getElementById('root')!).render(

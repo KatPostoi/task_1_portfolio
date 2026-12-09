@@ -1,19 +1,35 @@
+import { Fragment } from 'react';
 import './skills-wrapper.css';
+
+const skillGroups = [
+  {
+    label: 'Основные инструменты',
+    items: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe InDesign', 'Adobe After Effects'],
+  },
+  {
+    label: 'Дополнительные инструменты',
+    items: ['Blender 3D', 'ZBrush'],
+  },
+];
 
 export const SkillsWrapper = () => {
   return (
-    <div className="skills-wrapper">
-      <h2 className="skills-title text-block__xl">Технические навыки </h2>
+    <section className="skills-wrapper" aria-labelledby="skills-title">
+      <h2 className="skills-title text-block__xl" id="skills-title">Технические навыки</h2>
       <div className="skills-list">
-        <h2 className="text-block__m skills-list_text-decorate">Figma</h2>
-        <h2 className="text-block__m skills-list_text-decorate">Adobe Photoshop</h2>
-        <h2 className="text-block__m skills-list_text-decorate">Adobe Illustrator</h2>
-        <h2 className="text-block__m skills-list_text-decorate">Adobe InDesign</h2>
-        <h2 className="text-block__m skills-list_text-decorate">Adobe After Effects</h2>
-        <h2 className="text-block__xl skills-list_text-decorate">+</h2>
-        <h2 className="text-block__m skills-list_text-decorate">Blender 3D</h2>
-        <h2 className="text-block__m skills-list_text-decorate">ZBrush</h2>
+        {skillGroups.map((group, index) => (
+          <Fragment key={group.label}>
+            {index > 0 ? (
+              <p className="text-block__xl skills-list_text-decorate skills-list__separator" aria-hidden="true">+</p>
+            ) : null}
+            <ul className="skills-list__group" aria-label={group.label}>
+              {group.items.map((skill) => (
+                <li className="text-block__m skills-list_text-decorate" key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
