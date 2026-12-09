@@ -1,55 +1,138 @@
-# Portfolio Website
+# Сайт портфолио
 
-Минимальный frontend-шаблон на React + TypeScript + Vite для нового проекта. После total cleanup приложение содержит одну базовую страницу `Hello world`, пустой layout-каркас и сохранённую Docker-инфраструктуру для дальнейшей разработки.
+Статическое приложение на React 19.2, TypeScript и Vite. Главная содержит профиль, образование, навыки, культуру работы, таймлайн проектов и заметки о разработке. Каждый проект имеет самостоятельную страницу для дальнейшего наполнения.
 
-## Docker запуск
+## Разработка
 
-Docker остаётся основным способом работы с проектом.
+Основной сценарий:
 
-### Dev
+~~~bash
+docker compose -f docker-compose.dev.yaml up --build -d
+docker compose -f docker-compose.dev.yaml ps
+docker compose -f docker-compose.dev.yaml logs -f website
+~~~
 
-```bash
-docker compose -f docker-compose.dev.yaml up --build
-```
+Адрес — http://localhost:5173/. Исходники подключены через bind mount, node_modules контейнера хранится в отдельном томе. При каждом старте выполняется npm ci, поэтому изменение package-lock.json не оставляет устаревшие зависимости.
 
-### Prod
+Остановка:
 
-```bash
-docker compose -f docker-compose.prod.yaml up --build
-```
+~~~bash
+docker compose -f docker-compose.dev.yaml down
+~~~
 
-По умолчанию используются:
+Альтернатива без Docker:
 
-- `WEBSITE_DEV_PORT=5173`
-- `WEBSITE_PROD_PORT=4173`
-- `VITE_DEV_SERVER_PORT=5173`
-
-Оба compose-сценария работают как standalone frontend и не требуют внешней backend-сети.
-
-## Локальный запуск без Docker
-
-Команды запускать из `web_site/`:
-
-```bash
-npm install
+~~~bash
+npm ci
 npm run dev
+~~~
+
+Node должен соответствовать engines из package.json: 20.19+ в ветке 20 либо 22.12+. Docker использует Node 22.15.1. Локальный dev и Docker по умолчанию занимают один порт 5173; одновременно запускать их на нём не нужно.
+
+## Проверки
+
+Команды выполняются из этой папки:
+
+~~~bash
+npm run lint
+npm run check:e2e
+npm run build
+~~~
+
+Для браузерных проверок на хосте:
+
+~~~bash
+npm ci
+npx playwright install chromium
+npm run test:e2e
+~~~
+
+test:e2e проверяет типы тестов, строит свежий dist и запускает Chromium через Playwright. Preview поднимается на 127.0.0.1:4174 с strictPort; уже работающий сервер не переиспользуется. Тесты не проверяют случайную старую сборку или dev-сервер.
+
+Проверяются изображения production-сборки, адаптивность и читаемость, маршруты и метаданные, фокус таймлайна, wheel и границы прокрутки, reduced motion, изменение размеров, модальное окно, семантика, наследование стилей и кнопка наверх. Отдельно проверяется контракт healthcheck.
+
+Результаты и traces при сбоях находятся в test-results/ и исключены из Git. Браузерные тесты выполняются на хосте; Alpine-образ dev-сервера не является средой запуска браузеров Playwright. Тестовые конфиги и файлы имеют отдельный tsconfig.e2e.json и не включаются в клиентский bundle.
+
+Расширенный прогон того же набора в Chromium, Firefox и WebKit:
+
+~~~bash
+npx playwright install --with-deps chromium firefox webkit
+npm run test:e2e:all
+~~~
+
+Обычный test:e2e сохраняет быстрый прогон Chromium. Тесты адаптивности дополнительно проверяют текст внутри карточек, размер портрета, страницы кейсов и низкие экраны. Когда горизонтальная секция выше доступного экрана, она переключается на native-прокрутку, чтобы содержимое оставалось достижимым.
+
+## Production
+
+~~~bash
+docker compose -f docker-compose.prod.yaml up --build -d
+~~~
+
+Адрес — http://localhost:4173/. Образ собирает приложение и отдаёт только dist через Nginx. Генерируемые файлы и локальные node_modules исключены из build context через .dockerignore.
+
+Для просмотра сборки без Docker:
+
+~~~bash
 npm run build
 npm run preview
-```
+~~~
 
-Рекомендуемая версия Node.js: `20.19.0` или новее в поддерживаемом диапазоне Vite 7 (`20.19+` или `22.12+`).
+Внешние порты compose можно переопределить переменными WEBSITE_DEV_PORT и WEBSITE_PROD_PORT. Healthcheck разработки принимает только успешные ответы 2xx.
 
-## Текущее состояние шаблона
+Nginx возвращает index.html для клиентских маршрутов. Неизвестный адрес отображает NotFoundPage, но HTTP-статус при таком SPA fallback остаётся 200. Серверный HTTP 404, prerender и превью социальных сетей требуют отдельного решения при публикации.
 
-После очистки в `src/` сохранены только базовые заготовки:
+## Организация исходников
 
-- `App.tsx` — корневой компонент;
-- `components/layout/Layout.tsx` — пустой layout;
-- `pages/HomePage.tsx` — минимальная главная страница;
-- `hooks/` — пустой каталог под будущие хуки;
-- `assets/styles/normalize.css` и пустой `assets/styles/root.css`;
-- `assets/images/` — сохранённая структура каталогов без старых изображений.
+~~~text
+src/
+  App.tsx
+  main.tsx
+  data/projects.ts
+  pages/
+    HomePage.tsx
+    NotFoundPage.tsx
+    projects/*Page.tsx
+  components/
+    home/       # шесть секций главной и их локальные данные/поведение
+    layout/     # MainWrapper и ProjectPageLayout
+    shared/     # горизонтальная секция и кнопка наверх
+  assets/
+    styles/
+      normalize.css
+      tokens.css
+      root.css
+    images/
+tests/e2e/
+~~~
 
-## Healthcheck
+Страница собирает композицию, layout задаёт оболочку, секция владеет своим поведением. Специализированное модальное окно остаётся рядом с профилем. Общие компоненты не импортируют конкретные страницы или секции главной.
 
-`healthcheck.js` performs a GET request to `/` and is used by Docker to verify that the dev or prod container is serving the application.
+tokens.css хранит палитру, типографические размеры, поля, интервалы, радиусы и уровни слоёв. root.css задаёт наследование, базовую типографику и небольшие utility-классы. Геометрия таймлайна, оформление бренда и сетки конкретной секции остаются в локальном CSS. Общая оболочка не навязывает стили произвольным вложенным параграфам кейса.
+
+## Каталог проектов и маршруты
+
+Названия, URL, годы, приблизительность дат и описания хранятся в src/data/projects.ts. Каталог не импортирует React или CSS.
+
+| Проект | URL |
+| --- | --- |
+| Nebons.007 | /projects/nebons-007 |
+| BRRRO | /projects/brrro |
+| Логобук | /projects/logobook |
+| Брендбук | /projects/brandbook |
+| ЛОГОПЕДиЯ | /projects/logopediya |
+
+App.tsx явно сопоставляет пути компонентам. Сохраняются /, алиас /home и завершающие слеши. Обычные ссылки выполняют полную навигацию; собственного перехвата history API нет. Каждая активная страница задаёт один title и description средствами React.
+
+Временными остаются годы BRRRO, Логобука и Брендбука; их признак isDateApproximate хранится в каталоге. Годы остальных проектов сохранены из исходной версии.
+
+## Добавление и наполнение кейса
+
+1. Уточнить запись в PROJECTS. Не придумывать точные даты и результаты без материалов.
+2. Создать или наполнить отдельный компонент в pages/projects/. Передать запись каталога в ProjectPageLayout и разместить собственные секции через children.
+3. Уникальные блоки кейса хранить рядом с его страницей. Выделять общий компонент после появления реального повторяющегося контракта.
+4. Для нового проекта добавить явный маршрут в App.tsx и projectId/x в components/home/WorkWrapper/work-timeline.data.ts. При новом годе задать позицию годовой метки; случайного fallback нет.
+5. Сохранять хронологию и проверять, что карточки не перекрываются и доступны с клавиатуры.
+6. Web-изображения размещать в assets/images/projects/<project-id>/ и подключать статическими импортами либо корректными CSS URL. Рабочие PDF, AI/InDesign и архивы не копировать целиком в public.
+7. Добавить независимые ожидания названия/пути в браузерные проверки и запустить lint/test:e2e.
+
+Подробные локальные планы и результаты ревью — в [specs/README.md](../specs/README.md). Эта папка исключена из Git; исходники дизайна в ней не являются runtime-зависимостью приложения.
