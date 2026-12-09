@@ -10,7 +10,7 @@ const options = {
 };
 
 const request = http.get(options, (response) => {
-  if (response.statusCode >= 200 && response.statusCode < 500) {
+  if (response.statusCode >= 200 && response.statusCode < 300) {
     process.exit(0);
   }
   process.exit(1);
