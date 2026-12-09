@@ -28,12 +28,12 @@ export const PROJECTS = {
     isDateApproximate: true,
     description: 'Коллекция логотипов и эмблем Екатерины Постой: стилизации животных, Protect, Arfe и два варианта логотипа «Чайка».',
   },
-  brandbook: {
-    title: 'Проект «Брендбук»',
-    path: '/projects/brandbook',
+  guideline: {
+    title: 'Проект «Гайдлайн»',
+    path: '/projects/guideline',
     year: 2025,
     isDateApproximate: true,
-    description: 'Проект «Брендбук» в портфолио Екатерины Постой. Подробное описание готовится.',
+    description: 'Гайдлайн студии «ЛОГОПЕДиЯ»: логотип, фирменные цвета и типографика, оформление носителей и веб-дизайн.',
   },
   logopediya: {
     title: 'Проект «ЛОГОПЕДиЯ»',

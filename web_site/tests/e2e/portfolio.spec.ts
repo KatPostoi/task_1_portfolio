@@ -6,7 +6,7 @@ const projects = [
   { title: 'Проект «Nebons.007»', path: '/projects/nebons-007' },
   { title: 'Проект «BRRRO»', path: '/projects/brrro' },
   { title: 'Проект «Логобук»', path: '/projects/logobook' },
-  { title: 'Проект «Брендбук»', path: '/projects/brandbook' },
+  { title: 'Проект «Гайдлайн»', path: '/projects/guideline' },
   { title: 'Проект «ЛОГОПЕДиЯ»', path: '/projects/logopediya' },
 ];
 

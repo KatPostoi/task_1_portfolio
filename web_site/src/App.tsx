@@ -1,7 +1,7 @@
 import { HomePage } from './pages/HomePage';
 import { PROJECTS } from './data/projects';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { BrandbookPage } from './pages/projects/BrandbookPage';
+import { GuidelinePage } from './pages/projects/GuidelinePage';
 import { BrrroPage } from './pages/projects/BrrroPage';
 import { LogobookPage } from './pages/projects/LogobookPage';
 import { LogopediyaPage } from './pages/projects/LogopediyaPage';
@@ -27,8 +27,8 @@ const App = () => {
       return <LogobookPage />;
     }
 
-    case PROJECTS.brandbook.path: {
-      return <BrandbookPage />;
+    case PROJECTS.guideline.path: {
+      return <GuidelinePage />;
     }
 
     case PROJECTS.logopediya.path: {

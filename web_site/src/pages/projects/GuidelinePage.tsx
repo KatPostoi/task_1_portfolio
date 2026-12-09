@@ -1,9 +1,9 @@
 import { PROJECTS } from '../../data/projects';
 import { ProjectPageLayout } from '../../components/layout/ProjectPageLayout';
 
-export const BrandbookPage = () => {
+export const GuidelinePage = () => {
   return (
-    <ProjectPageLayout project={PROJECTS['brandbook']}>
+    <ProjectPageLayout project={PROJECTS['guideline']}>
       <p className="project-page__placeholder">Подробное описание проекта скоро появится.</p>
     </ProjectPageLayout>
   );

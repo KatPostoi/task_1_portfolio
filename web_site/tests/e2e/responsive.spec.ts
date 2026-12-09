@@ -56,7 +56,7 @@ const screens = [
   { path: '/projects/nebons-007', title: 'Проект «Nebons.007»' },
   { path: '/projects/brrro', title: 'Проект «BRRRO»' },
   { path: '/projects/logobook', title: 'Проект «Логобук»' },
-  { path: '/projects/brandbook', title: 'Проект «Брендбук»' },
+  { path: '/projects/guideline', title: 'Проект «Гайдлайн»' },
   { path: '/projects/logopediya', title: 'Проект «ЛОГОПЕДиЯ»' },
   { path: '/unknown-screen', title: 'Страница не найдена' },
 ];

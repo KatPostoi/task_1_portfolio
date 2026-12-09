@@ -14,7 +14,7 @@ export const WORK_TIMELINE_EVENTS = [
   { projectId: 'nebons-007', x: 2.5 },
   { projectId: 'brrro', x: 22 },
   { projectId: 'logobook', x: 41 },
-  { projectId: 'brandbook', x: 60 },
+  { projectId: 'guideline', x: 60 },
   { projectId: 'logopediya', x: 79 },
 ] as const satisfies readonly WorkTimelineEvent[];
 
