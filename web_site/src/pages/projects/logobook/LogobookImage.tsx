@@ -1,29 +1,13 @@
 import type { CSSProperties } from 'react';
+import { ProjectImage, type ProjectImageProps } from '../../../components/shared/ProjectImage';
 import { LOGOBOOK_ASSETS, type LogobookAssetId } from './logobook.assets';
 import type { PlacedLogobookImage } from './logobook.data';
 
-type ImageProps = {
-  asset: LogobookAssetId;
-  alt: string;
-  className?: string;
-  eager?: boolean;
-  style?: CSSProperties;
-};
+type ImageProps = Omit<ProjectImageProps, 'image'> & { asset: LogobookAssetId };
 
-export const LogobookImage = ({ asset, alt, className, eager = false, style }: ImageProps) => {
-  const image = LOGOBOOK_ASSETS[asset];
-  return <img
-    alt={alt}
-    className={className}
-    decoding="async"
-    fetchPriority={eager ? 'high' : undefined}
-    height={image.height}
-    loading={eager ? 'eager' : 'lazy'}
-    src={image.src}
-    style={style}
-    width={image.width}
-  />;
-};
+export const LogobookImage = ({ asset, ...props }: ImageProps) => (
+  <ProjectImage image={LOGOBOOK_ASSETS[asset]} {...props} />
+);
 
 export const PlacedImage = ({ image, className = '' }: { image: PlacedLogobookImage; className?: string }) => {
   const { frame } = image;
