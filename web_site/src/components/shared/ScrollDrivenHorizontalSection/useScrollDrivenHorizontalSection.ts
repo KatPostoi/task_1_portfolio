@@ -93,10 +93,13 @@ export const useScrollDrivenHorizontalSection = ({
     const track = trackRef.current;
     if (!section || !viewport || !track) return;
 
+    const viewportHeight = viewport.getBoundingClientRect().height;
+    // A sticky viewport taller than the screen would hide content during traversal.
     const nextIsNative = window.matchMedia(REDUCED_MOTION_QUERY).matches ||
-      (mobileScrollMode === 'native' && window.innerWidth <= NATIVE_SCROLL_BREAKPOINT);
+      (mobileScrollMode === 'native' && window.innerWidth <= NATIVE_SCROLL_BREAKPOINT) ||
+      viewportHeight > window.innerHeight + 1;
     const visibleSize = heightMode === 'content' || nextIsNative
-      ? viewport.getBoundingClientRect().height
+      ? viewportHeight
       : viewport.clientHeight;
     const overflow = nextIsNative ? 0 : Math.max(track.scrollWidth - viewport.clientWidth, 0);
     const nextHeight = visibleSize + overflow;

@@ -12,7 +12,8 @@
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
     "check:e2e": "tsc -p tsconfig.e2e.json",
-    "test:e2e": "npm run check:e2e && npm run build && playwright test"
+    "test:e2e": "npm run check:e2e && npm run build && playwright test",
+    "test:e2e:all": "npm run check:e2e && npm run build && playwright test --config playwright.cross-browser.config.ts"
   },
   "dependencies": {
     "react": "^19.2.0",

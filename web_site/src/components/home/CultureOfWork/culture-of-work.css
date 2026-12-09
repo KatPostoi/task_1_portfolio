@@ -7,10 +7,12 @@
 }
 
 .principles-card {
+  min-width: 0;
   padding: var(--indent-m);
   border-radius: var(--card-radius);
   background-color: var(--color-light-blue);
   color: var(--color-dark-blue);
+  overflow-wrap: anywhere;
 }
 
 .part1_of_culture,
@@ -65,29 +67,33 @@
   background-color: var(--color-white);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 2047px) {
   .culture-of-work {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 768px) {
-  .culture-of-work {
-    gap: var(--indent-s);
-  }
-
+@media (max-width: 1279px) {
   .part1_of_culture,
   .part2_of_culture {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    gap: var(--indent-s);
   }
 
   .culture-of-work .principles-card:nth-child(n) {
     grid-column: 1;
     grid-row: auto;
-    min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .culture-of-work,
+  .part1_of_culture,
+  .part2_of_culture {
+    gap: var(--indent-s);
+  }
+
+  .culture-of-work .principles-card {
     padding: var(--indent-s);
-    overflow-wrap: anywhere;
   }
 }
