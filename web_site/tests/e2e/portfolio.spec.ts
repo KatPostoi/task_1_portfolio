@@ -79,9 +79,9 @@ test('timeline links open all five independent pages and return home', async ({ 
     await expect(link).toHaveAttribute('href', projects[index].path);
     await link.click();
     await expect(page).toHaveURL(projects[index].path);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].path === '/projects/logobook' ? 'LOGOFOLIO' : projects[index].title);
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].path === '/projects/logobook' ? 'LOGOFOLIO' : projects[index].title);
     await page.getByRole('link', { name: 'На главную' }).click();
     await expect(page).toHaveURL('/');
     await expect.poll(() => page.locator('.work-wrapper').evaluate((element) => Boolean(element.style.height))).toBe(true);
@@ -91,7 +91,7 @@ test('timeline links open all five independent pages and return home', async ({ 
 test('direct routes, trailing slashes, aliases, metadata and browser history', async ({ page }) => {
   for (const project of projects) {
     await page.goto(`${project.path}/?preview=1#details`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.path === '/projects/logobook' ? 'LOGOFOLIO' : project.title);
     await expect(page).toHaveTitle(new RegExp(project.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     await expect(page.locator('head title')).toHaveCount(1);
     await expect(page.locator('head meta[name="description"]')).toHaveCount(1);

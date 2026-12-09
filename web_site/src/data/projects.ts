@@ -26,7 +26,7 @@ export const PROJECTS = {
     path: '/projects/logobook',
     year: 2025,
     isDateApproximate: true,
-    description: 'Проект «Логобук» в портфолио Екатерины Постой. Подробное описание готовится.',
+    description: 'Коллекция логотипов и эмблем Екатерины Постой: стилизации животных, Protect, Arfe и два варианта логотипа «Чайка».',
   },
   brandbook: {
     title: 'Проект «Брендбук»',

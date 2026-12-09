@@ -75,7 +75,7 @@ for (const viewport of [
     for (const screen of screens) {
       await page.goto(screen.path);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(screen.title);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(screen.path === '/projects/logobook' ? 'LOGOFOLIO' : screen.title);
       await expect(page.locator('head title')).toHaveCount(1);
       await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
       await expect(page.getByRole('link', { name: 'На главную' })).toHaveAttribute('href', '/');
