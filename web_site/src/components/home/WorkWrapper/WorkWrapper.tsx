@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import backgroundImage from '../../../assets/images/background_3.png';
-import { ScrollDrivenHorizontalSection } from '../ScrollDrivenHorizontalSection';
+import { ScrollDrivenHorizontalSection } from '../../shared/ScrollDrivenHorizontalSection';
 import { WORK_TIMELINE_EVENTS, WORK_TIMELINE_YEARS } from './work-timeline.data';
 import './work-wrapper.css';
 

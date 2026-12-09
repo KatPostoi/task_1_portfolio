@@ -1,11 +1,11 @@
-import { MainWrapper } from '../components/common/MainWrapper';
-import { InformationAboutMe } from '../components/common/InformationAboutMe';
-import { EducationWrapper } from '../components/common/EducationWrapper';
-import { SkillsWrapper } from '../components/common/SkillsWrapper';
-import { CultureOfWork } from '../components/common/CultureOfWork';
-import { WorkWrapper } from '../components/common/WorkWrapper';
-import { Footer } from '../components/common/Footer';
-import { ScrollToTopButton } from '../components/common/ScrollToTopButton';
+import { MainWrapper } from '../components/layout/MainWrapper';
+import { InformationAboutMe } from '../components/home/InformationAboutMe';
+import { EducationWrapper } from '../components/home/EducationWrapper';
+import { SkillsWrapper } from '../components/home/SkillsWrapper';
+import { CultureOfWork } from '../components/home/CultureOfWork';
+import { WorkWrapper } from '../components/home/WorkWrapper';
+import { Footer } from '../components/home/Footer';
+import { ScrollToTopButton } from '../components/shared/ScrollToTopButton';
 
 export const HomePage = () => {
   return (

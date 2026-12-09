@@ -1,4 +1,4 @@
-import { ScrollDrivenHorizontalSection } from '../ScrollDrivenHorizontalSection';
+import { ScrollDrivenHorizontalSection } from '../../shared/ScrollDrivenHorizontalSection';
 import { EDUCATION_STEPS } from './education-steps.data';
 import './education-wrapper.css';
 
