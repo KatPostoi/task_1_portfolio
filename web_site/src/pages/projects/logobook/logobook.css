@@ -11,23 +11,22 @@
   --logobook-paper: var(--color-white);
   --logobook-ink: #231f20;
   --logobook-plate: #1d1d1d;
-  --logobook-gutter: clamp(16px, 2.4vw, 32px);
-  --logobook-gap: 32px;
-  --logobook-width: 1280px;
+  --logobook-navigation-gutter: clamp(16px, 2.4vw, 32px);
   --logobook-label-size: 3.337cqw;
-  --logobook-folio-size: 4.29cqw;
   --logobook-title-size: 11.441cqw;
-  padding: 0 0 var(--logobook-gap);
+  padding: 0;
+  background: var(--logobook-paper);
 }
 
 .logobook-page .project-page__back-link {
-  margin: 24px max(var(--logobook-gutter), calc((100% - var(--logobook-width)) / 2));
+  margin: 24px var(--logobook-navigation-gutter);
+  color: var(--color-dark-blue);
 }
 
 .logobook-page .project-page__header { margin-top: 0; }
 .logobook-page .project-page__content {
-  margin-top: var(--logobook-gap);
-  padding-inline: var(--logobook-gutter);
+  margin-top: 0;
+  padding-inline: 0;
   color: var(--logobook-ink);
   line-height: 1.2;
 }
@@ -43,8 +42,8 @@
 
 .logobook-content {
   display: grid;
-  gap: var(--logobook-gap);
-  width: min(100%, var(--logobook-width));
+  gap: 0;
+  width: 100%;
   margin-inline: auto;
 }
 
@@ -56,15 +55,14 @@
 }
 
 .logobook-leaf {
-  container-type: inline-size;
   position: relative;
   min-width: 0;
-  aspect-ratio: 419.528 / 595.276;
   color: var(--logobook-ink);
   background: var(--logobook-paper);
 }
 
-.logobook-leaf--logo { background: var(--logobook-plate); }
+.logobook-leaf--logo { background: linear-gradient(var(--logobook-paper) 50%, var(--logobook-plate) 50%); }
+.logobook-sheet, .logobook-cover__sheet { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 419.528 / 595.276; }
 .logobook-leaf__body { position: absolute; inset: 0; font-size: var(--logobook-label-size); }
 .logobook-assignment {
   position: absolute;
@@ -73,21 +71,6 @@
   right: 8.5%;
   font-size: var(--logobook-label-size);
 }
-
-.logobook-folio {
-  position: absolute;
-  z-index: 1;
-  bottom: 5.4%;
-  right: 8.5%;
-  font-family: 'Logobook Bahnschrift', var(--font-family-body);
-  font-stretch: 100%;
-  font-size: var(--logobook-folio-size);
-  font-weight: 600;
-  line-height: 1;
-}
-.logobook-folio--left { left: 8.5%; right: auto; }
-.logobook-leaf--logo .logobook-folio,
-.logobook-leaf--texture .logobook-folio { color: var(--color-white); }
 
 .logobook-study-top { position: relative; height: 50%; background: var(--logobook-paper); }
 .logobook-logo-plate { position: relative; height: 50%; background: var(--logobook-plate); }
@@ -119,10 +102,10 @@
 .logobook-mockups { position: absolute; inset: 0; }
 
 .logobook-cover {
-  container-type: inline-size;
+  display: grid;
+  place-items: center;
   position: relative;
-  width: min(640px, calc(100% - var(--logobook-gutter) * 2));
-  aspect-ratio: 419.528 / 595.276;
+  width: 100%;
   margin-inline: auto;
   color: #fefefe;
   background: var(--logobook-plate);
@@ -153,7 +136,6 @@
 }
 .logobook-cover__author { grid-column: 1 / -1; }
 .logobook-cover__subtitle { font-size: inherit; }
-.logobook-content > .logobook-cover { width: min(100%, 640px); }
 .logobook-mosaic { position: absolute; inset: 0; }
 .logobook-closing__year { position: absolute; top: 6.7%; left: 8.5%; font-size: var(--logobook-label-size); }
 .logobook-composition-title { position: absolute; top: 5.5%; right: 8.5%; left: 8.5%; text-align: right; font-size: inherit; font-weight: inherit; }
@@ -233,10 +215,13 @@
 .logobook-moodboard__narrow img { width: 64%; }
 
 @media (max-width: 1024px) {
-  .logobook-content { max-width: 640px; }
   .logobook-spread { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 768px) {
-  .project-page.logobook-page { --logobook-gap: 24px; }
+
+@media (min-width: 1025px) {
+  .logobook-spread, .logobook-cover { height: 100svh; }
+  .logobook-leaf { display: grid; place-items: center; height: 100%; }
+  .logobook-sheet, .logobook-cover__sheet { width: min(100%, calc(100svh * 419.528 / 595.276)); }
+  .logobook-leaf--texture .logobook-sheet { width: 100%; height: 100%; aspect-ratio: auto; }
 }

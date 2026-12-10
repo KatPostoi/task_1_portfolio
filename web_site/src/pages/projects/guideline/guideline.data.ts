@@ -121,14 +121,13 @@ export const CROSS_OUTS = {
 export type GuidelineApplication = {
   readonly id: string;
   readonly caption: string;
-  readonly folios: readonly [number, number];
   readonly paragraphs: readonly string[];
   readonly copyTop: number;
   readonly artwork: GuidelineArtworkData;
 };
 
 export const APPLICATIONS = {
-  businessCard: { id: 'business-card', caption: 'Оформление визитки', folios: [17, 18], paragraphs: COPY.businessCard, copyTop: 111.976, artwork: ARTWORK['business-card-mockup'] },
-  badge: { id: 'badge', caption: 'Оформление бейджа', folios: [19, 20], paragraphs: COPY.badge, copyTop: 202.403, artwork: ARTWORK['badge-mockup'] },
-  notebook: { id: 'notebook', caption: 'Оформление блокнота', folios: [21, 22], paragraphs: COPY.notebook, copyTop: 209.771, artwork: ARTWORK['notebook-mockup'] },
+  businessCard: { id: 'business-card', caption: 'Оформление визитки', paragraphs: COPY.businessCard, copyTop: 111.976, artwork: ARTWORK['business-card-mockup'] },
+  badge: { id: 'badge', caption: 'Оформление бейджа', paragraphs: COPY.badge, copyTop: 202.403, artwork: ARTWORK['badge-mockup'] },
+  notebook: { id: 'notebook', caption: 'Оформление блокнота', paragraphs: COPY.notebook, copyTop: 209.771, artwork: ARTWORK['notebook-mockup'] },
 } as const satisfies Record<string, GuidelineApplication>;

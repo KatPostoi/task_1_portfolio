@@ -11,7 +11,7 @@ const associations = [
 
 export const ProtectSpread = () => (
   <LogobookSpread id="protect" labelledBy="logobook-protect-title">
-    <LogobookLeaf folioAlign="left" assignment="Задание 2" folio={15} tone="logo">
+    <LogobookLeaf assignment="Задание 2" tone="logo">
       <div className="logobook-study-top">
         <PlacedImage image={PROTECT_ART.construction} />
         <p className="logobook-protect-description">«Protect» - бренд, специ&shy;ализирующийся на про&shy;изводстве одежды, обуви и аксессуаров для актив&shy;ного отдыха, спорта и ту&shy;ризма.</p>
@@ -19,7 +19,7 @@ export const ProtectSpread = () => (
       </div>
       <div className="logobook-logo-plate"><PlacedImage image={PROTECT_ART.logo} /></div>
     </LogobookLeaf>
-    <LogobookLeaf assignment="Задание 2" folio={16}>
+    <LogobookLeaf assignment="Задание 2">
       <h3 className="logobook-mockup-caption">/ карта ассоциаций</h3>
       <div className="logobook-associations">
         {associations.map(({ center, ...neighbors }) => (

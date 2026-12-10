@@ -8,11 +8,11 @@ export const LogoConstructionSpread = () => {
   const caption = 'Логотип / Построение по сетке';
   return (
     <GuidelineSpread id="logo-construction" labelledBy={titleId}>
-      <GuidelineLeaf side="left" folio={3} caption={caption} titleId={titleId}>
+      <GuidelineLeaf side="left" caption={caption} titleId={titleId}>
         <GuidelineArtwork artwork={ARTWORK['logo-solid']} />
         <GuidelineCopy paragraphs={COPY.constructionLeft} top={324.991} />
       </GuidelineLeaf>
-      <GuidelineLeaf side="right" folio={4} caption={caption}>
+      <GuidelineLeaf side="right" caption={caption}>
         <GuidelineArtwork artwork={ARTWORK['logo-construction']} />
         <GuidelineCopy paragraphs={COPY.constructionRight} top={435.125} left={35.04} />
       </GuidelineLeaf>

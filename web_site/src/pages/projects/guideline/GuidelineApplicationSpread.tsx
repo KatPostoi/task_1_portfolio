@@ -8,10 +8,10 @@ export const GuidelineApplicationSpread = ({ application, children }: { applicat
   const titleId = `guideline-${application.id}-title`;
   return (
     <GuidelineSpread id={application.id} labelledBy={titleId}>
-      <GuidelineLeaf side="left" folio={application.folios[0]} caption={application.caption} titleId={titleId}>
+      <GuidelineLeaf side="left" caption={application.caption} titleId={titleId}>
         <GuidelineCopy paragraphs={application.paragraphs} top={application.copyTop} />
       </GuidelineLeaf>
-      <GuidelineLeaf side="right" folio={application.folios[1]} caption={application.caption}>
+      <GuidelineLeaf side="right" caption={application.caption}>
         <GuidelineArtwork artwork={application.artwork} />
         {children}
       </GuidelineLeaf>

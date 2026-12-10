@@ -5,7 +5,6 @@ export type PlacedLogobookImage = { readonly asset: LogobookAssetId; readonly al
 export type LogoStudy = {
   readonly id: string;
   readonly assignment: string;
-  readonly folios: readonly [number, number];
   readonly caption: string;
   readonly construction: PlacedLogobookImage;
   readonly logo: PlacedLogobookImage;
@@ -17,7 +16,6 @@ export const LOGO_STUDIES = {
     id: "chameleon",
     assignment: "Задание 1",
     caption: "Стилизация / персонаж / хамелеон",
-    folios: [3, 4],
     construction: { asset: "chameleon-construction", alt: "Построение знака: хамелеон", frame: { left: 27.3791, top: 22.05631, width: 44.72949, height: 62.99197 } },
     logo: { asset: "chameleon-color", alt: "Готовый знак: хамелеон", frame: { left: 28.36116, top: 14.94534, width: 43.36183, height: 72.95943 } },
     mockups: [
@@ -28,7 +26,6 @@ export const LOGO_STUDIES = {
     id: "salamander",
     assignment: "Задание 1",
     caption: "Стилизация / персонаж / саламандра",
-    folios: [5, 6],
     construction: { asset: "salamander-construction", alt: "Построение знака: саламандра", frame: { left: 27.66871, top: 22.30158, width: 44.32434, height: 62.74669 } },
     logo: { asset: "salamander-color", alt: "Готовый знак: саламандра", frame: { left: 28.55853, top: 14.92468, width: 42.72518, height: 72.98009 } },
     mockups: [
@@ -39,7 +36,6 @@ export const LOGO_STUDIES = {
     id: "frog",
     assignment: "Задание 1",
     caption: "Стилизация / персонаж / лягушка",
-    folios: [7, 8],
     construction: { asset: "frog-construction", alt: "Построение знака: лягушка", frame: { left: 27.5824, top: 22.06334, width: 44.52272, height: 76.60339 } },
     logo: { asset: "frog-color", alt: "Готовый знак: лягушка", frame: { left: 37.31978, top: 14.95203, width: 28.33695, height: 72.95274 } },
     mockups: [
@@ -50,7 +46,6 @@ export const LOGO_STUDIES = {
     id: "ant",
     assignment: "Задание 1",
     caption: "Стилизация / упрощение / муравей",
-    folios: [9, 10],
     construction: { asset: "ant-construction", alt: "Построение знака: муравей", frame: { left: 27.53376, top: 21.99797, width: 44.69575, height: 63.04221 } },
     logo: { asset: "ant-white", alt: "Готовый знак: муравей", frame: { left: 19.57205, top: 33.76971, width: 60.85579, height: 32.46067 } },
     mockups: [
@@ -61,7 +56,6 @@ export const LOGO_STUDIES = {
     id: "stag-beetle",
     assignment: "Задание 1",
     caption: "Стилизация / упрощение / жук-олень",
-    folios: [11, 12],
     construction: { asset: "stag-beetle-construction", alt: "Построение знака: жук-олень", frame: { left: 27.51139, top: 22.06338, width: 44.68152, height: 62.80885 } },
     logo: { asset: "stag-beetle-white", alt: "Готовый знак: жук-олень", frame: { left: 26.4461, top: 14.88083, width: 46.82601, height: 73.02394 } },
     mockups: [
@@ -72,7 +66,6 @@ export const LOGO_STUDIES = {
     id: "dragonfly",
     assignment: "Задание 1",
     caption: "Стилизация / упрощение / стрекоза",
-    folios: [13, 14],
     construction: { asset: "dragonfly-construction", alt: "Построение знака: стрекоза", frame: { left: 27.40413, top: 22.06338, width: 44.11052, height: 62.98472 } },
     logo: { asset: "dragonfly-white", alt: "Готовый знак: стрекоза", frame: { left: 28.28776, top: 14.95203, width: 42.37506, height: 72.95274 } },
     mockups: [
@@ -83,7 +76,6 @@ export const LOGO_STUDIES = {
     id: "arfe-logo",
     assignment: "Задание 3",
     caption: "Геометрический логотип / бар-кафе для дизайнеров",
-    folios: [19, 20],
     construction: { asset: "arfe-construction", alt: "Построение знака: Arfe", frame: { left: 27.41062, top: 22.06371, width: 45.05558, height: 62.98457 } },
     logo: { asset: "arfe-color", alt: "Готовый знак: Arfe", frame: { left: 27.04671, top: 15.00984, width: 46.0583, height: 72.89493 } },
     mockups: [
@@ -95,7 +87,6 @@ export const LOGO_STUDIES = {
     id: "seagull-handwritten",
     assignment: "Задание 4",
     caption: "Рукописный шрифтово-символьный логотип / чайка",
-    folios: [21, 22],
     construction: { asset: "seagull-handwritten-construction", alt: "Построение знака: рукописная «Чайка»", frame: { left: 27.57957, top: 22.06338, width: 44.31217, height: 62.98476 } },
     logo: { asset: "seagull-handwritten-white", alt: "Готовый знак: рукописная «Чайка»", frame: { left: 34.11048, top: 14.95205, width: 32.1056, height: 74.5519 } },
     mockups: [
@@ -106,7 +97,6 @@ export const LOGO_STUDIES = {
     id: "seagull-geometric",
     assignment: "Задание 4",
     caption: "Геометрический шрифтовой логотип / чайка",
-    folios: [23, 24],
     construction: { asset: "seagull-geometric-construction", alt: "Построение знака: геометрическая «Чайка»", frame: { left: 28.1309, top: 22.06338, width: 43.82854, height: 62.98457 } },
     logo: { asset: "seagull-geometric-white", alt: "Готовый знак: геометрическая «Чайка»", frame: { left: 32.0833, top: 15.26225, width: 35.87046, height: 72.64252 } },
     mockups: [

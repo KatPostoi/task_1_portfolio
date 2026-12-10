@@ -9,15 +9,14 @@ export const LogobookSpread = ({ id, labelledBy, children }: SpreadProps) => (
 
 type LeafProps = {
   assignment?: string;
-  folio: number;
-  folioAlign?: 'left' | 'right';
   children: ReactNode;
   tone?: 'paper' | 'logo' | 'texture' | 'composition';
 };
-export const LogobookLeaf = ({ assignment, folio, children, tone = 'paper', folioAlign = 'right' }: LeafProps) => (
+export const LogobookLeaf = ({ assignment, children, tone = 'paper' }: LeafProps) => (
   <div className={`logobook-leaf logobook-leaf--${tone}`}>
-    {assignment ? <p className="logobook-assignment">{assignment}</p> : null}
-    <div className="logobook-leaf__body">{children}</div>
-    <span className={`logobook-folio logobook-folio--${folioAlign}`} aria-hidden="true">{folio}</span>
+    <div className="logobook-sheet">
+      {assignment ? <p className="logobook-assignment">{assignment}</p> : null}
+      <div className="logobook-leaf__body">{children}</div>
+    </div>
   </div>
 );

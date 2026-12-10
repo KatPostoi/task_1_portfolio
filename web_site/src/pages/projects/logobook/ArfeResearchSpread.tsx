@@ -19,7 +19,7 @@ const moodboard = [
 
 export const ArfeResearchSpread = () => (
   <LogobookSpread id="arfe-research" labelledBy="logobook-arfe-research-title">
-    <LogobookLeaf folioAlign="left" assignment="Задание 3" folio={17}>
+    <LogobookLeaf assignment="Задание 3">
       <div className="logobook-research-panel logobook-research-panel--audience">
         <div className="logobook-concept">
           <h2 id="logobook-arfe-research-title">/ концепция заведения</h2>
@@ -31,7 +31,7 @@ export const ArfeResearchSpread = () => (
         <p className="logobook-audience-caption">// целевая аудитория</p>
       </div>
     </LogobookLeaf>
-    <LogobookLeaf assignment="Задание 3" folio={18}>
+    <LogobookLeaf assignment="Задание 3">
       <div className="logobook-research-panel">
         <h3>/ мудборд</h3>
         <div className="logobook-moodboard">

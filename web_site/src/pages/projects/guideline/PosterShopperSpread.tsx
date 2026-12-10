@@ -8,11 +8,11 @@ export const PosterShopperSpread = () => {
   const caption = 'Оформление плаката';
   return (
     <GuidelineSpread id="poster-shopper" labelledBy={titleId}>
-      <GuidelineLeaf side="left" folio={23} caption={caption} titleId={titleId}>
+      <GuidelineLeaf side="left" caption={caption} titleId={titleId}>
         <GuidelineArtwork artwork={ARTWORK['poster-mockup']} />
         <GuidelineCopy paragraphs={COPY.poster} top={429.93} />
       </GuidelineLeaf>
-      <GuidelineLeaf side="right" folio={24} caption={caption}>
+      <GuidelineLeaf side="right" caption={caption}>
         <GuidelineArtwork artwork={ARTWORK['shopper-mockup']} />
         <GuidelineCopy paragraphs={COPY.shopper} top={429.93} left={34.015} />
       </GuidelineLeaf>

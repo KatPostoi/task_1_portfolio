@@ -27,14 +27,18 @@ test('guideline preserves every PDF section, native text and annotation', async 
   expect(await page.locator('[data-guideline-block]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-guideline-block')))).toEqual(blocks);
   await expect(page.getByText('Содержание', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Подробное описание проекта скоро появится.')).toHaveCount(0);
-  await expect(page.locator('.guideline-folio')).toHaveText(Array.from({ length: 27 }, (_, i) => String(i + 3)));
+  await expect(page.locator('.guideline-folio')).toHaveCount(0);
   await expect(page.locator('#guideline-website-faq .guideline-leaf--right .guideline-folio')).toHaveCount(0);
   for (const section of sourceContent) {
     const block = page.locator(`[data-guideline-block="${section.id}"]`);
     const leaves = section.leaves.length === 1 ? [block] : await block.locator('.guideline-leaf').all();
     for (const [index, spans] of section.leaves.entries()) {
       const actual = normalize(await leaves[index].textContent() ?? '');
-      for (const span of spans) expect(actual, `${section.id} / ${index}: ${span}`).toContain(normalize(span));
+      for (const span of spans) {
+        // Printed PDF page numbers are intentionally omitted from the web layout.
+        if (/^\d{1,2}$/.test(span.trim())) continue;
+        expect(actual, `${section.id} / ${index}: ${span}`).toContain(normalize(span));
+      }
     }
   }
   await expect(page.locator('.guideline-website-intro ol li')).toHaveText(['«Главная страница»;', '«Логопедические занятия»;', '«Логопедический массаж»;', '«Подготовка к школе»;', '«Запись на урок».']);
@@ -56,7 +60,7 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
       return { paired: Math.abs(left.top - right.top) < 1 && right.left >= left.right - 1, stacked: right.top >= left.bottom - 1 };
     }));
     expect(layout.every(s => width > 1024 ? s.paired : s.stacked)).toBe(true);
-    expect(await page.locator('.guideline-leaf, .guideline-cover').evaluateAll(nodes => nodes.every(node => {
+    expect(await page.locator('.guideline-sheet, .guideline-cover__sheet').evaluateAll(nodes => nodes.every(node => {
       const r = node.getBoundingClientRect(); return Math.abs(r.width - r.height) < 1;
     }))).toBe(true);
     await expectTextFits(page);

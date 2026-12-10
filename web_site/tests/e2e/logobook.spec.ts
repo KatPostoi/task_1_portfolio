@@ -16,7 +16,7 @@ test('logobook includes the entire collection without the contents page', async 
   expect(await page.locator('[data-logobook-block]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-logobook-block')))).toEqual(blocks);
   await expect(page.getByText('Содержание', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Подробное описание проекта скоро появится.')).toHaveCount(0);
-  await expect(page.locator('.logobook-folio')).toHaveText(Array.from({ length: 24 }, (_, i) => String(i + 3)));
+  await expect(page.locator('.logobook-folio')).toHaveCount(0);
   await expect(page.locator('.logobook-association')).toHaveCount(4);
   await expect(page.locator('.logobook-association__center')).toHaveText(['Перемена', 'Костер', 'Шаг', 'Замок']);
   await expect(page.locator('.logobook-audience li')).toHaveCount(6);
@@ -42,11 +42,7 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
       return { paired: Math.abs(left.top - right.top) < 1 && right.left >= left.right - 1, stacked: right.top >= left.bottom - 1 };
     }));
     expect(layout.every((spread) => width > 1024 ? spread.paired : spread.stacked)).toBe(true);
-    expect(await page.locator('.logobook-folio--left').evaluateAll((folios) => folios.every((folio) => {
-      const leaf = folio.closest('.logobook-leaf')!.getBoundingClientRect();
-      return folio.getBoundingClientRect().left < leaf.left + leaf.width / 2;
-    }))).toBe(true);
-    expect(await page.locator('.logobook-leaf').evaluateAll((leaves) => leaves.every((leaf) => {
+    expect(await page.locator('.logobook-leaf:not(.logobook-leaf--texture) .logobook-sheet').evaluateAll((leaves) => leaves.every((leaf) => {
       const rect = leaf.getBoundingClientRect();
       return Math.abs(rect.height / rect.width - 595.276 / 419.528) < 0.003;
     }))).toBe(true);

@@ -9,7 +9,7 @@ export const LogoRulesSpread = () => {
   const titleId = 'guideline-logo-rules-title';
   return (
     <GuidelineSpread id="logo-rules" labelledBy={titleId}>
-      <GuidelineLeaf side="left" folio={9} caption="Логотип / Охранное поле" titleId={titleId}>
+      <GuidelineLeaf side="left" caption="Логотип / Охранное поле" titleId={titleId}>
         <GuidelineArtwork artwork={ARTWORK['logo-clearspace']} />
         <GuidelineLabel top={42.527} width={250}>/ Единица измерения - символ</GuidelineLabel>
         <GuidelineLabel top={42.527} left={309} width={254}>/ Единица измерения - величина х</GuidelineLabel>
@@ -25,7 +25,7 @@ export const LogoRulesSpread = () => {
         </div>
         <GuidelineCopy paragraphs={COPY.logoRules} top={401.95} />
       </GuidelineLeaf>
-      <GuidelineLeaf side="right" folio={10} caption="Логотип / Запрещенные модификации">
+      <GuidelineLeaf side="right" caption="Логотип / Запрещенные модификации">
         <GuidelineArtwork artwork={ARTWORK['logo-minimum-sizes']} />
         <GuidelineLabel top={195.922} left={34.015} width={130}>55*70mm</GuidelineLabel>
         <GuidelineLabel top={195.922} left={270.708} width={100}>18*18mm</GuidelineLabel>

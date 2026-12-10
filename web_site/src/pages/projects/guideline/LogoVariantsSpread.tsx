@@ -14,13 +14,13 @@ export const LogoVariantsSpread = () => {
   const caption = 'Логотип / Возможные модификации';
   return (
     <GuidelineSpread id="logo-variants" labelledBy={titleId}>
-      <GuidelineLeaf side="left" folio={7} caption={caption} titleId={titleId}>
+      <GuidelineLeaf side="left" caption={caption} titleId={titleId}>
         <GuidelineLabel top={42.527}>/ Полноцветные варианты</GuidelineLabel>
         <GuidelineArtwork artwork={ARTWORK['logo-variants-light']} />
         <VariantsLegend />
         <GuidelineLabel top={461.054}>/ Черно-белые варианты</GuidelineLabel>
       </GuidelineLeaf>
-      <GuidelineLeaf side="right" folio={8} caption={caption}>
+      <GuidelineLeaf side="right" caption={caption}>
         <GuidelineLabel top={42.527} left={34.015}>/ Полноцветные варианты</GuidelineLabel>
         <GuidelineArtwork artwork={ARTWORK['logo-variants-dark']} />
         <VariantsLegend upper /><VariantsLegend />
