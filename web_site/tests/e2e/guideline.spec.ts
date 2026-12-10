@@ -1,7 +1,8 @@
+import { goHomeThroughMenu } from './helpers/navigation';
 import { expect, test, type Page } from '@playwright/test';
 import sourceContent from '../fixtures/guideline-content.json' with { type: 'json' };
 
-const blocks = ['cover', 'logo-construction', 'logo-structure', 'logo-variants', 'logo-rules', 'palette-typography', 'graphic-principles', 'graphic-applications', 'business-card', 'badge', 'notebook', 'poster-shopper', 'social', 'website-overview', 'website-faq', 'closing'];
+const blocks = ['cover', 'logo-construction', 'logo-structure', 'logo-variants', 'logo-rules', 'palette-typography', 'graphic-principles', 'graphic-applications', 'business-card', 'badge', 'notebook', 'poster-shopper', 'social'];
 const normalize = (text: string) => text.replace(/\u00ad|\s/g, '');
 async function openGuideline(page: Page) {
   await page.goto('/projects/guideline');
@@ -10,17 +11,17 @@ async function openGuideline(page: Page) {
 }
 
 async function expectTextFits(page: Page) {
-  expect(await page.locator('.guideline-copy p,.guideline-label,.guideline-caption,.guideline-variants-legend p,.guideline-structure-labels p,.guideline-website-intro').evaluateAll(nodes => nodes.flatMap(node => {
+  expect(await page.locator('.guideline-copy p,.guideline-label,.guideline-caption,.guideline-variants-legend p,.guideline-structure-labels p').evaluateAll(nodes => nodes.flatMap(node => {
     const r = node.getBoundingClientRect(), range = document.createRange(); range.selectNodeContents(node);
     return [...range.getClientRects()].some(t => t.x < r.x - 1 || t.right > r.right + 1) ? [node.textContent] : [];
   }))).toEqual([]);
   expect(await page.locator('.guideline-leaf').evaluateAll(nodes => nodes.flatMap(node => {
     const footer = node.querySelector('.guideline-caption');
-    return footer ? [...node.querySelectorAll('.guideline-copy,.guideline-website-intro')].filter(el => el.getBoundingClientRect().bottom > footer.getBoundingClientRect().top - 1).map(el => el.textContent) : [];
+    return footer ? [...node.querySelectorAll('.guideline-copy')].filter(el => el.getBoundingClientRect().bottom > footer.getBoundingClientRect().top - 1).map(el => el.textContent) : [];
   }))).toEqual([]);
 }
 
-test('guideline preserves every PDF section, native text and annotation', async ({ page }) => {
+test('guideline preserves retained PDF content and ends with social applications', async ({ page }) => {
   await openGuideline(page);
   await expect(page.getByRole('main')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Проект «Гайдлайн»');
@@ -28,8 +29,11 @@ test('guideline preserves every PDF section, native text and annotation', async 
   await expect(page.getByText('Содержание', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Подробное описание проекта скоро появится.')).toHaveCount(0);
   await expect(page.locator('.guideline-folio')).toHaveCount(0);
-  await expect(page.locator('#guideline-website-faq .guideline-leaf--right .guideline-folio')).toHaveCount(0);
-  for (const section of sourceContent) {
+  await expect(page.getByText('Веб-сайт', { exact: true })).toHaveCount(0);
+  await expect(page.locator('.guideline-document [data-guideline-block]').last()).toHaveAttribute('data-guideline-block', 'social');
+  await expect(page.locator('.guideline-cover').getByText('Постой Екатерина Евгеньевна', { exact: true })).toHaveCount(0);
+  await expect(page.locator('.guideline-cover').getByText('2026', { exact: true })).toHaveCount(0);
+  for (const section of sourceContent.filter(section => blocks.includes(section.id))) {
     const block = page.locator(`[data-guideline-block="${section.id}"]`);
     const leaves = section.leaves.length === 1 ? [block] : await block.locator('.guideline-leaf').all();
     for (const [index, spans] of section.leaves.entries()) {
@@ -37,11 +41,11 @@ test('guideline preserves every PDF section, native text and annotation', async 
       for (const span of spans) {
         // Printed PDF page numbers are intentionally omitted from the web layout.
         if (/^\d{1,2}$/.test(span.trim())) continue;
+        if (section.id === 'cover' && ['Постой Екатерина Евгеньевна', '2026'].includes(span)) continue;
         expect(actual, `${section.id} / ${index}: ${span}`).toContain(normalize(span));
       }
     }
   }
-  await expect(page.locator('.guideline-website-intro ol li')).toHaveText(['«Главная страница»;', '«Логопедические занятия»;', '«Логопедический массаж»;', '«Подготовка к школе»;', '«Запись на урок».']);
   await expect(page.locator('#guideline-logo-rules .guideline-cross-outs line')).toHaveCount(6);
   await expect(page.locator('#guideline-palette-typography .guideline-cross-outs line')).toHaveCount(4);
   expect(await page.locator('.guideline-variants-legend--upper').evaluate(el => getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
@@ -71,15 +75,18 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
     expect(figures[2].y).toBeGreaterThanOrEqual(figures[0].bottom);
     const columns = await page.locator('.guideline-variants-legend').first().evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(columns).toBe(4);
-    const blue = await page.locator('#guideline-website-faq .guideline-leaf--right').evaluate(el => getComputedStyle(el).backgroundColor);
-    expect(blue).toBe('rgb(28, 69, 157)');
+    await expect(page.locator('.guideline-cover')).toHaveCSS('background-color', 'rgb(34, 58, 143)');
+    for (const selector of ['.guideline-cover__subtitle', '.guideline-cover__name']) {
+      await expect(page.locator(selector)).toHaveCSS('color', 'rgb(255, 255, 255)');
+    }
+    await expect(page.locator('.guideline-cover__logo')).toHaveCSS('object-fit', 'contain');
   });
 }
 
 test('production artwork decodes, remains lazy and is isolated from other cases', async ({ page, request }) => {
   const fetched: string[] = [];page.on('request', r => fetched.push(r.url()));
   await page.goto('/projects/brrro');await page.locator('h1').waitFor();
-  expect(fetched.some(url => /cover-outline|website-booking|social-stories-mockup/.test(url))).toBe(false);
+  expect(fetched.some(url => /closing-logo|social-stories-mockup/.test(url))).toBe(false);
   await openGuideline(page);
   await expect(page.locator('[data-guideline-block="cover"] img').first()).toHaveAttribute('loading', 'eager');
   expect(fetched.some(url => url.includes('website-faq'))).toBe(false);
@@ -88,7 +95,9 @@ test('production artwork decodes, remains lazy and is isolated from other cases'
     await img.scrollIntoViewIfNeeded();await img.evaluate(el => (el as HTMLImageElement).decode());
   }
   const urls = await page.locator('.guideline-document img').evaluateAll(nodes => [...new Set((nodes as HTMLImageElement[]).map(el => el.currentSrc))]);
-  expect(urls).toHaveLength(31);
+  expect(urls).toHaveLength(27);
+  expect(fetched.some(url => /cover-outline|website-(home|booking|faq)/.test(url))).toBe(false);
+  await expect(page.locator('.guideline-cover__logo')).toHaveAttribute('src', /closing-logo-[^/]+\.webp$/);
   for (const url of urls) {
     expect(url).not.toContain('/specs/');expect(url).not.toContain('/src/');
     const response = await request.get(url);expect(response.ok()).toBe(true);expect(response.headers()['content-type']).toMatch(/^image\//);
@@ -102,18 +111,18 @@ test('short viewport and font fallback preserve all text and navigation', async 
     await expectTextFits(page);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-  await page.getByRole('link', { name: 'На главную' }).focus();
-  await expect(page.getByRole('link', { name: 'На главную' })).toBeFocused();
-  await page.locator('.guideline-closing').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Открыть меню', exact: true }).focus();
+  await expect(page.getByRole('button', { name: 'Открыть меню', exact: true })).toBeFocused();
+  await page.locator('#guideline-social').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Наверх' }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(2);
-  await page.getByRole('link', { name: 'На главную' }).click();await expect(page).toHaveURL('/');
+  await goHomeThroughMenu(page);
 });
 
 test('previous brandbook route is retired without a duplicate project', async ({ page }) => {
   await page.goto('/projects/brandbook');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Страница не найдена');
-  await page.getByRole('link', { name: 'На главную' }).click();
+  await goHomeThroughMenu(page);
   await expect(page.getByRole('link', { name: /Проект «Брендбук»/ })).toHaveCount(0);
   await expect(page.getByRole('link', { name: '2025: Проект «Гайдлайн»', exact: true })).toHaveAttribute('href', '/projects/guideline');
 });

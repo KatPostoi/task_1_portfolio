@@ -15,20 +15,3 @@
   font-size: var(--font-size-s);
   line-height: 1.5;
 }
-
-.not-found-page__link {
-  display: inline-block;
-  padding-block: 0.5rem;
-  font-size: 1.125rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.not-found-page__link:hover {
-  color: var(--color-purple);
-}
-
-.not-found-page__link:focus-visible {
-  outline: 2px solid var(--color-purple);
-  outline-offset: 6px;
-}

@@ -78,7 +78,8 @@ for (const viewport of [
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(screen.path === '/projects/logobook' ? 'LOGOFOLIO' : screen.title);
       await expect(page.locator('head title')).toHaveCount(1);
       await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
-      await expect(page.getByRole('link', { name: 'На главную' })).toHaveAttribute('href', '/');
+      await expect(page.getByRole('link', { name: 'На главную' })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Открыть меню', exact: true })).toBeVisible();
 
       const geometry = await page.locator('main').evaluate((main) => {
         const heading = main.querySelector('h1')!;

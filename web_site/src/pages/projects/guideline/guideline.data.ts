@@ -4,7 +4,6 @@ export type GuidelineRect = { readonly left: number; readonly top: number; reado
 export type GuidelineArtworkData = { readonly asset: GuidelineAssetId; readonly alt: string; readonly frame: GuidelineRect };
 
 export const ARTWORK = {
-  "cover-outline": { asset: "cover-outline", alt: "Контурный знак лисы студии «ЛОГОПЕДиЯ»", frame: {"left": 23.69964, "top": 21.30958, "width": 50.79584, "height": 48.61108} },
   "cover-icon": { asset: "cover-icon", alt: "Синий квадратный знак студии", frame: {"left": 23.59969, "top": 83.09525, "width": 6.38227, "height": 6.19047} },
   "logo-construction": { asset: "logo-construction", alt: "Построение логотипа лисы по модульной сетке", frame: {"left": 18.08446, "top": 7.61911, "width": 61.24071, "height": 64.71292} },
   "logo-solid": { asset: "logo-solid", alt: "Фирменный синий знак лисы", frame: {"left": 7.61904, "top": 7.61911, "width": 42.64155, "height": 44.71582} },
@@ -31,10 +30,7 @@ export const ARTWORK = {
   "shopper-mockup": { asset: "shopper-mockup", alt: "Шоппер и блокнот с фирменной символикой", frame: {"left": 5.7142, "top": 7.61911, "width": 86.66661, "height": 62.35181} },
   "social-stories-mockup": { asset: "social-stories-mockup", alt: "Мокап историй студии в социальных сетях", frame: {"left": 5.71421, "top": 7.61911, "width": 86.6666, "height": 64.76186} },
   "social-posts-mockup": { asset: "social-posts-mockup", alt: "Мокап публикаций студии в социальных сетях", frame: {"left": 7.61904, "top": 7.61911, "width": 86.66661, "height": 64.86667} },
-  "website-booking": { asset: "website-booking", alt: "Макет страницы записи на урок", frame: {"left": 5.66263, "top": 7.61911, "width": 65.5364, "height": 76.8346} },
-  "website-home": { asset: "website-home", alt: "Полный макет главной страницы студии", frame: {"left": 65.37101, "top": 7.61911, "width": 28.91463, "height": 76.8346} },
-  "website-faq": { asset: "website-faq", alt: "Макет раздела «Часто задаваемые вопросы»", frame: {"left": 7.61904, "top": 7.61912, "width": 86.66661, "height": 52.30006} },
-  "closing-logo": { asset: "closing-logo", alt: "", frame: {"left": 0.0, "top": 0.11912, "width": 99.99993, "height": 99.88088} },
+  "closing-logo": { asset: "closing-logo", alt: "Белый знак лисы студии «ЛОГОПЕДиЯ»", frame: {"left": 23.69964, "top": 21.30958, "width": 50.79584, "height": 48.61108} },
 } as const satisfies Record<GuidelineAssetId, GuidelineArtworkData>;
 
 export const COPY = {
@@ -99,17 +95,6 @@ export const COPY = {
   ],
   social: [
     "Посты в социальных сетях представляют собой короткие тексты, живые фото/видео без постановки, упражнения, разборы ошибок речи, видео-демонстрации, до/после, закулисье занятий, истории успеха.",
-  ],
-  websiteOverview: [
-    "С «Главной страницы» можно перейти на все вышеупомянутые страницы.",
-    "Главная страница представляет собой оз­накомительную информацию о фирме, общую деятельность, перечень услуг и лицах, которые их предоставляют.",
-    "Главная страница состоит из таких бло­ков, как: хедер, «Наши уроки», «Факты, которые говорят», «Ваш педагог», «Часто задаваемые вопросы», футер..",
-  ],
-  websiteBooking: [
-    "На каждой странице можно вос­пользо­ваться услугой и за­писаться на занятия, пере­йдя на страни­цу «Запись на урок».",
-  ],
-  websiteFaq: [
-    "В разделе «Часто задаваемые вопросы» можно задать и получить ответ на свой вопрос или же найти похожий в списке оставленных вопросов в разделе другими пользователями ранее. Чтобы увидеть ответы на вопросы других пользователей до­статочно нажать на стрелку вниз, после чего будет развернут ответ. Для того чтобы задать свой вопрос, необходимо нажать на кнопку «Задать вопрос».",
   ],
 } as const;
 

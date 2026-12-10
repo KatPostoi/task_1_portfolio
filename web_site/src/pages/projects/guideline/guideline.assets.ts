@@ -1,4 +1,3 @@
-import coverOutline from '../../../assets/images/projects/guideline/cover-outline.webp';
 import coverIcon from '../../../assets/images/projects/guideline/cover-icon.webp';
 import logoConstruction from '../../../assets/images/projects/guideline/logo-construction.webp';
 import logoSolid from '../../../assets/images/projects/guideline/logo-solid.webp';
@@ -25,13 +24,9 @@ import posterMockup from '../../../assets/images/projects/guideline/poster-mocku
 import shopperMockup from '../../../assets/images/projects/guideline/shopper-mockup.webp';
 import socialStoriesMockup from '../../../assets/images/projects/guideline/social-stories-mockup.webp';
 import socialPostsMockup from '../../../assets/images/projects/guideline/social-posts-mockup.webp';
-import websiteBooking from '../../../assets/images/projects/guideline/website-booking.webp';
-import websiteHome from '../../../assets/images/projects/guideline/website-home.webp';
-import websiteFaq from '../../../assets/images/projects/guideline/website-faq.webp';
 import closingLogo from '../../../assets/images/projects/guideline/closing-logo.webp';
 
 export const GUIDELINE_ASSETS = {
-  'cover-outline': { src: coverOutline, width: 1116, height: 1068 },
   'cover-icon': { src: coverIcon, width: 159, height: 154 },
   'logo-construction': { src: logoConstruction, width: 1710, height: 1803 },
   'logo-solid': { src: logoSolid, width: 1058, height: 1110 },
@@ -58,9 +53,6 @@ export const GUIDELINE_ASSETS = {
   'shopper-mockup': { src: shopperMockup, width: 2160, height: 1554 },
   'social-stories-mockup': { src: socialStoriesMockup, width: 1461, height: 1097 },
   'social-posts-mockup': { src: socialPostsMockup, width: 1463, height: 1095 },
-  'website-booking': { src: websiteBooking, width: 1920, height: 2251 },
-  'website-home': { src: websiteHome, width: 718, height: 1906 },
-  'website-faq': { src: websiteFaq, width: 1920, height: 1233 },
   'closing-logo': { src: closingLogo, width: 1131, height: 1130 },
 } as const;
 

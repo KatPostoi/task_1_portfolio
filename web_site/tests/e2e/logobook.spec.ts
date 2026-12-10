@@ -103,8 +103,8 @@ test('case works without remote or local web fonts and in a short viewport', asy
   await page.setViewportSize({ width: 320, height: 300 });
   await openBook(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-  await page.getByRole('link', { name: 'На главную' }).focus();
-  await expect(page.getByRole('link', { name: 'На главную' })).toBeFocused();
+  await page.getByRole('button', { name: 'Открыть меню', exact: true }).focus();
+  await expect(page.getByRole('button', { name: 'Открыть меню', exact: true })).toBeFocused();
   await page.locator('.logobook-closing').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Наверх' }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(2);

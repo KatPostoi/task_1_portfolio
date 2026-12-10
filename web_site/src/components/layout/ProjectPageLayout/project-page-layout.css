@@ -4,29 +4,6 @@
   background-color: var(--color-black);
 }
 
-.project-page__back-link {
-  display: inline-block;
-  padding-block: 0.5rem;
-  color: var(--color-light-blue);
-  font-size: 1.125rem;
-  line-height: 1.5;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.project-page__back-link:hover {
-  color: var(--color-purple);
-}
-
-.project-page__back-link:focus-visible {
-  outline: 2px solid var(--color-purple);
-  outline-offset: 6px;
-}
-
-.project-page__header {
-  margin-top: clamp(3rem, 8vw, 7rem);
-}
-
 .project-page__title {
   margin: 0;
   color: var(--color-white);

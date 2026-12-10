@@ -11,19 +11,12 @@
   --logobook-paper: var(--color-white);
   --logobook-ink: #231f20;
   --logobook-plate: #1d1d1d;
-  --logobook-navigation-gutter: clamp(16px, 2.4vw, 32px);
   --logobook-label-size: 3.337cqw;
   --logobook-title-size: 11.441cqw;
   padding: 0;
   background: var(--logobook-paper);
 }
 
-.logobook-page .project-page__back-link {
-  margin: 24px var(--logobook-navigation-gutter);
-  color: var(--color-dark-blue);
-}
-
-.logobook-page .project-page__header { margin-top: 0; }
 .logobook-page .project-page__content {
   margin-top: 0;
   padding-inline: 0;

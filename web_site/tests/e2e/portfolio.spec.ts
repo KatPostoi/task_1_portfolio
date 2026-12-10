@@ -1,3 +1,4 @@
+import { goHomeThroughMenu } from './helpers/navigation';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { PROJECTS } from '../../src/data/projects';
 import { WORK_TIMELINE_EVENTS, WORK_TIMELINE_YEARS } from '../../src/components/home/WorkWrapper/work-timeline.data';
@@ -82,8 +83,7 @@ test('timeline links open all five independent pages and return home', async ({ 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].path === '/projects/logobook' ? 'LOGOFOLIO' : projects[index].title);
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].path === '/projects/logobook' ? 'LOGOFOLIO' : projects[index].title);
-    await page.getByRole('link', { name: 'На главную' }).click();
-    await expect(page).toHaveURL('/');
+    await goHomeThroughMenu(page);
     await expect.poll(() => page.locator('.work-wrapper').evaluate((element) => Boolean(element.style.height))).toBe(true);
   }
 });
@@ -100,8 +100,7 @@ test('direct routes, trailing slashes, aliases, metadata and browser history', a
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Екатерина');
   await page.goto('/unknown-project');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Страница не найдена');
-  await page.getByRole('link', { name: 'На главную' }).click();
-  await expect(page).toHaveURL('/');
+  await goHomeThroughMenu(page);
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Страница не найдена');
   await page.goForward();
