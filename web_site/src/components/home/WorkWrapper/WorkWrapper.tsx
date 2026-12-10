@@ -1,3 +1,4 @@
+import { HOME_SECTION_IDS } from '../../../data/navigation';
 import type { CSSProperties } from 'react';
 import { PROJECTS } from '../../../data/projects';
 import backgroundImage from '../../../assets/images/background_3.png';
@@ -45,6 +46,7 @@ export const WorkWrapper = () => {
 
   return (
     <ScrollDrivenHorizontalSection
+      id={HOME_SECTION_IDS.projects}
       canvasClassName="work-wrapper__canvas"
       className="work-wrapper"
       labelledBy="work-wrapper-title"

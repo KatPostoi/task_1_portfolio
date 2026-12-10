@@ -1,3 +1,4 @@
+import { SiteHeader } from './components/shared/SiteHeader';
 import { HomePage } from './pages/HomePage';
 import { PROJECTS } from './data/projects';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -7,7 +8,7 @@ import { LogobookPage } from './pages/projects/LogobookPage';
 import { LogopediyaPage } from './pages/projects/LogopediyaPage';
 import { NebonsPage } from './pages/projects/NebonsPage';
 
-const App = () => {
+const RouteContent = () => {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   switch (path) {
     case '/':
@@ -39,5 +40,12 @@ const App = () => {
       return <NotFoundPage />;
   }
 };
+
+const App = () => (
+  <>
+    <SiteHeader />
+    <RouteContent />
+  </>
+);
 
 export default App;

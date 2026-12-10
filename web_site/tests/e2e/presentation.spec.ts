@@ -12,6 +12,7 @@ for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
     await expect(page.getByText('Информация о ходе работы', { exact: true })).toHaveCount(0);
     const contactRows = page.locator('.contact-links');
     await expect(contactRows).toHaveCount(2);
+    await expect(page.locator('.contacts__title')).toHaveCSS('padding', '0px');
     for (const row of await contactRows.all()) {
       await expect(row.getByRole('link')).toHaveText(['Telegram @Kat_postoi', 'Behance @Ekaterina_Postoi', 'katpostoy@gmail.com']);
       await expect(row.locator('.contact-links__period')).toHaveText('2018-2026');
@@ -26,12 +27,16 @@ for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
       const year = [...document.querySelectorAll('.work-wrapper__year-label')].find(el => el.textContent === '2026')!.getBoundingClientRect();
       const project = [...document.querySelectorAll('.work-wrapper__event-link')].find(el => el.textContent?.includes('ЛОГОПЕДиЯ'))!.getBoundingClientRect();
       const canvas = document.querySelector('.work-wrapper__canvas')!.getBoundingClientRect();
-      return { sectionGap: contacts.top - work.bottom, contactAlignment: rows[0].map((x, i) => Math.abs(x - rows[1][i])), afterYear: project.left >= year.right, withinCanvas: project.right <= canvas.right + 1, overflow: document.documentElement.scrollWidth - innerWidth };
+      const description = document.querySelector('.work-wrapper__event:last-child .work-wrapper__event-description')!;
+      const textRange = document.createRange();textRange.selectNodeContents(description);
+      const textRows = new Set([...textRange.getClientRects()].map(rect => Math.round(rect.top)));
+      return { sectionGap: contacts.top - work.bottom, contactAlignment: rows[0].map((x, i) => Math.abs(x - rows[1][i])), afterYear: project.left >= year.right, withinCanvas: project.right <= canvas.right + 1, textRows: textRows.size, overflow: document.documentElement.scrollWidth - innerWidth };
     });
     expect(Math.abs(layout.sectionGap)).toBeLessThan(1);
     expect(layout.contactAlignment.every(delta => delta < 1)).toBe(true);
     expect(layout.afterYear).toBe(true);
     expect(layout.withinCanvas).toBe(true);
+    expect(layout.textRows).toBe(1);
     expect(layout.overflow).toBeLessThanOrEqual(1);
   });
 }

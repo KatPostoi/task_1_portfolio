@@ -17,7 +17,7 @@
 
 .work-wrapper__canvas {
   position: relative;
-  inline-size: max(2200px, 240vw);
+  inline-size: max(2800px, 240vw);
   block-size: 100%;
   min-block-size: 100%;
   padding: clamp(2.5rem, 5vw, 4.75rem) var(--work-horizontal-padding);
@@ -131,7 +131,8 @@
 }
 
 .work-wrapper__event:last-child .work-wrapper__event-card {
-  max-width: min(var(--work-event-card-width), 22rem, 88vw);
+  max-width: none;
+  white-space: nowrap;
 }
 
 .work-wrapper__event-card::before {
@@ -164,16 +165,14 @@
 }
 
 @media (max-width: 1024px) {
-  .work-wrapper__event:last-child .work-wrapper__event-card { max-width: min(19rem, 88vw); }
   .work-wrapper__canvas {
-    inline-size: max(2000px, 265vw);
+    inline-size: max(2400px, 265vw);
   }
 }
 
 @media (max-width: 768px) {
-  .work-wrapper__event:last-child .work-wrapper__event-card { max-width: min(15rem, 88vw); }
   .work-wrapper__canvas {
-    inline-size: max(1700px, 320vw);
+    inline-size: max(2200px, 320vw);
     padding-block: 2rem;
   }
 

@@ -1,14 +1,16 @@
+import { useHomeSectionAnchor } from './useHomeSectionAnchor';
 import { MainWrapper } from '../components/layout/MainWrapper';
 import { InformationAboutMe } from '../components/home/InformationAboutMe';
 import { EducationWrapper } from '../components/home/EducationWrapper';
 import { SkillsWrapper } from '../components/home/SkillsWrapper';
 import { CultureOfWork } from '../components/home/CultureOfWork';
 import { WorkWrapper } from '../components/home/WorkWrapper';
-import { Contacts } from '../components/home/Contacts';
+import { Contacts } from '../components/shared/Contacts';
 import './home-page.css';
 import { ScrollToTopButton } from '../components/shared/ScrollToTopButton';
 
 export const HomePage = () => {
+  useHomeSectionAnchor();
   return (
     <div>
       <title>Екатерина Постой — Brand Designer</title>

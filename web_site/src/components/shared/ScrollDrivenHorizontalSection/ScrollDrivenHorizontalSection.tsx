@@ -9,6 +9,7 @@ import './scroll-driven-horizontal-section.css';
 const joinClassNames = (...classNames: Array<string | undefined>) => classNames.filter(Boolean).join(' ');
 
 type ScrollDrivenHorizontalSectionProps = {
+  id?: string;
   children: ReactNode;
   labelledBy: string;
   canvasClassName?: string;
@@ -21,6 +22,7 @@ type ScrollDrivenHorizontalSectionProps = {
 };
 
 export const ScrollDrivenHorizontalSection = ({
+  id,
   children,
   labelledBy,
   canvasClassName,
@@ -69,6 +71,9 @@ export const ScrollDrivenHorizontalSection = ({
 
   return (
     <section
+      id={id}
+      tabIndex={id ? -1 : undefined}
+      data-scroll-layout-ready={sectionHeight > 0}
       aria-labelledby={labelledBy}
       className={joinClassNames(
         'scroll-driven-horizontal-section',

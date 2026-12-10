@@ -36,7 +36,8 @@ export const useScrollDrivenHorizontalSection = ({
     const section = sectionRef.current;
     const viewport = viewportRef.current;
 
-    if (!section || !viewport || !section.contains(target)) return;
+    // The section itself is a page anchor, not an item to reveal horizontally.
+    if (!section || !viewport || target === section || !section.contains(target)) return;
 
     if (isNativeScrollActiveRef.current) {
       target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });

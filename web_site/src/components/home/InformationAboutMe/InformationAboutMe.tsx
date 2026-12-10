@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { HOME_SECTION_IDS } from '../../../data/navigation';
 import ProfilePicture from '../../../assets/images/profile_picture.png';
 import { ProfileImageModal } from './ProfileImageModal';
 import './information-about-me.css';
@@ -19,7 +20,7 @@ export const InformationAboutMe = () => {
   };
 
   return (
-    <section className="information-about-me" aria-labelledby="profile-title">
+    <section id={HOME_SECTION_IDS.about} tabIndex={-1} className="information-about-me" aria-labelledby="profile-title">
       <h1 className="information-about-me__title text-block__xl" id="profile-title">
         <span className="title-part1">
           Екатерина <br />
@@ -38,7 +39,7 @@ export const InformationAboutMe = () => {
         ref={imageTriggerRef}
         type="button"
       >
-        <img src={ProfilePicture} alt={PROFILE_PICTURE_ALT} />
+        <img src={ProfilePicture} width={600} height={600} alt={PROFILE_PICTURE_ALT} />
       </button>
       <p className="information-about-me__description text-block__l">
         Разрабатываю визуальную систему бренда: логотип,гайдлайн, макеты

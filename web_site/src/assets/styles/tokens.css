@@ -19,6 +19,8 @@
   --card-radius: 20px;
   --z-floating: 20;
   --z-modal: 30;
+  --site-header-height: 80px;
+  --site-header-gutter: clamp(16px, 3vw, 32px);
 }
 
 @media (max-width: 1024px) {
@@ -33,6 +35,7 @@
 
 @media (max-width: 768px) {
   :root {
+    --site-header-height: 64px;
     --font-size-s: clamp(16px, calc(13.142857px + 0.892857vw), 20px);
     --font-size-m: clamp(24px, calc(22.571429px + 0.446429vw), 26px);
     --font-size-l: clamp(32px, calc(27.714286px + 1.339286vw), 38px);
