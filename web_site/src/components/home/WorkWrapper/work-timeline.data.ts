@@ -15,7 +15,7 @@ export const WORK_TIMELINE_EVENTS = [
   { projectId: 'brrro', x: 22 },
   { projectId: 'logobook', x: 41 },
   { projectId: 'guideline', x: 60 },
-  { projectId: 'logopediya', x: 79 },
+  { projectId: 'logopediya', x: 84 },
 ] as const satisfies readonly WorkTimelineEvent[];
 
 const yearPositions: Partial<Record<number, number>> = {

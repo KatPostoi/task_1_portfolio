@@ -1,0 +1,9 @@
+.contacts { display: grid; gap: var(--indent-xl); width: 100%; padding: var(--indent-xl) var(--home-gutter) 0; background-color: var(--color-black); }
+.contacts__title { padding-left: var(--indent-m); }
+@media (max-width: 1024px) {
+  .contacts { gap: var(--indent-l); padding-top: var(--indent-l); }
+}
+@media (max-width: 768px) {
+  .contacts { gap: var(--indent-m); padding-top: var(--indent-m); }
+  .contacts__title { padding-left: 0; }
+}

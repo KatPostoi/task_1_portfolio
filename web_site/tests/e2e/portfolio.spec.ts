@@ -338,7 +338,7 @@ test('home landmarks and skill groups describe the actual content', async ({ pag
   await expect(skills.getByRole('list')).toHaveCount(2);
   await expect(skills.getByRole('listitem')).toHaveCount(7);
   await expect(page.getByRole('region', { name: 'Культура работы' }).getByRole('heading')).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'katpostoy@gmail.com' })).toHaveAttribute('href', 'mailto:katpostoy@gmail.com');
+  await expect(page.getByRole('region', { name: 'Контакты', exact: true }).getByRole('link', { name: 'katpostoy@gmail.com' })).toHaveAttribute('href', 'mailto:katpostoy@gmail.com');
 });
 
 test('case content inherits typography without blanket descendant overrides', async ({ page }) => {
