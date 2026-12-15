@@ -92,7 +92,7 @@
 .logobook-concept p { hyphens: manual; }
 .logobook-research-panel > h3 { padding-inline: var(--logobook-gutter); }
 .logobook-audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3.46cqw; margin-inline: var(--logobook-gutter); padding: 0; list-style: none; }
-.logobook-audience li { min-width: 0; }
+.logobook-audience li { display: grid; align-items: end; min-width: 0; }
 .logobook-audience img { display: block; width: 100%; height: auto; }
 .logobook-audience-caption { padding-inline: var(--logobook-gutter); }
 .logobook-moodboard { display: grid; grid-template-columns: 35% minmax(0, 1fr); column-gap: 3.46cqw; margin-inline: var(--logobook-gutter); }
@@ -100,6 +100,19 @@
 .logobook-moodboard img { display: block; width: 100%; height: auto; }
 .logobook-moodboard figcaption { padding-block: 0; }
 .logobook-moodboard__narrow img { width: 64%; }
+/* Shared photo/caption rows align both moodboard columns without cropping. */
+.logobook-moodboard { grid-template-rows: auto auto auto auto; row-gap: var(--logobook-content-gap); }
+.logobook-moodboard__column { grid-row: span 4; grid-template-rows: subgrid; }
+.logobook-moodboard figure { grid-row: span 2; grid-template-rows: subgrid; }
+.logobook-moodboard img { align-self: end; }
+@media (min-width: 1025px) {
+  #logobook-arfe-research .logobook-sheet { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+  #logobook-arfe-research .logobook-leaf__body { min-height: 0; }
+  #logobook-arfe-research .logobook-research-panel { align-content: stretch; grid-template-rows: auto minmax(0, 1fr) auto; }
+  #logobook-arfe-research .logobook-leaf:last-child .logobook-research-panel { grid-template-rows: auto minmax(0, 1fr); }
+  #logobook-arfe-research .logobook-audience { align-self: end; }
+}
+
 
 .logobook-cover { display: grid; place-items: center; position: relative; width: 100%; height: 100svh; color: #fefefe; background: var(--logobook-plate); }
 .logobook-texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

@@ -48,6 +48,7 @@
 .nebons-responsive-card { aspect-ratio: 1; }
 .nebons-laptop { left: calc(66 * var(--nebons-unit)); top: calc(365 * var(--nebons-unit)); width: calc(1149 * var(--nebons-unit)); }
 .nebons-drilling-phone { right: calc(127 * var(--nebons-unit)); top: calc(215 * var(--nebons-unit)); width: calc(299 * var(--nebons-unit)); }
+.nebons-gallery-artwork { position: absolute; inset: clamp(24px, 3cqw, 48px); container-type: inline-size; }
 .nebons-gallery { aspect-ratio: 1342 / 1922; }
 .nebons-questions-screen { left: 0; top: calc(279 * var(--nebons-unit)); width: calc(358 * var(--nebons-unit)); }
 .nebons-gallery-phone { z-index: 1; left: calc(228 * var(--nebons-unit)); top: calc(149 * var(--nebons-unit)); width: calc(559 * var(--nebons-unit)); }
@@ -72,6 +73,7 @@
   .nebons-workers { max-width: 80%; margin: -8px auto 0; }
   .nebons-responsive-card { display: grid; padding: 32px 16px; }
   .nebons-drilling-phone { max-width: 55%; margin-top: -20%; justify-self: end; }
-  .nebons-gallery-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 20px 12px; padding: 24px 12px; }
+  .nebons-gallery-card { padding: 24px; }
+  .nebons-gallery-artwork { position: relative; inset: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 20px 12px; }
   .nebons-pencil { max-width: 65%; margin: 40px auto 0; }
 }

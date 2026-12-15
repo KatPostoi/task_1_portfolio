@@ -61,10 +61,12 @@ export const NebonsContent = () => (
     <section className="nebons-section" aria-label="Галерея, партнёры и видео" data-nebons-block="gallery">
       <div className="nebons-stage nebons-gallery">
         <div className="nebons-card nebons-gallery-card">
-          <Artwork asset="questions-screen" alt="Мобильная страница вопросов о горизонтальном бурении" className="nebons-questions-screen" />
-          <Artwork asset="gallery-phone" alt="Фотогалерея выполненных буровых работ на телефоне" className="nebons-gallery-phone" />
-          <Artwork asset="partners-screen" alt="Мобильный экран с партнёрами Nebons.007" className="nebons-partners-screen" />
-          <Artwork asset="video-screen" alt="Мобильная страница с видеопрезентациями бурового оборудования" className="nebons-video-screen" />
+          <div className="nebons-gallery-artwork">
+            <Artwork asset="questions-screen" alt="Мобильная страница вопросов о горизонтальном бурении" className="nebons-questions-screen" />
+            <Artwork asset="gallery-phone" alt="Фотогалерея выполненных буровых работ на телефоне" className="nebons-gallery-phone" />
+            <Artwork asset="partners-screen" alt="Мобильный экран с партнёрами Nebons.007" className="nebons-partners-screen" />
+            <Artwork asset="video-screen" alt="Мобильная страница с видеопрезентациями бурового оборудования" className="nebons-video-screen" />
+          </div>
         </div>
         <Artwork asset="pencil-illustration" alt="" className="nebons-pencil" />
       </div>

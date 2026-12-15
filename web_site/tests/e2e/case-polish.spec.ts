@@ -135,6 +135,8 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const slug of ['logobook', 'guideline']) {
       await page.goto(`/projects/${slug}`);
+      await page.locator('h1').waitFor();
+      await page.evaluate(() => document.fonts.ready);
       for (const link of await page.locator('.project-navigation a').all()) {
         await link.hover();
         await expect(link).toHaveCSS('color', 'rgb(144, 159, 205)');
