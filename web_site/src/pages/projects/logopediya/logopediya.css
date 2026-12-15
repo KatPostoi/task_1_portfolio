@@ -15,7 +15,7 @@
 .logopediya-screen { display: block; width: 100%; height: auto; }
 .logopediya-figure { min-width: 0; }
 .logopediya-figure .logopediya-screen, .logopediya-full-page, .logopediya-gallery--unframed .logopediya-strip li { box-shadow: none; }
-.logopediya-gallery--unframed:focus-within h2 { text-decoration: underline; text-underline-offset: 8px; }
+.logopediya-gallery--unframed:has(.logopediya-strip:focus-visible) .logopediya-section-heading p { color: var(--color-white); background: var(--logopediya-blue); box-shadow: 0 0 0 6px var(--logopediya-blue); border-radius: 2px; }
 .logopediya-strip li { box-shadow: 0 20px 50px -18px rgb(21 23 58 / 35%); }
 .logopediya-figure figcaption { margin-top: 20px; font-size: clamp(14px, 1.4vw, 20px); }
 .logopediya-hero { height: max(750px, 100svh); padding: 0; overflow: clip; }
@@ -24,7 +24,7 @@
 .logopediya-hero-back, .logopediya-hero-front { position: absolute; width: 49%; box-shadow: 0 30px 60px rgb(20 24 68 / 28%); }
 .logopediya-hero-back { left: 0; top: -13%; }
 .logopediya-hero-front { right: 0; top: 5%; }
-.logopediya-hero-caption { position: absolute; bottom: 0; inset-inline: 0; padding: 48px var(--logopediya-gutter) 40px; background: linear-gradient(transparent, var(--logopediya-paper) 40%); }
+.logopediya-hero-caption { position: absolute; bottom: 0; inset-inline: 0; padding: 48px var(--logopediya-gutter) calc(40px + clamp(18.2px, 1.82vw, 26px)); background: linear-gradient(transparent, var(--logopediya-paper) 40%); }
 .logopediya-hero-caption h2 { margin-block: 8px; font-size: clamp(40px, 5.5vw, 80px); letter-spacing: -0.035em; }
 .logopediya-hero-caption p { font-size: clamp(14px, 1.4vw, 20px); }
 .logopediya-collage { position: relative; aspect-ratio: 1 / 1.35; max-width: 1400px; margin-inline: auto; }
@@ -36,11 +36,7 @@
 .logopediya-collage--services .logopediya-collage-back { top: 10%; right: 0; width: 66%; }
 .logopediya-collage--services .logopediya-collage-upper { top: 3%; left: 0; width: 46%; }
 .logopediya-collage--services .logopediya-collage-lower { bottom: 3%; left: 0; width: 46%; }
-.logopediya-laptop { container-type: inline-size; max-width: 1200px; margin-inline: auto; filter: drop-shadow(0 28px 24px rgb(21 23 58 / 25%)); }
-.logopediya-laptop-display { position: relative; margin-inline: 5%; padding: 2.4cqw 1cqw 1cqw; background: linear-gradient(120deg, #494a50, #111217 40%, #303136); border: 1px solid #686a72; border-radius: 2cqw 2cqw 0.4cqw 0.4cqw; }
-.logopediya-laptop-display::before { content: ''; position: absolute; top: 0.9cqw; left: calc(50% - 0.3cqw); width: 0.6cqw; height: 0.6cqw; border-radius: 50%; background: #07080c; box-shadow: inset 0 0 0 1px #52545d; }
-.logopediya-laptop-base { position: relative; height: 3.2cqw; border-radius: 0.3cqw 0.3cqw 50% 50% / 0.3cqw 0.3cqw 100% 100%; background: linear-gradient(#e9e9eb, #aaaab2 40%, #73747c 75%, #c3c4cb); }
-.logopediya-laptop-base::before { content: ''; position: absolute; top: 0; left: 41%; width: 18%; height: 0.9cqw; border-radius: 0 0 1cqw 1cqw; background: linear-gradient(#aaaab2, #d5d5da); }
+.logopediya-laptop { max-width: 1200px; margin-inline: auto; }
 .logopediya-section-title, .logopediya-section-heading h2 { font-size: clamp(28px, 3.3vw, 48px); font-weight: 500; letter-spacing: -0.025em; }
 .logopediya-section-title { margin-bottom: 48px; }
 .logopediya-full-page { max-width: 1200px; margin-inline: auto; }

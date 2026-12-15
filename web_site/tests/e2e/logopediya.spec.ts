@@ -36,6 +36,7 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       }
     }
     await expect(page.getByRole('heading', { name: 'От структуры к интерфейсу' })).toHaveCount(0);
+    await expect(page.getByText('UX/UI · WEBSITE · 2026', { exact: true })).toHaveCount(0);
     await expect(hero).toHaveCSS('padding', '0px');
     await expect(page.locator('.logopediya-hero-composition')).toHaveCSS('position', 'absolute');
     await expect(page.locator('.logopediya-hero-back img')).toHaveAttribute('src', /home-expanded-.*\.webp$/);
@@ -51,8 +52,8 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       expect(servicePanels[2].top).toBeLessThan(servicePanels[0].bottom);
     }
     expect(await page.locator('[aria-labelledby="logopediya-home-title"]').evaluate(el => el.previousElementSibling?.getAttribute('aria-label'))).toBe('Сайт на ноутбуке');
-    const laptopScreen = page.locator('.logopediya-laptop-display img');
-    await expect(laptopScreen).toHaveAttribute('src', /laptop-screen-.*\.webp$/);
+    const laptopScreen = page.locator('.logopediya-laptop img');
+    await expect(laptopScreen).toHaveAttribute('src', /laptop-mockup-.*\.webp$/);
     const gallery = page.getByRole('list', { name: 'Записаться на урок' });
     await expect(gallery.locator('img')).toHaveCount(4);
     expect(await gallery.locator('img').evaluateAll(nodes => nodes.map(el => el.getAttribute('alt')))).toEqual([
@@ -64,9 +65,10 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
     await gallery.focus();
     await expect(gallery).toBeFocused();
     await expect(gallery).toHaveCSS('outline-style', 'none');
-    await expect(page.getByRole('heading', { name: 'Записаться на урок', exact: true })).toHaveCSS('text-decoration-line', 'underline');
+    await expect(page.getByRole('heading', { name: 'Записаться на урок', exact: true })).toHaveCSS('text-decoration-line', 'none');
     await expect(gallery.locator('li').first()).toHaveCSS('box-shadow', 'none');
     await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('heading', { name: 'Записаться на урок', exact: true })).toHaveCSS('text-decoration-line', 'none');
     await expect.poll(() => gallery.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
     const summary = page.locator('.logopediya-components summary');
     await summary.focus();

@@ -1,5 +1,5 @@
 import business_card from '../../../assets/images/projects/logopediya/business-card.webp';
-import laptop_screen from '../../../assets/images/projects/logopediya/laptop-screen.webp';
+import laptop_mockup from '../../../assets/images/projects/logopediya/laptop-mockup.webp';
 import home from '../../../assets/images/projects/logopediya/home.webp';
 import home_expanded from '../../../assets/images/projects/logopediya/home-expanded.webp';
 import menu from '../../../assets/images/projects/logopediya/menu.webp';
@@ -29,7 +29,7 @@ import faq_9 from '../../../assets/images/projects/logopediya/faq-9.webp';
 
 export const LOGOPEDIYA_ASSETS = {
   'business-card': { src: business_card, width: 1111, height: 638, alt: 'Визитка студии ЛОГОПЕДиЯ' },
-  'laptop-screen': { src: laptop_screen, width: 1437, height: 962, alt: 'Главная страница ЛОГОПЕДиЯ на экране ноутбука' },
+  'laptop-mockup': { src: laptop_mockup, width: 1354, height: 1162, alt: 'Сайт ЛОГОПЕДиЯ на серебристом ноутбуке в ракурсе референса' },
   'home': { src: home, width: 1920, height: 5102, alt: 'Главная страница сайта ЛОГОПЕДиЯ' },
   'home-expanded': { src: home_expanded, width: 1920, height: 5102, alt: 'Главная страница с раскрытыми состояниями блоков' },
   'menu': { src: menu, width: 1920, height: 1080, alt: 'Главная страница с открытой навигацией' },

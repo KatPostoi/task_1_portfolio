@@ -41,7 +41,6 @@ export const LogopediyaContent = () => (
         <div className="logopediya-hero-front"><Screen asset="home" eager decorative /></div>
       </div>
       <div className="logopediya-hero-caption">
-        <p>UX/UI · WEBSITE · 2026</p>
         <h2 id="logopediya-hero-title">ЛОГОПЕДиЯ</h2>
         <p>Студия логопедии и развития речи</p>
       </div>
@@ -53,8 +52,7 @@ export const LogopediyaContent = () => (
 
     <section className="logopediya-stage" aria-label="Сайт на ноутбуке">
       <div className="logopediya-laptop">
-        <div className="logopediya-laptop-display"><Screen asset="laptop-screen" /></div>
-        <div className="logopediya-laptop-base" aria-hidden="true" />
+        <Screen asset="laptop-mockup" />
       </div>
     </section>
 
