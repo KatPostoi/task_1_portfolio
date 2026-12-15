@@ -24,7 +24,7 @@
 .project-navigation__link--next { margin-left: auto; color: var(--project-navigation-next-color, inherit); }
 .project-navigation__arrow { display: block; flex: 0 0 28px; width: 28px; height: 24px; }
 .project-navigation__arrow--next { transform: rotate(180deg); }
-.project-navigation__link:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.project-navigation__link:hover { color: var(--color-purple); }
 .project-navigation__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (max-width: 768px) {
   .project-navigation__link { gap: 8px; }

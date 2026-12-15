@@ -53,7 +53,7 @@ for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
       }));
       expect(blocks.every(block => Math.abs(block.left) < 1 && Math.abs(block.right - availableWidth) < 1)).toBe(true);
       if (width > 1024) expect(blocks.every(block => Math.abs(block.height - 900) < 1)).toBe(true);
-      for (let i = 1; i < blocks.length; i++) expect(Math.abs(blocks[i].top - blocks[i - 1].bottom - 10)).toBeLessThan(1);
+      for (let i = 1; i < blocks.length; i++) expect(Math.abs(blocks[i].top - blocks[i - 1].bottom - 2)).toBeLessThan(1);
     }
   });
 }

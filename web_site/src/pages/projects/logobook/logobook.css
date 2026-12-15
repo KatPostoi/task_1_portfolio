@@ -19,7 +19,7 @@
 
 .logobook-page .project-page__content {
   display: grid;
-  gap: var(--project-block-gap);
+  row-gap: var(--project-block-gap);
   background: var(--color-purple);
   margin-top: 0;
   padding-inline: 0;
@@ -38,7 +38,7 @@
 
 .logobook-content {
   display: grid;
-  gap: var(--project-block-gap);
+  row-gap: var(--project-block-gap);
   background: var(--color-purple);
   width: 100%;
   margin-inline: auto;
@@ -48,7 +48,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: var(--project-block-gap);
+  row-gap: var(--project-block-gap);
   background: var(--color-purple);
 }
 

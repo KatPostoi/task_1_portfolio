@@ -84,7 +84,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
         return { color: getComputedStyle(el).backgroundColor, gap: Math.abs(left.top - right.top) < 1 ? right.left - left.right : right.top - left.bottom };
       }));
       expect(gaps.length).toBeGreaterThan(0);
-      expect(gaps.every(gap => Math.abs(gap.gap - 10) < 1 && gap.color === 'rgb(144, 159, 205)')).toBe(true);
+      expect(gaps.every(gap => Math.abs(gap.gap - (width > 1024 ? 0 : 2)) < 1 && gap.color === 'rgb(144, 159, 205)')).toBe(true);
       if (slug === 'logobook') {
         const next = surface.locator('.project-navigation--bottom a[rel="next"]');
         await next.scrollIntoViewIfNeeded();
@@ -122,3 +122,33 @@ test('overlay links can inherit the black tone of a light project surface', asyn
   });
   for (const link of await page.locator('.project-navigation a').all()) await expect(link).toHaveCSS('color', 'rgb(14, 13, 13)');
 });
+
+for (const width of [390, 1440]) {
+  test(`project links turn purple without underlining on hover at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const slug of ['logobook', 'guideline']) {
+      await page.goto(`/projects/${slug}`);
+      for (const link of await page.locator('.project-navigation a').all()) {
+        await link.hover();
+        await expect(link).toHaveCSS('color', 'rgb(144, 159, 205)');
+        await expect(link.locator('span')).toHaveCSS('text-decoration-line', 'none');
+        await expect(link.locator('path')).toHaveCSS('stroke', 'rgb(144, 159, 205)');
+      }
+    }
+  });
+
+  test(`scroll to top stays at the right edge on home and cases at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const path of ['/', '/projects/logobook', '/projects/guideline']) {
+      await page.goto(path);
+      await page.locator('h1').waitFor();
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const button = page.getByRole('button', { name: 'Наверх', exact: true });
+      await expect(button).toBeVisible();
+      await expect(button).toHaveCSS('right', width <= 768 ? '16px' : '32px');
+      await button.click();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    }
+  });
+}
