@@ -78,7 +78,7 @@ for (const width of [390, 1440]) {
 }
 
 test('all case images and home backgrounds load from the prefixed production assets', async ({ page, request }) => {
-  for (const slug of ['nebons-007', 'logobook', 'guideline']) {
+  for (const slug of ['nebons-007', 'logobook', 'guideline', 'logopediya']) {
     await page.goto(`${prefix}/projects/${slug}/`);await page.locator('h1').waitFor();
     const urls = await page.locator('main img').evaluateAll(nodes => [...new Set((nodes as HTMLImageElement[]).map(el => el.src))]);
     for (const url of urls) {

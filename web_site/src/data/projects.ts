@@ -46,7 +46,7 @@ export const PROJECTS = {
     path: '/projects/logopediya',
     year: 2026,
     isDateApproximate: false,
-    description: 'Айдентика, брендбук и веб-сайт образовательной студии «ЛОГОПЕДиЯ» — проект Екатерины Постой.',
+    description: 'UX/UI-дизайн сайта студии «ЛОГОПЕДиЯ»: страницы занятий, запись на урок, состояния интерфейса и дизайн-система — проект Екатерины Постой.',
   },
 } as const satisfies Record<string, ProjectMetadata>;
 
