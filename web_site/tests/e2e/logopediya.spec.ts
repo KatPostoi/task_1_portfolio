@@ -36,6 +36,10 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       }
     }
     await expect(page.getByRole('heading', { name: 'От структуры к интерфейсу' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Интерфейс в деталях' })).toHaveCount(0);
+    const services = page.locator('[aria-labelledby="logopediya-services-title"]');
+    await expect(services).toHaveCount(1);
+    expect(await services.evaluate(el => [el.previousElementSibling?.getAttribute('aria-labelledby'), el.nextElementSibling?.getAttribute('aria-labelledby')])).toEqual(['logopediya-questions-title', 'logopediya-system-title']);
     await expect(page.getByText('UX/UI · WEBSITE · 2026', { exact: true })).toHaveCount(0);
     await expect(hero).toHaveCSS('padding', '0px');
     await expect(page.locator('.logopediya-hero-composition')).toHaveCSS('position', 'absolute');
@@ -54,6 +58,19 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
     expect(await page.locator('[aria-labelledby="logopediya-home-title"]').evaluate(el => el.previousElementSibling?.getAttribute('aria-label'))).toBe('Сайт на ноутбуке');
     const laptopScreen = page.locator('.logopediya-laptop img');
     await expect(laptopScreen).toHaveAttribute('src', /laptop-mockup-.*\.webp$/);
+    const laptopGeometry = await laptopScreen.evaluate(el => {
+      const image = el as HTMLImageElement;
+      const box = image.getBoundingClientRect();
+      const section = image.closest('section')!;
+      return {
+        // First visible row in the source WebP (excluding alpha <= 5 compression noise).
+        visibleTop: box.top + 112 * box.width / 1354,
+        right: box.right,
+        contentRight: section.getBoundingClientRect().right - parseFloat(getComputedStyle(section).paddingRight),
+      };
+    });
+    expect(Math.abs(laptopGeometry.visibleTop - Math.max(...panels.map(panel => panel.bottom)) - 140)).toBeLessThan(1);
+    expect(Math.abs(laptopGeometry.right - laptopGeometry.contentRight)).toBeLessThan(1);
     const gallery = page.getByRole('list', { name: 'Записаться на урок' });
     await expect(gallery.locator('img')).toHaveCount(4);
     expect(await gallery.locator('img').evaluateAll(nodes => nodes.map(el => el.getAttribute('alt')))).toEqual([
@@ -85,12 +102,12 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
   });
 }
 
-test('all 28 Logopediya exports decode and preserve their proportions in production', async ({ page, request }) => {
+test('all 27 Logopediya exports decode and preserve their proportions in production', async ({ page, request }) => {
   await page.goto('/projects/logopediya');
   await page.locator('h1').waitFor();
   await page.locator('.logopediya-components summary').click();
   const urls = await page.locator('.logopediya-document img').evaluateAll(nodes => [...new Set((nodes as HTMLImageElement[]).map(el => el.src))]);
-  expect(urls).toHaveLength(28);
+  expect(urls).toHaveLength(27);
   const background = await page.locator('.logopediya-stage').first().evaluate(el => getComputedStyle(el, '::before').backgroundImage.slice(4, -1).replace(/^["']|["']$/g, ''));
   const backgroundDimensions = await page.evaluate(async src => { const image = new Image(); image.src = src; await image.decode(); return [image.naturalWidth, image.naturalHeight]; }, background);
   expect(background).toMatch(/data:image\/svg\+xml|zigzag.*\.svg/);

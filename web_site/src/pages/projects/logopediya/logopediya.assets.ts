@@ -2,7 +2,6 @@ import business_card from '../../../assets/images/projects/logopediya/business-c
 import laptop_mockup from '../../../assets/images/projects/logopediya/laptop-mockup.webp';
 import home from '../../../assets/images/projects/logopediya/home.webp';
 import home_expanded from '../../../assets/images/projects/logopediya/home-expanded.webp';
-import menu from '../../../assets/images/projects/logopediya/menu.webp';
 import services_speech from '../../../assets/images/projects/logopediya/services-speech.webp';
 import services_massage from '../../../assets/images/projects/logopediya/services-massage.webp';
 import services_school from '../../../assets/images/projects/logopediya/services-school.webp';
@@ -32,7 +31,6 @@ export const LOGOPEDIYA_ASSETS = {
   'laptop-mockup': { src: laptop_mockup, width: 1354, height: 1162, alt: 'Сайт ЛОГОПЕДиЯ на серебристом ноутбуке в ракурсе референса' },
   'home': { src: home, width: 1920, height: 5102, alt: 'Главная страница сайта ЛОГОПЕДиЯ' },
   'home-expanded': { src: home_expanded, width: 1920, height: 5102, alt: 'Главная страница с раскрытыми состояниями блоков' },
-  'menu': { src: menu, width: 1920, height: 1080, alt: 'Главная страница с открытой навигацией' },
   'services-speech': { src: services_speech, width: 1920, height: 1980, alt: 'Страница логопедических занятий' },
   'services-massage': { src: services_massage, width: 1920, height: 1535, alt: 'Страница логопедического массажа' },
   'services-school': { src: services_school, width: 1920, height: 1871, alt: 'Страница подготовки к школе' },

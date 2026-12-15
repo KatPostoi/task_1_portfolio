@@ -27,16 +27,18 @@
 .logopediya-hero-caption { position: absolute; bottom: 0; inset-inline: 0; padding: 48px var(--logopediya-gutter) calc(40px + clamp(18.2px, 1.82vw, 26px)); background: linear-gradient(transparent, var(--logopediya-paper) 40%); }
 .logopediya-hero-caption h2 { margin-block: 8px; font-size: clamp(40px, 5.5vw, 80px); letter-spacing: -0.035em; }
 .logopediya-hero-caption p { font-size: clamp(14px, 1.4vw, 20px); }
-.logopediya-collage { position: relative; aspect-ratio: 1 / 1.35; max-width: 1400px; margin-inline: auto; }
+.logopediya-collage { position: relative; aspect-ratio: 1 / 1.2; max-width: 1400px; margin-inline: auto; }
 .logopediya-collage > div { position: absolute; box-shadow: 0 25px 45px -12px rgb(21 23 58 / 40%); }
-.logopediya-collage-back { top: 3%; right: 5%; width: 44%; }
+.logopediya-collage-back { top: 0; right: 5%; width: 44%; }
 .logopediya-collage-upper { top: 19%; left: 4%; width: 54%; }
-.logopediya-collage-lower { bottom: 10%; left: 4%; width: 54%; }
+.logopediya-collage-lower { bottom: 0; left: 4%; width: 54%; }
 .logopediya-collage--services { aspect-ratio: 1 / 0.9; }
 .logopediya-collage--services .logopediya-collage-back { top: 10%; right: 0; width: 66%; }
 .logopediya-collage--services .logopediya-collage-upper { top: 3%; left: 0; width: 46%; }
 .logopediya-collage--services .logopediya-collage-lower { bottom: 3%; left: 0; width: 46%; }
-.logopediya-laptop { max-width: 1200px; margin-inline: auto; }
+.logopediya-laptop { display: grid; max-width: 1200px; margin-inline: auto 0; overflow: clip; }
+/* Exclude the mockup's transparent top 112px from the 140px inter-section gap. */
+.logopediya-laptop > .logopediya-screen { margin-top: calc(-100% * 112 / 1354); }
 .logopediya-section-title, .logopediya-section-heading h2 { font-size: clamp(28px, 3.3vw, 48px); font-weight: 500; letter-spacing: -0.025em; }
 .logopediya-section-title { margin-bottom: 48px; }
 .logopediya-full-page { max-width: 1200px; margin-inline: auto; }

@@ -61,21 +61,13 @@ export const LogopediyaContent = () => (
       <div className="logopediya-full-page"><Screen asset="home" /></div>
     </section>
 
-    <section className="logopediya-stage" aria-labelledby="logopediya-services-title">
-      <h2 className="logopediya-section-title" id="logopediya-services-title">Наши уроки</h2>
-      <ScreenCollage back="services-speech" upper="services-massage" lower="services-school" services />
-    </section>
-
     <ScreenGallery id="logopediya-booking" title="Записаться на урок" assets={['booking-start', 'booking-course', 'booking-time', 'booking-ready']} unframed />
     <ScreenGallery id="logopediya-teacher" title="Ваш педагог" assets={['teacher-2', 'teacher-1', 'teacher-3', 'teacher-5']} />
     <ScreenGallery id="logopediya-questions" title="Часто задаваемые вопросы" assets={['faq-1', 'faq-2', 'faq-3', 'faq-4', 'faq-5', 'faq-6', 'faq-7', 'faq-8', 'faq-9']} />
 
-    <section className="logopediya-stage" aria-labelledby="logopediya-details-title">
-      <h2 className="logopediya-section-title" id="logopediya-details-title">Интерфейс в деталях</h2>
-      <div className="logopediya-pair">
-        <ScreenFigure asset="home-expanded" caption="Раскрытые состояния главной страницы" />
-        <ScreenFigure asset="menu" caption="Навигация по сайту" />
-      </div>
+    <section className="logopediya-stage" aria-labelledby="logopediya-services-title">
+      <h2 className="logopediya-section-title" id="logopediya-services-title">Наши уроки</h2>
+      <ScreenCollage back="services-speech" upper="services-massage" lower="services-school" services />
     </section>
 
     <section className="logopediya-stage" aria-labelledby="logopediya-system-title">
