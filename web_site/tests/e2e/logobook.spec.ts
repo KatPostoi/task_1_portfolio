@@ -11,8 +11,8 @@ async function openBook(page: import('@playwright/test').Page) {
 test('logobook includes the entire collection without the contents page', async ({ page }) => {
   await openBook(page);
   await expect(page.getByRole('main')).toHaveCount(1);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('LOGOFOLIO');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('LOGOFOLIO — Проект «Логобук»');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Проект «Логобук»');
+  await expect(page.getByRole('heading', { name: 'LOGOFOLIO', level: 2 })).toHaveClass('logobook-cover__title');
   expect(await page.locator('[data-logobook-block]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-logobook-block')))).toEqual(blocks);
   await expect(page.getByText('Содержание', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Подробное описание проекта скоро появится.')).toHaveCount(0);

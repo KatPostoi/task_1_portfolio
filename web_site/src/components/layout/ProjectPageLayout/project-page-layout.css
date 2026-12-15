@@ -4,16 +4,7 @@
   background-color: var(--color-black);
 }
 
-.project-page__title {
-  margin: 0;
-  color: var(--color-white);
-  font-size: clamp(2.25rem, 5vw, 5rem);
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
 .project-page__content {
-  margin-top: 2rem;
   color: var(--color-light-blue);
   font-size: clamp(1.125rem, 2vw, 1.5rem);
   line-height: 1.5;

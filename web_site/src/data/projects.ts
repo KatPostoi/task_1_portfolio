@@ -45,3 +45,5 @@ export const PROJECTS = {
 } as const satisfies Record<string, ProjectMetadata>;
 
 export type ProjectId = keyof typeof PROJECTS;
+
+export const PROJECT_ORDER = ['nebons-007', 'brrro', 'logobook', 'guideline', 'logopediya'] as const satisfies readonly ProjectId[];

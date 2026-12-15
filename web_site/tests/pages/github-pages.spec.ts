@@ -4,7 +4,7 @@ const prefix = '/task_1_portfolio';
 const projects = [
   ['nebons-007', 'Проект «Nebons.007»'],
   ['brrro', 'Проект «BRRRO»'],
-  ['logobook', 'LOGOFOLIO'],
+  ['logobook', 'Проект «Логобук»'],
   ['guideline', 'Проект «Гайдлайн»'],
   ['logopediya', 'Проект «ЛОГОПЕДиЯ»'],
 ] as const;
@@ -56,6 +56,23 @@ for (const width of [390, 1440]) {
       await expect(page.locator(`#${id}`)).toBeFocused();
       await expect(page.getByRole('dialog')).not.toBeVisible();
       await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+    }
+  });
+
+  test(`project arrows preserve the base and timeline order at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (let i = 0; i < projects.length; i++) {
+      const [slug] = projects[i];
+      const [previousSlug] = projects[(i + projects.length - 1) % projects.length];
+      const [nextSlug, nextTitle] = projects[(i + 1) % projects.length];
+      await page.goto(`${prefix}/projects/${slug}/`);
+      for (const nav of await page.locator('.project-navigation').all()) {
+        await expect(nav.locator('a[rel="prev"]')).toHaveAttribute('href', `${prefix}/projects/${previousSlug}`);
+        await expect(nav.locator('a[rel="next"]')).toHaveAttribute('href', `${prefix}/projects/${nextSlug}`);
+      }
+      await page.locator('.project-navigation').last().locator('a[rel="next"]').click();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(nextTitle);
+      await expect(page).toHaveURL(`${prefix}/projects/${nextSlug}/`);
     }
   });
 }

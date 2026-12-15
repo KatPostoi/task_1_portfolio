@@ -1,5 +1,4 @@
 .project-page.guideline-page {
-  --guideline-navigation-gutter: clamp(16px, 2.4vw, 32px);
   --guideline-paper: var(--color-white);
   --guideline-ink: #2e2f32;
   --guideline-label-blue: #24408f;
@@ -11,8 +10,6 @@
   padding: 0;
   background: var(--guideline-paper);
 }
-.guideline-page .project-page__header { width: calc(100% - var(--guideline-navigation-gutter) * 2); margin: 24px auto 40px; }
-.guideline-page .project-page__title { color: var(--guideline-ink); }
 .guideline-page .project-page__content { margin-top: 0; padding-inline: 0; }
 .guideline-document { display: grid; gap: 0; width: 100%; margin-inline: auto; font-family: var(--font-family-body); font-weight: 400; font-stretch: 100%; font-kerning: normal; line-height: 1.2; color: var(--guideline-ink); }
 .guideline-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -44,7 +41,6 @@
 .guideline-variants-legend--upper { top: 13.42%; color: var(--color-white); }
 .guideline-cross-outs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: #ef3a36; stroke-width: 4; }
 .guideline-graphic-examples, .guideline-clearspace-measures { position: absolute; inset: 0; }
-.guideline-badge-mark { position: absolute; top: 93.095%; left: 49.047%; width: 6.9166%; height: 2.9272%; background: #231f20; }
 
 @media (max-width: 1024px) {
   .guideline-spread { grid-template-columns: minmax(0, 1fr); }

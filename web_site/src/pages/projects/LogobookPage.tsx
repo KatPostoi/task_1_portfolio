@@ -5,7 +5,8 @@ import { LogobookContent, LogobookCover } from './logobook';
 
 export const LogobookPage = () => (
   <>
-    <ProjectPageLayout project={PROJECTS.logobook} className="logobook-page" header={<LogobookCover />}>
+    <ProjectPageLayout project={PROJECTS.logobook} className="logobook-page">
+      <LogobookCover />
       <LogobookContent />
     </ProjectPageLayout>
     <ScrollToTopButton />

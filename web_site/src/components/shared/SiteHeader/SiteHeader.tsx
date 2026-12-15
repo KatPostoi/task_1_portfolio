@@ -11,7 +11,7 @@ const MenuIcon = ({ expanded }: { expanded: boolean }) => (
   </span>
 );
 
-export const SiteHeader = () => {
+export const SiteHeader = ({ title }: { title?: string }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -116,7 +116,7 @@ export const SiteHeader = () => {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${title ? ' site-header--project' : ''}`}>
         <button
           className="site-header__toggle"
           type="button"
@@ -128,10 +128,11 @@ export const SiteHeader = () => {
         >
           <MenuIcon expanded={isVisible} />
         </button>
+        {title && <h1 className="site-header__title" id="project-title">{title}</h1>}
       </header>
       {createPortal(
         <dialog
-          className={`site-menu${isVisible ? ' site-menu--visible' : ''}`}
+          className={`site-menu${title ? ' site-menu--project' : ''}${isVisible ? ' site-menu--visible' : ''}`}
           id="site-menu"
           aria-label="Навигация по сайту"
           ref={dialogRef}

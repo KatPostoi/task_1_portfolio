@@ -29,6 +29,7 @@ test('guideline preserves retained PDF content and ends with social applications
   await expect(page.getByText('Содержание', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Подробное описание проекта скоро появится.')).toHaveCount(0);
   await expect(page.locator('.guideline-folio')).toHaveCount(0);
+  await expect(page.locator('.guideline-badge-mark')).toHaveCount(0);
   await expect(page.getByText('Веб-сайт', { exact: true })).toHaveCount(0);
   await expect(page.locator('.guideline-document [data-guideline-block]').last()).toHaveAttribute('data-guideline-block', 'social');
   await expect(page.locator('.guideline-cover').getByText('Постой Екатерина Евгеньевна', { exact: true })).toHaveCount(0);

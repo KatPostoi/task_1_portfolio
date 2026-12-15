@@ -1,4 +1,4 @@
-import { PROJECTS, type ProjectId } from '../../../data/projects';
+import { PROJECTS, PROJECT_ORDER, type ProjectId } from '../../../data/projects';
 
 export type WorkTimelineYear = {
   value: string;
@@ -10,13 +10,13 @@ type WorkTimelineEvent = {
   x: number;
 };
 
-export const WORK_TIMELINE_EVENTS = [
-  { projectId: 'nebons-007', x: 2.5 },
-  { projectId: 'brrro', x: 22 },
-  { projectId: 'logobook', x: 41 },
-  { projectId: 'guideline', x: 60 },
-  { projectId: 'logopediya', x: 84 },
-] as const satisfies readonly WorkTimelineEvent[];
+const eventPositions: Record<ProjectId, number> = {
+  'nebons-007': 2.5, brrro: 22, logobook: 41, guideline: 60, logopediya: 84,
+};
+
+export const WORK_TIMELINE_EVENTS: readonly WorkTimelineEvent[] = PROJECT_ORDER.map(projectId => ({
+  projectId, x: eventPositions[projectId],
+}));
 
 const yearPositions: Partial<Record<number, number>> = {
   2024: 6,

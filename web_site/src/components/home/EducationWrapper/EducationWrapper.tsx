@@ -1,23 +1,14 @@
-import { ScrollDrivenHorizontalSection } from '../../shared/ScrollDrivenHorizontalSection';
 import { EDUCATION_STEPS } from './education-steps.data';
 import './education-wrapper.css';
 
 export const EducationWrapper = () => {
   return (
-    <ScrollDrivenHorizontalSection
-      canvasClassName="education-wrapper__canvas"
-      className="education-wrapper"
-      heightMode="content"
-      labelledBy="education-wrapper-title"
-      mobileScrollMode="native"
-      overlay={
-        <header className="education-wrapper__header">
-          <h2 className="education-wrapper__title text-block__xl text-color-dark-blue" id="education-wrapper-title">
-            Образование
-          </h2>
-        </header>
-      }
-    >
+    <section className="education-wrapper" aria-labelledby="education-wrapper-title">
+      <header className="education-wrapper__header">
+        <h2 className="education-wrapper__title text-block__xl text-color-dark-blue" id="education-wrapper-title">
+          Образование
+        </h2>
+      </header>
       <ol className="education-wrapper__steps" aria-label="Образование">
         {EDUCATION_STEPS.map(({ direction, id, institution, period, stepLabel, tone }) => (
           <li className="education-wrapper__step" key={id}>
@@ -30,6 +21,6 @@ export const EducationWrapper = () => {
           </li>
         ))}
       </ol>
-    </ScrollDrivenHorizontalSection>
+    </section>
   );
 };

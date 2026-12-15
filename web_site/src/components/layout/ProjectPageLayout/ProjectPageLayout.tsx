@@ -1,26 +1,25 @@
 import type { ReactNode } from 'react';
 import type { ProjectMetadata } from '../../../data/projects';
 import { Contacts } from '../../shared/Contacts';
+import { ProjectNavigation } from '../../shared/ProjectNavigation';
 import './project-page-layout.css';
 
 type ProjectPageLayoutProps = {
   project: ProjectMetadata;
   children: ReactNode;
   className?: string;
-  header?: ReactNode;
 };
 
-export const ProjectPageLayout = ({ project, children, className, header }: ProjectPageLayoutProps) => {
+export const ProjectPageLayout = ({ project, children, className }: ProjectPageLayoutProps) => {
   return (
     <>
-      <main className={['project-page', className].filter(Boolean).join(' ')}>
+      <ProjectNavigation project={project} position="top" />
+      <main className={['project-page', className].filter(Boolean).join(' ')} aria-labelledby="project-title">
         <title>{`${project.title} — Екатерина Постой`}</title>
         <meta name="description" content={project.description} />
-        <header className="project-page__header">
-          {header === undefined ? <h1 className="project-page__title">{project.title}</h1> : header}
-        </header>
         <div className="project-page__content">{children}</div>
       </main>
+      <ProjectNavigation project={project} position="bottom" />
       <Contacts />
     </>
   );

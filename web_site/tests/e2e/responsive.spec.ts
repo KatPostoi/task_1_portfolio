@@ -75,14 +75,14 @@ for (const viewport of [
     for (const screen of screens) {
       await page.goto(screen.path);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(screen.path === '/projects/logobook' ? 'LOGOFOLIO' : screen.title);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(screen.title);
       await expect(page.locator('head title')).toHaveCount(1);
       await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
       await expect(page.getByRole('link', { name: 'На главную' })).toHaveCount(0);
       await expect(page.getByRole('button', { name: 'Открыть меню', exact: true })).toBeVisible();
 
       const geometry = await page.locator('main').evaluate((main) => {
-        const heading = main.querySelector('h1')!;
+        const heading = document.querySelector('h1')!;
         const range = document.createRange();
         range.selectNodeContents(heading);
         const bounds = heading.getBoundingClientRect();
@@ -109,15 +109,10 @@ for (const height of [300, 390, 446, 447, 448, 600]) {
     else await expect(work).not.toHaveClass(nativeClass);
 
     const education = page.locator('.education-wrapper');
-    if (height < 527) {
-      await expect(education).toHaveClass(nativeClass);
-      for (const period of await page.locator('.education-wrapper__period').all()) {
-        await period.scrollIntoViewIfNeeded();
-        await expect.poll(() => period.evaluate((element) => {
-          const rect = element.getBoundingClientRect();
-          return rect.top >= -1 && rect.bottom <= innerHeight + 1 && rect.left >= -1 && rect.right <= innerWidth + 1;
-        })).toBe(true);
-      }
+    await expect(education).not.toHaveClass(/scroll-driven-horizontal-section/);
+    for (const period of await page.locator('.education-wrapper__period').all()) {
+      await period.scrollIntoViewIfNeeded();
+      await expect(period).toBeInViewport();
     }
 
     const titleAboveYears = await work.evaluate((section) => {

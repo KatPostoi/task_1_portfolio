@@ -21,7 +21,7 @@ export const GuidelineDocument = () => (
     <GraphicPrinciplesSpread />
     <GraphicApplicationsSpread />
     <GuidelineApplicationSpread application={APPLICATIONS.businessCard} />
-    <GuidelineApplicationSpread application={APPLICATIONS.badge}><span className="guideline-badge-mark" aria-hidden="true" /></GuidelineApplicationSpread>
+    <GuidelineApplicationSpread application={APPLICATIONS.badge} />
     <GuidelineApplicationSpread application={APPLICATIONS.notebook} />
     <PosterShopperSpread />
     <SocialSpread />

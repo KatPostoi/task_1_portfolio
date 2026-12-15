@@ -80,9 +80,9 @@ test('timeline links open all five independent pages and return home', async ({ 
     await expect(link).toHaveAttribute('href', projects[index].path);
     await link.click();
     await expect(page).toHaveURL(projects[index].path);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].path === '/projects/logobook' ? 'LOGOFOLIO' : projects[index].title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].title);
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].path === '/projects/logobook' ? 'LOGOFOLIO' : projects[index].title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(projects[index].title);
     await goHomeThroughMenu(page);
     await expect.poll(() => page.locator('.work-wrapper').evaluate((element) => Boolean(element.style.height))).toBe(true);
   }
@@ -91,7 +91,7 @@ test('timeline links open all five independent pages and return home', async ({ 
 test('direct routes, trailing slashes, aliases, metadata and browser history', async ({ page }) => {
   for (const project of projects) {
     await page.goto(`${project.path}/?preview=1#details`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.path === '/projects/logobook' ? 'LOGOFOLIO' : project.title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.title);
     await expect(page).toHaveTitle(new RegExp(project.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     await expect(page.locator('head title')).toHaveCount(1);
     await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
@@ -124,11 +124,12 @@ test('Tab and Shift+Tab keep every timeline link visible', async ({ page }) => {
 
 test('native wheel scrolls the section once and releases the page at boundaries', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
-  const track = page.locator('.education-wrapper .scroll-driven-horizontal-section__track');
+  const track = page.locator('.work-wrapper .scroll-driven-horizontal-section__track');
   await track.scrollIntoViewIfNeeded();
   const box = await track.boundingBox();
-  if (!box) throw new Error('Education track has no bounds');
+  if (!box) throw new Error('Timeline track has no bounds');
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   const top = await page.evaluate(() => scrollY);
   await page.mouse.wheel(0, 200);
@@ -141,11 +142,12 @@ test('native wheel scrolls the section once and releases the page at boundaries'
 
 test('horizontal wheel uses one native scroll without moving the page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
-  const track = page.locator('.education-wrapper .scroll-driven-horizontal-section__track');
+  const track = page.locator('.work-wrapper .scroll-driven-horizontal-section__track');
   await track.scrollIntoViewIfNeeded();
   const box = await track.boundingBox();
-  if (!box) throw new Error('Education track has no bounds');
+  if (!box) throw new Error('Timeline track has no bounds');
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   const top = await page.evaluate(() => scrollY);
   await page.mouse.wheel(200, 0);
@@ -198,7 +200,7 @@ test('reduced motion is native, including live mode changes', async ({ page }) =
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
-  for (const selector of ['.education-wrapper', '.work-wrapper']) {
+  for (const selector of ['.work-wrapper']) {
     await expect(page.locator(selector)).toHaveClass(/--native-scroll/);
     await expect(page.locator(`${selector} .scroll-driven-horizontal-section__track`)).toHaveCSS('transform', 'none');
   }
@@ -245,29 +247,30 @@ for (const width of [320, 390]) {
 }
 
 test('resize clears native offsets and keeps the focused project visible', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 900 });
+  await page.setViewportSize({ width: 390, height: 300 });
   await openHome(page);
-  const education = page.locator('.education-wrapper');
-  const track = education.locator('.scroll-driven-horizontal-section__track');
-  await expect(education).toHaveClass(/--native-scroll/);
-  await track.evaluate((element) => { element.scrollLeft = 150; });
+  const work = page.locator('.work-wrapper');
+  const track = work.locator('.scroll-driven-horizontal-section__track');
+  await expect(work).toHaveClass(/--native-scroll/);
+  await track.evaluate(element => { element.scrollLeft = 150; });
   const last = page.locator('.work-wrapper__event-link').last();
   await last.focus();
   await expectVisibleFocus(last);
   await page.setViewportSize({ width: 1024, height: 900 });
-  await expect(education).not.toHaveClass(/--native-scroll/);
-  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBe(0);
+  await expect(work).not.toHaveClass(/--native-scroll/);
+  await expect.poll(() => track.evaluate(element => element.scrollLeft)).toBe(0);
   await expectVisibleFocus(last);
-  await page.setViewportSize({ width: 390, height: 900 });
-  await expect(education).toHaveClass(/--native-scroll/);
+  await page.setViewportSize({ width: 390, height: 300 });
+  await expect(work).toHaveClass(/--native-scroll/);
   await expectVisibleFocus(last);
 });
 
 test('wheel guards preserve modified gestures and normalize line/page units', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
-  const track = page.locator('.education-wrapper .scroll-driven-horizontal-section__track');
-  await expect(page.locator('.education-wrapper')).toHaveClass(/--native-scroll/);
+  const track = page.locator('.work-wrapper .scroll-driven-horizontal-section__track');
+  await expect(page.locator('.work-wrapper')).toHaveClass(/--native-scroll/);
   const guarded = await track.evaluate((element) => {
     return [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { cancelable: false }, { deltaX: 200 }].map((options) => {
       element.scrollLeft = 0;

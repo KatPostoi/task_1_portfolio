@@ -9,8 +9,7 @@ import { LogopediyaPage } from './pages/projects/LogopediyaPage';
 import { NebonsPage } from './pages/projects/NebonsPage';
 import { getRoutePath } from './utils/app-paths';
 
-const RouteContent = () => {
-  const path = getRoutePath(window.location.pathname);
+const RouteContent = ({ path }: { path: string | null }) => {
   switch (path) {
     case '/':
     case '/home': {
@@ -42,11 +41,15 @@ const RouteContent = () => {
   }
 };
 
-const App = () => (
-  <>
-    <SiteHeader />
-    <RouteContent />
-  </>
-);
+const App = () => {
+  const path = getRoutePath(window.location.pathname);
+  const project = Object.values(PROJECTS).find(item => item.path === path);
+  return (
+    <>
+      <SiteHeader title={project?.title} />
+      <RouteContent path={path} />
+    </>
+  );
+};
 
 export default App;
