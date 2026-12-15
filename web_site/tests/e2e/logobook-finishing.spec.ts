@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const width of [320, 390, 768, 1024, 1025, 1440, 2560]) {
-  test(`logobook cover, full-width sheets and logo plates align at ${width}px`, async ({ page }) => {
+  test(`logobook cover, side gutters, centered rules and logo plates align at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/projects/logobook');
     await page.locator('h1').waitFor();
@@ -14,8 +14,31 @@ for (const width of [320, 390, 768, 1024, 1025, 1440, 2560]) {
     });
     expect(coverAlignment).toBeLessThan(1);
     await expect(page.locator('.logobook-page .project-page__content')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-    const lines = await page.locator('[data-logobook-block], .logobook-leaf').evaluateAll(nodes => nodes.map(node => getComputedStyle(node, '::before').content));
-    expect(lines.every(content => content === 'none')).toBe(true);
+    const lines = await page.locator('.logobook-content > *').evaluateAll(nodes => nodes.map((node, index) => {
+      const style = getComputedStyle(node, '::before');
+      const previous = index > 0 ? nodes[index - 1].getBoundingClientRect() : null;
+      return {
+        id: node.getAttribute('data-logobook-block'),
+        content: style.content,
+        color: style.backgroundColor,
+        thickness: parseFloat(style.height),
+        center: previous ? node.getBoundingClientRect().top + parseFloat(style.top) + parseFloat(style.height) / 2 - previous.bottom : null,
+      };
+    }));
+    for (const line of lines) {
+      if (line.id === 'chameleon' || line.id === 'closing') {
+        expect(line.content).toBe('none');
+      } else {
+        expect(line.color).toBe('rgb(144, 159, 205)');
+        expect(line.thickness).toBe(2);
+        expect(Math.abs(line.center! - 70)).toBeLessThan(1);
+      }
+    }
+    const verticalPadding = await page.locator('.logobook-assignment, .logobook-study-caption, .logobook-mockup-caption, .logobook-protect-description, .logobook-concept, .logobook-research-panel > h3, .logobook-audience-caption, .logobook-moodboard figcaption').evaluateAll(nodes => nodes.map(node => {
+      const style = getComputedStyle(node);
+      return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    }));
+    expect(verticalPadding.every(padding => padding === 0)).toBe(true);
     const plates = page.locator('.logobook-logo-plate');
     await expect(plates).toHaveCount(10);
     for (const plate of await plates.all()) {

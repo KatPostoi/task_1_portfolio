@@ -47,7 +47,7 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
       const image = node as HTMLImageElement;
       const rect = image.getBoundingClientRect();
       const leaf = image.closest('.logobook-leaf')!.getBoundingClientRect();
-      return Math.abs(rect.left - leaf.left) < 1 && Math.abs(rect.right - leaf.right) < 1
+      return Math.abs(rect.left - leaf.left - leaf.width * 0.085) < 1 && Math.abs(leaf.right - rect.right - leaf.width * 0.085) < 1
         && Math.abs(rect.width / rect.height - Number(image.getAttribute('width')) / Number(image.getAttribute('height'))) < 0.003;
     }))).toBe(true);
     const textIssues = await page.locator('.logobook-study-caption, .logobook-protect-description, .logobook-concept p, .logobook-cover__subtitle, .logobook-moodboard figcaption').evaluateAll((nodes) => nodes.flatMap((node) => {
@@ -65,6 +65,9 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
       }));
       expect(rectangles[1].left).toBeGreaterThan(rectangles[0].left);
       expect(rectangles[columns].top).toBeGreaterThanOrEqual(rectangles[0].bottom - 1);
+      if (selector === '.logobook-audience li') {
+        expect(Math.abs(rectangles[3].top - Math.max(...rectangles.slice(0, 3).map(rect => rect.bottom)))).toBeLessThan(1);
+      }
     }
     const moodboard = await page.locator('.logobook-moodboard__column').evaluateAll(columns => columns.map(column => ({
       x: column.getBoundingClientRect().left,

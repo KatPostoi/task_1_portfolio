@@ -38,7 +38,7 @@ export const ArfeResearchSpread = () => (
           {[[moodboard[0], moodboard[2]], [moodboard[1], moodboard[3]]].map(column => (
             <div className="logobook-moodboard__column" key={column[0].asset}>
               {column.map(item => (
-                <figure key={item.asset}>
+                <figure className={item.asset === 'moodboard-style' ? 'logobook-moodboard__narrow' : undefined} key={item.asset}>
                   <LogobookImage asset={item.asset} alt={item.alt} />
                   <figcaption>{item.caption}</figcaption>
                 </figure>

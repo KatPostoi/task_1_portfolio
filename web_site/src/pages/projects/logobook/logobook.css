@@ -12,6 +12,8 @@
   --logobook-plate: #1d1d1d;
   --logobook-label-size: clamp(12px, 3.337cqw, 28px);
   --logobook-block-gap: 140px;
+  --logobook-gutter: 8.5%;
+  --logobook-divider-thickness: 2px;
   padding: 0;
   background: var(--logobook-paper);
 }
@@ -32,27 +34,36 @@
   line-height: 1.2;
 }
 .logobook-content { display: grid; gap: var(--logobook-block-gap); width: 100%; }
-.logobook-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.logobook-spread { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.logobook-content > .logobook-spread + .logobook-spread::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc((var(--logobook-block-gap) + var(--logobook-divider-thickness)) / -2);
+  height: var(--logobook-divider-thickness);
+  background: var(--color-purple);
+}
 .logobook-leaf { position: relative; min-width: 0; background: var(--logobook-paper); color: var(--logobook-ink); }
 .logobook-sheet { container-type: inline-size; position: relative; width: 100%; }
 .logobook-leaf__body { font-size: var(--logobook-label-size); }
-.logobook-assignment { padding: 16px; text-align: right; font-size: var(--logobook-label-size); }
-.logobook-mockup-caption { padding: 0 16px 16px; font-size: inherit; font-weight: inherit; }
+.logobook-assignment { padding-inline: var(--logobook-gutter); text-align: right; font-size: var(--logobook-label-size); }
+.logobook-mockup-caption { padding-inline: var(--logobook-gutter); font-size: inherit; font-weight: inherit; }
 .logobook-mockups { display: grid; }
-.logobook-mockups img { display: block; width: 100%; height: auto; }
+.logobook-mockups img { display: block; width: calc(100% - 2 * var(--logobook-gutter)); height: auto; margin-inline: auto; }
 
 /* The mockup column defines the shared height; both panels finish on its image edge. */
 .logobook-study-leaf .logobook-sheet { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; }
 .logobook-study-leaf .logobook-leaf__body { display: grid; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 0; }
 .logobook-study-top { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
-.logobook-construction { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.logobook-study-caption { padding: 16px; font-size: inherit; font-weight: inherit; }
+.logobook-construction { display: block; align-self: start; width: 44.7%; height: auto; max-height: 100%; min-height: 0; margin-inline: auto; object-fit: contain; }
+.logobook-study-caption { padding-inline: var(--logobook-gutter) 4%; font-size: inherit; font-weight: inherit; }
 .logobook-logo-plate { position: relative; display: grid; place-items: center; min-height: 0; background: var(--logobook-plate); }
 .logobook-logo { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 72%; max-height: 72%; object-fit: contain; }
-.logobook-protect-study .logobook-study-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.logobook-protect-description { padding: 16px; text-align: left; hyphens: manual; }
+.logobook-protect-study .logobook-study-top { grid-template-columns: 53.5% minmax(0, 1fr); }
+.logobook-protect-study .logobook-construction { width: 83.9%; margin-inline: 15.89% 0; }
+.logobook-protect-description { padding-inline: 8% 18.3%; text-align: left; hyphens: manual; }
 .logobook-protect-study .logobook-study-caption { grid-column: 1 / -1; }
-.logobook-associations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px; font-size: clamp(9px, 1.55cqw, 14px); }
+.logobook-associations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; padding-inline: var(--logobook-gutter); font-size: clamp(9px, 1.55cqw, 14px); }
 .logobook-association {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1.3cqw max-content 1.3cqw minmax(0, 1fr);
@@ -72,21 +83,21 @@
 .logobook-association__line--west { grid-area: line-west; }
 .logobook-association__line--north, .logobook-association__line--south { justify-self: center; height: 100%; border-left: 1px solid currentColor; }
 .logobook-association__line--east, .logobook-association__line--west { width: 100%; border-top: 1px solid currentColor; }
-.logobook-protect-mockup-caption { padding-top: 16px; }
 
-.logobook-concept { padding: 0 16px 16px; }
+.logobook-concept { padding-inline: var(--logobook-gutter); }
 .logobook-concept h2, .logobook-research-panel h3 { font-size: inherit; font-weight: inherit; }
 .logobook-concept h2 { margin-bottom: 0.9em; }
 .logobook-concept p { hyphens: manual; }
-.logobook-research-panel > h3 { padding: 0 16px 16px; }
-.logobook-audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
+.logobook-research-panel > h3 { padding-inline: var(--logobook-gutter); }
+.logobook-audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3.46cqw; margin-inline: var(--logobook-gutter); padding: 0; list-style: none; }
 .logobook-audience li { min-width: 0; }
 .logobook-audience img { display: block; width: 100%; height: auto; }
-.logobook-audience-caption { padding: 16px; }
-.logobook-moodboard { display: grid; grid-template-columns: 35% minmax(0, 1fr); }
+.logobook-audience-caption { padding-inline: var(--logobook-gutter); }
+.logobook-moodboard { display: grid; grid-template-columns: 35% minmax(0, 1fr); column-gap: 3.46cqw; margin-inline: var(--logobook-gutter); }
 .logobook-moodboard figure { min-width: 0; }
 .logobook-moodboard img { display: block; width: 100%; height: auto; }
-.logobook-moodboard figcaption { padding: 16px; }
+.logobook-moodboard figcaption { padding-block: 0; }
+.logobook-moodboard__narrow img { width: 64%; }
 
 .logobook-cover { display: grid; place-items: center; position: relative; width: 100%; height: 100svh; color: #fefefe; background: var(--logobook-plate); }
 .logobook-texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

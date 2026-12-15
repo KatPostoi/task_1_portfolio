@@ -30,7 +30,7 @@ export const ProtectSpread = () => (
           </figure>
         ))}
       </div>
-      <p className="logobook-mockup-caption logobook-protect-mockup-caption">/ mockup</p>
+      <p className="logobook-mockup-caption">/ mockup</p>
       <div className="logobook-mockups"><LogobookImage {...PROTECT_ART.mockup} /></div>
     </LogobookLeaf>
   </LogobookSpread>
