@@ -82,6 +82,10 @@ test('all case images and home backgrounds load from the prefixed production ass
     await page.goto(`${prefix}/projects/${slug}/`);await page.locator('h1').waitFor();
     const urls = await page.locator('main img').evaluateAll(nodes => [...new Set((nodes as HTMLImageElement[]).map(el => el.src))]);
     for (const url of urls) {
+      if (url.startsWith('data:')) {
+        expect(url).toMatch(/^data:image\/webp;base64,/);
+        continue;
+      }
       expect(new URL(url).pathname).toMatch(/^\/task_1_portfolio\/assets\//);
       const response = await request.get(url);
       expect(response.status()).toBe(200);

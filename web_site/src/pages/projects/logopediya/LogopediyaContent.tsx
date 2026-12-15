@@ -13,8 +13,16 @@ const ScreenFigure = ({ asset, caption }: { asset: LogopediyaAssetId; caption: s
   </figure>
 );
 
-const ScreenGallery = ({ id, title, assets }: { id: string; title: string; assets: readonly LogopediyaAssetId[] }) => (
-  <section className="logopediya-stage logopediya-gallery" aria-labelledby={`${id}-title`}>
+const ScreenCollage = ({ back, upper, lower, services = false }: { back: LogopediyaAssetId; upper: LogopediyaAssetId; lower: LogopediyaAssetId; services?: boolean }) => (
+  <div className={`logopediya-collage${services ? ' logopediya-collage--services' : ''}`}>
+    <div className="logopediya-collage-back"><Screen asset={back} /></div>
+    <div className="logopediya-collage-upper"><Screen asset={upper} /></div>
+    <div className="logopediya-collage-lower"><Screen asset={lower} /></div>
+  </div>
+);
+
+const ScreenGallery = ({ id, title, assets, unframed = false }: { id: string; title: string; assets: readonly LogopediyaAssetId[]; unframed?: boolean }) => (
+  <section className={`logopediya-stage logopediya-gallery${unframed ? ' logopediya-gallery--unframed' : ''}`} aria-labelledby={`${id}-title`}>
     <div className="logopediya-section-heading">
       <h2 id={`${id}-title`}>{title}</h2>
       <p id={`${id}-hint`}>Листайте, чтобы посмотреть все состояния →</p>
@@ -28,8 +36,8 @@ const ScreenGallery = ({ id, title, assets }: { id: string; title: string; asset
 export const LogopediyaContent = () => (
   <div className="logopediya-document">
     <section className="logopediya-stage logopediya-hero" aria-labelledby="logopediya-hero-title">
-      <div className="logopediya-hero-composition" aria-hidden="true">
-        <div className="logopediya-hero-back"><Screen asset="home-expanded" eager decorative /></div>
+      <div className="logopediya-hero-composition">
+        <div className="logopediya-hero-back"><Screen asset="badge" eager /></div>
         <div className="logopediya-hero-front"><Screen asset="home" eager decorative /></div>
       </div>
       <div className="logopediya-hero-caption">
@@ -40,10 +48,13 @@ export const LogopediyaContent = () => (
     </section>
 
     <section className="logopediya-stage" aria-label="Обзор экранов сайта">
-      <div className="logopediya-collage">
-        <div className="logopediya-collage-main"><Screen asset="home" /></div>
-        <div className="logopediya-collage-service"><Screen asset="services-speech" /></div>
-        <div className="logopediya-collage-teacher"><Screen asset="teacher-2" /></div>
+      <ScreenCollage back="home" upper="booking-start" lower="business-card" />
+    </section>
+
+    <section className="logopediya-stage" aria-label="Сайт на ноутбуке">
+      <div className="logopediya-laptop">
+        <div className="logopediya-laptop-display"><Screen asset="laptop-screen" /></div>
+        <div className="logopediya-laptop-base" aria-hidden="true" />
       </div>
     </section>
 
@@ -54,15 +65,11 @@ export const LogopediyaContent = () => (
 
     <section className="logopediya-stage" aria-labelledby="logopediya-services-title">
       <h2 className="logopediya-section-title" id="logopediya-services-title">Наши уроки</h2>
-      <div className="logopediya-services">
-        <ScreenFigure asset="services-speech" caption="Логопедические занятия" />
-        <ScreenFigure asset="services-massage" caption="Логопедический массаж" />
-        <ScreenFigure asset="services-school" caption="Подготовка к школе" />
-      </div>
+      <ScreenCollage back="services-speech" upper="services-massage" lower="services-school" services />
     </section>
 
-    <ScreenGallery id="logopediya-booking" title="Записаться на урок" assets={['booking-start', 'booking-menu', 'booking-course', 'booking-time', 'booking-ready']} />
-    <ScreenGallery id="logopediya-teacher" title="Ваш педагог" assets={['teacher-1', 'teacher-2', 'teacher-3', 'teacher-4', 'teacher-5']} />
+    <ScreenGallery id="logopediya-booking" title="Записаться на урок" assets={['booking-start', 'booking-course', 'booking-time', 'booking-ready']} unframed />
+    <ScreenGallery id="logopediya-teacher" title="Ваш педагог" assets={['teacher-2', 'teacher-1', 'teacher-3', 'teacher-5']} />
     <ScreenGallery id="logopediya-questions" title="Часто задаваемые вопросы" assets={['faq-1', 'faq-2', 'faq-3', 'faq-4', 'faq-5', 'faq-6', 'faq-7', 'faq-8', 'faq-9']} />
 
     <section className="logopediya-stage" aria-labelledby="logopediya-details-title">
@@ -70,15 +77,6 @@ export const LogopediyaContent = () => (
       <div className="logopediya-pair">
         <ScreenFigure asset="home-expanded" caption="Раскрытые состояния главной страницы" />
         <ScreenFigure asset="menu" caption="Навигация по сайту" />
-      </div>
-    </section>
-
-    <section className="logopediya-stage" aria-labelledby="logopediya-process-title">
-      <h2 className="logopediya-section-title" id="logopediya-process-title">От структуры к интерфейсу</h2>
-      <div className="logopediya-process">
-        <ScreenFigure asset="wireframes" caption="Wireframes" />
-        <ScreenFigure asset="structure" caption="Структура сайта" />
-        <ScreenFigure asset="moodboard" caption="Визуальное направление" />
       </div>
     </section>
 
