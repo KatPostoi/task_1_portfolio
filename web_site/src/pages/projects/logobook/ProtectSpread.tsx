@@ -10,7 +10,7 @@ const associations = [
 ];
 
 export const ProtectSpread = () => (
-  <LogobookSpread id="protect" labelledBy="logobook-protect-title">
+  <LogobookSpread id="protect" labelledBy="logobook-protect-title" logoPlateEnd={PROTECT_ART.mockup.frame.top + PROTECT_ART.mockup.frame.height}>
     <LogobookLeaf assignment="Задание 2" tone="logo">
       <div className="logobook-study-top">
         <PlacedImage image={PROTECT_ART.construction} />

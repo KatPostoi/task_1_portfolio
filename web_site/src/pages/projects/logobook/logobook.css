@@ -12,15 +12,15 @@
   --logobook-ink: #231f20;
   --logobook-plate: #1d1d1d;
   --logobook-label-size: 3.337cqw;
-  --logobook-title-size: 11.441cqw;
+  --logobook-block-gap: 140px;
   padding: 0;
   background: var(--logobook-paper);
 }
 
 .logobook-page .project-page__content {
   display: grid;
-  row-gap: var(--project-block-gap);
-  background: var(--color-purple);
+  row-gap: var(--logobook-block-gap);
+  background: var(--logobook-paper);
   margin-top: 0;
   padding-inline: 0;
   color: var(--logobook-ink);
@@ -38,19 +38,30 @@
 
 .logobook-content {
   display: grid;
-  row-gap: var(--project-block-gap);
-  background: var(--color-purple);
+  row-gap: var(--logobook-block-gap);
+  background: var(--logobook-paper);
   width: 100%;
   margin-inline: auto;
 }
 
 .logobook-spread {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  row-gap: var(--project-block-gap);
+  row-gap: var(--logobook-block-gap);
+  background: var(--logobook-paper);
+}
+
+.logobook-spread::before,
+.logobook-leaf::before {
+  position: absolute;
+  inset-inline: 0;
+  top: calc((var(--logobook-block-gap) + var(--project-block-gap)) / -2);
+  height: var(--project-block-gap);
   background: var(--color-purple);
 }
+.logobook-content > .logobook-spread + .logobook-spread::before { content: ''; }
 
 .logobook-leaf {
   position: relative;
@@ -59,7 +70,7 @@
   background: var(--logobook-paper);
 }
 
-.logobook-leaf--logo { background: linear-gradient(var(--logobook-paper) 50%, var(--logobook-plate) 50%); }
+.logobook-leaf--logo { overflow-x: clip; }
 .logobook-sheet, .logobook-cover__sheet { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 419.528 / 595.276; }
 .logobook-leaf__body { position: absolute; inset: 0; font-size: var(--logobook-label-size); }
 .logobook-assignment {
@@ -71,7 +82,9 @@
 }
 
 .logobook-study-top { position: relative; height: 50%; background: var(--logobook-paper); }
-.logobook-logo-plate { position: relative; height: 50%; background: var(--logobook-plate); }
+.logobook-logo-plate { position: relative; height: calc(var(--logobook-plate-end) - 50%); }
+/* Continue the plate to the leaf edges while the artwork stays inside its sheet. */
+.logobook-logo-plate::before { content: ''; position: absolute; inset: 0 -100vw; background: var(--logobook-plate); }
 .logobook-artwork {
   position: absolute;
   left: var(--art-left);
@@ -80,6 +93,7 @@
   height: var(--art-height);
   object-fit: contain;
 }
+.logobook-logo-plate .logobook-artwork { left: 50%; width: auto; max-width: 100%; transform: translateX(-50%); }
 .logobook-study-caption {
   position: absolute;
   z-index: 1;
@@ -110,27 +124,35 @@
 }
 .logobook-texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .logobook-cover__title {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
   text-align: center;
+  overflow-wrap: anywhere;
   font-family: 'Logobook Bahnschrift', var(--font-family-body);
   font-stretch: 100%;
-  font-size: var(--logobook-title-size);
+  font-size: 64px;
   font-weight: 600;
   line-height: 1.1;
 }
 .logobook-cover__subtitle {
   position: absolute;
-  left: 8.5%;
-  right: 8.5%;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  left: 0;
+  right: 0;
   bottom: 6%;
-  font-size: max(9px, var(--logobook-label-size));
+  font-size: clamp(12px, 2vw, 22px);
 }
 .logobook-cover { height: 100svh; }
-.logobook-cover__sheet { width: min(100%, calc(100svh * 419.528 / 595.276)); }
+.logobook-cover__sheet {
+  display: grid;
+  grid-template-columns: minmax(var(--site-header-gutter), 1fr) minmax(0, max-content) minmax(var(--site-header-gutter), 1fr);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
 .logobook-closing { grid-template-rows: minmax(0, 1fr); padding-block: var(--project-navigation-clearance); }
 .logobook-mosaic {
   position: relative;
@@ -146,7 +168,9 @@
 .logobook-mosaic__cell { position: relative; min-width: 0; min-height: 0; width: 100%; height: 100%; }
 /* Intrinsic image dimensions must not enlarge the mosaic's grid tracks. */
 .logobook-mosaic__image { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-.logobook-page .project-navigation--bottom { --project-navigation-next-color: var(--color-black); }
+@media (max-width: 360px) {
+  .logobook-cover__title { font-stretch: 87.5%; }
+}
 @media (max-width: 1024px) {
   .logobook-closing { height: auto; min-height: 100svh; }
   .logobook-mosaic { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
@@ -229,6 +253,9 @@
 
 @media (max-width: 1024px) {
   .logobook-spread { grid-template-columns: minmax(0, 1fr); }
+  .logobook-spread > .logobook-leaf + .logobook-leaf::before {
+    content: '';
+  }
 }
 
 

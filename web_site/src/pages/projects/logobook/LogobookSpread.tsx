@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
-type SpreadProps = { id: string; labelledBy: string; children: ReactNode };
-export const LogobookSpread = ({ id, labelledBy, children }: SpreadProps) => (
-  <section className="logobook-spread" id={`logobook-${id}`} aria-labelledby={labelledBy} data-logobook-block={id}>
+type SpreadProps = { id: string; labelledBy: string; children: ReactNode; logoPlateEnd?: number };
+export const LogobookSpread = ({ id, labelledBy, children, logoPlateEnd }: SpreadProps) => (
+  <section className="logobook-spread" id={`logobook-${id}`} aria-labelledby={labelledBy} data-logobook-block={id}
+    style={logoPlateEnd === undefined ? undefined : { '--logobook-plate-end': `${logoPlateEnd}%` } as CSSProperties}>
     {children}
   </section>
 );

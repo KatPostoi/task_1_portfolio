@@ -4,8 +4,9 @@ import type { LogoStudy } from './logobook.data';
 
 export const LogoStudySpread = ({ study }: { study: LogoStudy }) => {
   const titleId = `logobook-${study.id}-title`;
+  const logoPlateEnd = Math.max(...study.mockups.map(({ frame }) => frame.top + frame.height));
   return (
-    <LogobookSpread id={study.id} labelledBy={titleId}>
+    <LogobookSpread id={study.id} labelledBy={titleId} logoPlateEnd={logoPlateEnd}>
       <LogobookLeaf assignment={study.assignment} tone="logo">
         <div className="logobook-study-top">
           <PlacedImage image={study.construction} />

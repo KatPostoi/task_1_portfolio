@@ -3,7 +3,7 @@
   --guideline-ink: #2e2f32;
   --guideline-label-blue: #24408f;
   --guideline-panel-blue: #1926a9;
-  --guideline-social-blue: #1c459d;
+  --guideline-social-blue: #1926aa;
   --guideline-copy-size: 2.35185cqw;
   --guideline-caption-size: 3.02381cqw;
   --guideline-legend-size: 1.67989cqw;
@@ -11,7 +11,8 @@
   background: var(--guideline-paper);
 }
 .guideline-page .project-page__content { margin-top: 0; padding-inline: 0; }
-.guideline-document { display: grid; row-gap: var(--project-block-gap); background: var(--color-purple); width: 100%; margin-inline: auto; font-family: var(--font-family-body); font-weight: 400; font-stretch: 100%; font-kerning: normal; line-height: 1.2; color: var(--guideline-ink); }
+.guideline-document { display: grid; background: var(--color-purple); width: 100%; margin-inline: auto; font-family: var(--font-family-body); font-weight: 400; font-stretch: 100%; font-kerning: normal; line-height: 1.2; color: var(--guideline-ink); }
+.guideline-spread + .guideline-spread { margin-top: var(--project-block-gap); }
 .guideline-spread { display: grid; row-gap: var(--project-block-gap); background: var(--color-purple); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .guideline-leaf, .guideline-cover { position: relative; min-width: 0; background: var(--guideline-paper); }
 .guideline-sheet, .guideline-cover__sheet { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1; }

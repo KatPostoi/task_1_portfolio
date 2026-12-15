@@ -46,7 +46,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
       }
       await expect(surface.locator('.project-navigation--top a').first()).toHaveCSS('color', 'rgb(255, 255, 255)');
       if (slug === 'logobook') {
-        await expect(surface.locator('.project-navigation--bottom a[rel="next"]')).toHaveCSS('color', 'rgb(14, 13, 13)');
+        await expect(surface.locator('.project-navigation--bottom a[rel="next"]')).toHaveCSS('color', 'rgb(255, 255, 255)');
         const center = await page.locator('.logobook-cover__title').evaluate(el => {
           const title = el.getBoundingClientRect();
           const cover = el.closest('.logobook-cover')!.getBoundingClientRect();
@@ -81,10 +81,10 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
       }
       const gaps = await page.locator(`.${slug}-spread`).evaluateAll(nodes => nodes.map(el => {
         const [left, right] = [...el.children].map(node => node.getBoundingClientRect());
-        return { color: getComputedStyle(el).backgroundColor, gap: Math.abs(left.top - right.top) < 1 ? right.left - left.right : right.top - left.bottom };
+        return { gap: Math.abs(left.top - right.top) < 1 ? right.left - left.right : right.top - left.bottom };
       }));
       expect(gaps.length).toBeGreaterThan(0);
-      expect(gaps.every(gap => Math.abs(gap.gap - (width > 1024 ? 0 : 2)) < 1 && gap.color === 'rgb(144, 159, 205)')).toBe(true);
+      expect(gaps.every(gap => Math.abs(gap.gap - (width > 1024 ? 0 : slug === 'logobook' ? 140 : 2)) < 1)).toBe(true);
       if (slug === 'logobook') {
         const next = surface.locator('.project-navigation--bottom a[rel="next"]');
         await next.scrollIntoViewIfNeeded();

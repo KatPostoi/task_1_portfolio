@@ -18,10 +18,10 @@
   min-height: 48px;
   font-size: var(--font-size-s);
   line-height: 1.2;
-  color: var(--project-navigation-previous-color, inherit);
+  color: inherit;
   pointer-events: auto;
 }
-.project-navigation__link--next { margin-left: auto; color: var(--project-navigation-next-color, inherit); }
+.project-navigation__link--next { margin-left: auto; }
 .project-navigation__arrow { display: block; flex: 0 0 28px; width: 28px; height: 24px; }
 .project-navigation__arrow--next { transform: rotate(180deg); }
 .project-navigation__link:hover { color: var(--color-purple); }
