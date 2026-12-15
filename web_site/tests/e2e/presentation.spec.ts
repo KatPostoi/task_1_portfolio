@@ -55,7 +55,7 @@ for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
       if (width > 1024 && slug === 'guideline') expect(blocks.every(block => Math.abs(block.height - 900) < 1)).toBe(true);
       if (slug === 'logobook') expect(blocks[0].height).toBe(900);
       for (let i = 1; i < blocks.length; i++) {
-        const expectedGap = slug === 'logobook' ? 140 : i === 1 ? 0 : 2;
+        const expectedGap = slug === 'logobook' ? 280 : i === 1 ? 0 : 2;
         expect(Math.abs(blocks[i].top - blocks[i - 1].bottom - expectedGap)).toBeLessThan(1);
       }
     }

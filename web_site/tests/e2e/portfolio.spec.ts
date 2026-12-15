@@ -23,7 +23,7 @@ async function expectVisibleFocus(link: Locator) {
   await expect(link).toBeFocused();
   await expect.poll(() => link.evaluate((element) => {
     const rect = element.getBoundingClientRect();
-    return rect.left >= -1 && rect.right <= innerWidth + 1 && rect.top >= -1 && rect.bottom <= innerHeight + 1;
+    return rect.left >= -1 && rect.right <= innerWidth + 1 && rect.top >= document.querySelector('.site-header')!.getBoundingClientRect().bottom - 1 && rect.bottom <= innerHeight + 1;
   })).toBe(true);
 }
 
@@ -303,7 +303,7 @@ test('driven offsets follow the section range without overshooting', async ({ pa
       const track = section.querySelector<HTMLElement>('.scroll-driven-horizontal-section__track')!;
       const overflow = track.scrollWidth - viewport.clientWidth;
       const range = section.getBoundingClientRect().height - viewport.clientHeight;
-      window.scrollTo(0, scrollY + section.getBoundingClientRect().top + range * fraction);
+      window.scrollTo(0, scrollY + section.getBoundingClientRect().top - document.querySelector('.site-header')!.getBoundingClientRect().height + range * fraction);
       return -overflow * fraction;
     }, progress);
     await expect.poll(() => page.locator('.work-wrapper .scroll-driven-horizontal-section__track').evaluate(

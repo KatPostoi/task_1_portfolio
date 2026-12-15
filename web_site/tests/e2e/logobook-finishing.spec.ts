@@ -31,7 +31,7 @@ for (const width of [320, 390, 768, 1024, 1025, 1440, 2560]) {
       } else {
         expect(line.color).toBe('rgb(144, 159, 205)');
         expect(line.thickness).toBe(2);
-        expect(Math.abs(line.center! - 70)).toBeLessThan(1);
+        expect(Math.abs(line.center! - 140)).toBeLessThan(1);
       }
     }
     const verticalPadding = await page.locator('.logobook-assignment, .logobook-study-caption, .logobook-mockup-caption, .logobook-protect-description, .logobook-concept, .logobook-research-panel > h3, .logobook-audience-caption, .logobook-moodboard figcaption').evaluateAll(nodes => nodes.map(node => {

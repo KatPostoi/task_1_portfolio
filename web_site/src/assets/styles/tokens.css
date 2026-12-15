@@ -18,10 +18,14 @@
   --home-section-gap: 140px;
   --card-radius: 20px;
   --z-floating: 20;
+  --z-header: 25;
   --z-modal: 30;
   --project-block-gap: 2px;
   --site-header-height: 80px;
+  --site-header-offset: var(--site-header-height);
   --site-header-gutter: clamp(16px, 3vw, 32px);
+  --project-frame-padding: 140px;
+  --project-frame-padding-inline: var(--project-frame-padding);
 }
 
 @media (max-width: 1024px) {
@@ -36,6 +40,7 @@
 
 @media (max-width: 768px) {
   :root {
+    --project-frame-padding-inline: clamp(24px, 6vw, 48px);
     --site-header-height: 64px;
     --font-size-s: clamp(16px, calc(13.142857px + 0.892857vw), 20px);
     --font-size-m: clamp(24px, calc(22.571429px + 0.446429vw), 26px);

@@ -9,10 +9,11 @@ const projects = [
 ] as const;
 
 for (const width of [320, 390, 768, 1024, 1440, 2560]) {
-  test(`project titles share the header without overlapping its button at ${width}px`, async ({ page }) => {
+  test(`sticky project headers keep centered tags and accessible menu controls at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const [slug, title] of projects) {
       await page.goto(`/projects/${slug}`);
+      await page.evaluate(() => document.fonts.ready);
       const heading = page.getByRole('heading', { level: 1 });
       await expect(heading).toHaveText(title);
       await expect(heading).toHaveCSS('font-size', '28px');
@@ -35,6 +36,26 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       });
       expect(geometry).toEqual({ matchingInsets: true, fits: true, overflow: 0, topNavigation: 'overlay' });
       await expect(page.getByRole('main')).toHaveAccessibleName(title);
+      const tags = page.getByRole('list', { name: 'Теги проекта' });
+      await expect(tags.locator('li')).toHaveText(['#design1', '#design2', '#design3']);
+      for (const tag of await tags.locator('li').all()) {
+        await expect(tag).toHaveCSS('border', '2px solid rgb(255, 255, 255)');
+        await expect(tag).toHaveCSS('border-radius', '50px');
+        await expect(tag).toHaveCSS('color', 'rgb(255, 255, 255)');
+      }
+      const tagBounds = await tags.boundingBox();
+      expect(Math.abs(tagBounds!.x + tagBounds!.width / 2 - width / 2)).toBeLessThan(1);
+      const textOverlapsTags = await heading.evaluate(el => {
+        const tags = document.querySelector('.site-header__tags')!.getBoundingClientRect();
+        const range = document.createRange(); range.selectNodeContents(el);
+        return [...range.getClientRects()].some(r => r.left < tags.right && r.right > tags.left && r.top < tags.bottom && r.bottom > tags.top);
+      });
+      expect(textOverlapsTags).toBe(false);
+      await page.evaluate(() => window.scrollTo(0, 500));
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+      await expect.poll(() => page.locator('.site-header').evaluate(el => el.getBoundingClientRect().top)).toBe(0);
+      const headerHeight = await page.locator('.site-header').evaluate(el => Math.ceil(el.getBoundingClientRect().height));
+      await expect(page.locator('html')).toHaveCSS('scroll-padding-top', `${headerHeight}px`);
       const button = page.getByRole('button', { name: 'Открыть меню', exact: true });
       const before = await button.boundingBox();
       await button.click();

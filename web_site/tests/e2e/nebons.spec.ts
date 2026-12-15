@@ -20,19 +20,32 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
     const pair = await page.locator('.nebons-phone-pair img').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
     expect(Math.abs(pair[0].top - pair[1].top)).toBeLessThan(1);
     expect(pair[1].left).toBeGreaterThanOrEqual(pair[0].right);
-    if (width === 1440) {
-      const geometry = await page.evaluate(() => {
-        const document = window.document.querySelector('.nebons-document')!.getBoundingClientRect();
-        const card = window.document.querySelector('.nebons-website')!.getBoundingClientRect();
-        const monitor = window.document.querySelector('.nebons-monitor')!.getBoundingClientRect();
-        return { height: document.height, cardX: card.left, cardY: card.top - document.top, imageX: monitor.left, imageY: monitor.top - document.top };
+    for (const section of await page.locator('.nebons-section').all()) {
+      await expect(section).toHaveCSS('padding-top', '140px');
+      await expect(section).toHaveCSS('padding-bottom', '140px');
+      if (width > 768) {
+        await expect(section).toHaveCSS('padding-left', '140px');
+        await expect(section).toHaveCSS('padding-right', '140px');
+      }
+      const frame = section.locator('.nebons-stage');
+      const insets = await frame.evaluate(el => {
+        const frame = el.getBoundingClientRect();
+        const section = el.parentElement!.getBoundingClientRect();
+        return { left: frame.left - section.left, right: section.right - frame.right };
       });
-      expect(geometry.height).toBe(10285);
-      expect(geometry.cardX).toBe(26);
-      expect(Math.abs(geometry.cardY - 423)).toBeLessThan(1);
-      expect(geometry.imageX).toBe(166);
-      expect(Math.abs(geometry.imageY - 561)).toBeLessThan(1);
+      expect(Math.abs(insets.left - insets.right)).toBeLessThan(1);
+      expect(await frame.evaluate(el => {
+        const frame = el.getBoundingClientRect();
+        return [...el.querySelectorAll('img')].every(image => {
+          const box = image.getBoundingClientRect();
+          return box.width > 0 && box.height > 0 && box.left >= frame.left - 1 && box.right <= frame.right + 1
+            && box.top >= frame.top - 1 && box.bottom <= frame.bottom + 1;
+        });
+      })).toBe(true);
     }
+    await expect(page.locator('.nebons-lineup')).toHaveCSS('padding-inline', '0px');
+    const lineup = await page.locator('.nebons-phone-lineup').boundingBox();
+    expect(lineup!.width).toBe(width);
     await page.locator('.contacts').scrollIntoViewIfNeeded();
     const next = page.locator('.project-navigation--bottom a[rel="next"]');
     await expect(next).toHaveAttribute('href', '/projects/brrro');

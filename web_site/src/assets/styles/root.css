@@ -5,6 +5,8 @@
   margin: 0;
 }
 
+html { scroll-padding-top: var(--site-header-offset); }
+
 body {
   font-family: var(--font-family-body);
   color: var(--color-white);

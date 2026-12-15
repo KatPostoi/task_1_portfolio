@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { NAVIGATION_LINKS } from '../../../data/navigation';
 import './site-header.css';
 
+const PROJECT_TAGS = ['#design1', '#design2', '#design3'] as const;
+
 const MenuIcon = ({ expanded }: { expanded: boolean }) => (
   <span className={`site-header__icon${expanded ? ' site-header__icon--expanded' : ''}`} aria-hidden="true">
     <span />
@@ -16,9 +18,29 @@ export const SiteHeader = ({ title }: { title?: string }) => {
   const [isClosing, setIsClosing] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const destinationRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const previous = root.style.getPropertyValue('--site-header-offset');
+    // Anchors and the pinned timeline share the actual height, including wrapped titles/tags.
+    const updateOffset = () => {
+      root.style.setProperty('--site-header-offset', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    };
+    updateOffset();
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      if (previous) root.style.setProperty('--site-header-offset', previous);
+      else root.style.removeProperty('--site-header-offset');
+    };
+  }, []);
 
   const completeClose = useEffectEvent(() => {
     const destination = destinationRef.current;
@@ -116,7 +138,13 @@ export const SiteHeader = ({ title }: { title?: string }) => {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${title ? ' site-header--project' : ''}`} ref={headerRef}>
+        {title && <h1 className="site-header__title" id="project-title">{title}</h1>}
+        {title && (
+          <ul className="site-header__tags" aria-label="Теги проекта">
+            {PROJECT_TAGS.map(tag => <li className="site-header__tag" key={tag}>{tag}</li>)}
+          </ul>
+        )}
         <button
           className="site-header__toggle"
           type="button"
@@ -128,7 +156,6 @@ export const SiteHeader = ({ title }: { title?: string }) => {
         >
           <MenuIcon expanded={isVisible} />
         </button>
-        {title && <h1 className="site-header__title" id="project-title">{title}</h1>}
       </header>
       {createPortal(
         <dialog

@@ -25,6 +25,7 @@ export const useScrollDrivenHorizontalSection = ({
   const horizontalOverflowRef = useRef(0);
   const sectionHeightRef = useRef(0);
   const appliedOffsetRef = useRef(0);
+  const stickyOffsetRef = useRef(0);
   const [sectionHeight, setSectionHeight] = useState(0);
   const [isNativeScrollActive, setIsNativeScrollActive] = useState(() =>
     window.matchMedia(REDUCED_MOTION_QUERY).matches ||
@@ -58,12 +59,12 @@ export const useScrollDrivenHorizontalSection = ({
       : focused.right > right
         ? focused.right - right
         : 0;
-    const verticallyVisible = focused.top >= 0 && focused.bottom <= window.innerHeight;
+    const verticallyVisible = focused.top >= stickyOffsetRef.current && focused.bottom <= window.innerHeight;
 
     if (delta === 0 && verticallyVisible) return;
 
     const offset = clamp(appliedOffsetRef.current + delta, 0, overflow);
-    const sectionTop = window.scrollY + section.getBoundingClientRect().top;
+    const sectionTop = window.scrollY + section.getBoundingClientRect().top - stickyOffsetRef.current;
 
     window.scrollTo({ top: sectionTop + offset / overflow * range, behavior: 'instant' });
   }, []);
@@ -79,7 +80,7 @@ export const useScrollDrivenHorizontalSection = ({
 
     const overflow = horizontalOverflowRef.current;
     const range = sectionHeightRef.current - visibleBlockSizeRef.current;
-    const sectionTop = window.scrollY + section.getBoundingClientRect().top;
+    const sectionTop = window.scrollY + section.getBoundingClientRect().top - stickyOffsetRef.current;
     const offset = !isNativeScrollActiveRef.current && overflow > 0 && range > 0
       ? overflow * clamp((window.scrollY - sectionTop) / range, 0, 1)
       : 0;
@@ -95,10 +96,12 @@ export const useScrollDrivenHorizontalSection = ({
     if (!section || !viewport || !track) return;
 
     const viewportHeight = viewport.getBoundingClientRect().height;
+    const stickyOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header-offset')) || 0;
+    stickyOffsetRef.current = stickyOffset;
     // A sticky viewport taller than the screen would hide content during traversal.
     const nextIsNative = window.matchMedia(REDUCED_MOTION_QUERY).matches ||
       (mobileScrollMode === 'native' && window.innerWidth <= NATIVE_SCROLL_BREAKPOINT) ||
-      viewportHeight > window.innerHeight + 1;
+      viewportHeight > window.innerHeight - stickyOffset + 1;
     const visibleSize = heightMode === 'content' || nextIsNative
       ? viewportHeight
       : viewport.clientHeight;

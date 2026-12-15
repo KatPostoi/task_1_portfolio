@@ -13,7 +13,7 @@ const expectSectionReached = async (page: Page, id: string) => {
   await expect(page).toHaveURL(new RegExp(`/#${id}$`));
   await expect(page.locator(`#${id}`)).toBeFocused();
   await expect.poll(() => page.locator(`#${id}`).evaluate(el => {
-    const top = el.getBoundingClientRect().top;
+    const top = el.getBoundingClientRect().top - document.querySelector('.site-header')!.getBoundingClientRect().bottom;
     const availableScroll = document.documentElement.scrollHeight - innerHeight - scrollY;
     return Math.min(Math.abs(top), Math.abs(availableScroll));
   })).toBeLessThan(2);

@@ -11,7 +11,7 @@
   --logobook-ink: #231f20;
   --logobook-plate: #1d1d1d;
   --logobook-label-size: clamp(12px, 3.337cqw, 28px);
-  --logobook-block-gap: 140px;
+  --logobook-block-gap: 280px;
   --logobook-gutter: 8.5%;
   --logobook-divider-thickness: 2px;
   padding: 0;
@@ -105,7 +105,7 @@
 .logobook-cover__title { text-align: center; overflow-wrap: anywhere; font-family: 'Logobook Bahnschrift', var(--font-family-body); font-stretch: 100%; font-size: 128px; font-weight: 600; line-height: 1.1; }
 .logobook-cover__subtitle { position: absolute; inset-inline: var(--site-header-gutter); bottom: 6%; text-align: center; font-size: clamp(12px, 2vw, 22px); }
 .logobook-closing { height: auto; }
-.logobook-mosaic { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
+.logobook-mosaic { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding: var(--project-frame-padding) var(--project-frame-padding-inline); }
 .logobook-mosaic__cell { position: relative; min-width: 0; aspect-ratio: 1; }
 .logobook-mosaic__image { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 @media (max-width: 1024px) {

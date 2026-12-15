@@ -98,14 +98,14 @@ for (const viewport of [
   });
 }
 
-for (const height of [300, 390, 446, 447, 448, 600]) {
+for (const height of [300, 390, 448, 526, 527, 528, 600]) {
   test(`horizontal content remains accessible on a ${height}px-high screen`, async ({ page }) => {
     await page.setViewportSize({ width: 1024, height });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const work = page.locator('.work-wrapper');
     const nativeClass = /scroll-driven-horizontal-section--native-scroll/;
-    if (height < 447) await expect(work).toHaveClass(nativeClass);
+    if (height < 527) await expect(work).toHaveClass(nativeClass);
     else await expect(work).not.toHaveClass(nativeClass);
 
     const education = page.locator('.education-wrapper');
@@ -126,7 +126,7 @@ for (const height of [300, 390, 446, 447, 448, 600]) {
       await link.focus();
       await expect.poll(() => link.evaluate((element) => {
         const rect = element.getBoundingClientRect();
-        return rect.left >= -1 && rect.right <= innerWidth + 1 && rect.top >= -1 && rect.bottom <= innerHeight + 1;
+        return rect.left >= -1 && rect.right <= innerWidth + 1 && rect.top >= document.querySelector('.site-header')!.getBoundingClientRect().bottom - 1 && rect.bottom <= innerHeight + 1;
       })).toBe(true);
     }
   });
@@ -146,7 +146,7 @@ test('height changes switch scroll mode and preserve the focused project', async
     await expect(link).toBeFocused();
     await expect.poll(() => link.evaluate((element) => {
       const rect = element.getBoundingClientRect();
-      return rect.left >= -1 && rect.right <= innerWidth + 1 && rect.top >= -1 && rect.bottom <= innerHeight + 1;
+      return rect.left >= -1 && rect.right <= innerWidth + 1 && rect.top >= document.querySelector('.site-header')!.getBoundingClientRect().bottom - 1 && rect.bottom <= innerHeight + 1;
     })).toBe(true);
   }
 });

@@ -156,7 +156,7 @@
 }
 
 .work-wrapper.scroll-driven-horizontal-section--native-scroll .work-wrapper__canvas {
-  block-size: max(var(--work-min-height), 100svh);
+  block-size: max(var(--work-min-height), calc(100svh - var(--site-header-offset)));
 }
 
 .work-wrapper__event-link:hover .work-wrapper__event-description,

@@ -1,11 +1,19 @@
 .site-header {
-  display: flow-root;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 16px;
   width: 100%;
   min-height: var(--site-header-height);
   padding-inline: var(--site-header-gutter);
   background: var(--color-black);
 }
 .site-header__title {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
   padding-block: calc((var(--site-header-height) - 1em) / 2);
   color: var(--color-white);
   font-size: 28px;
@@ -13,11 +21,14 @@
   overflow-wrap: anywhere;
 }
 .site-header > .site-header__toggle {
-  /* Wrapped titles use the full width once their text is below the button. */
-  float: right;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
   margin-top: calc((var(--site-header-height) - 48px) / 2);
-  margin-left: 16px;
 }
+.site-header__tags { grid-column: 2; grid-row: 1; align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0; list-style: none; }
+.site-header__tag { padding: 8px 16px; border: 2px solid var(--color-white); border-radius: 50px; color: var(--color-white); font-size: 18px; line-height: 1.2; white-space: nowrap; }
 .site-header__toggle {
   position: relative;
   width: 48px;
@@ -69,6 +80,15 @@
 .site-menu__links { display: grid; gap: 24px; padding: 0; list-style: none; }
 .site-menu__link { display: inline-block; padding-block: 8px; font-size: clamp(24px, 3vw, 36px); line-height: 1.2; }
 .site-menu__link:hover { color: var(--color-purple); }
+@media (max-width: 1199px) {
+  .site-header--project { grid-template-columns: minmax(0, 1fr) 48px; row-gap: 8px; padding-bottom: 12px; }
+  .site-header--project > .site-header__toggle { grid-column: 2; }
+  .site-header__tags { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 768px) {
+  .site-header__tags { gap: 8px; }
+  .site-header__tag { padding: 6px 10px; font-size: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .site-header__icon span, .site-menu__panel { transition: none; }
 }

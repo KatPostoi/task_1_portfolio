@@ -72,7 +72,19 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
             && image.top >= cell.top - 1 && image.bottom <= cell.bottom + 1;
         }));
         expect(contained).toBe(true);
-        await expect(mosaic).toHaveCSS('padding', '0px');
+        const inlinePadding = await mosaic.evaluate(el => parseFloat(getComputedStyle(el).paddingLeft));
+        expect(inlinePadding).toBeCloseTo(width > 768 ? 140 : Math.max(24, Math.min(48, width * 0.06)), 1);
+        const mosaicInsets = await mosaic.evaluate(el => {
+          const box = el.getBoundingClientRect();
+          const cells = [...el.children].map(cell => cell.getBoundingClientRect());
+          return { left: cells[0].left - box.left, right: box.right - Math.max(...cells.map(cell => cell.right)), top: cells[0].top - box.top, bottom: box.bottom - cells.at(-1)!.bottom };
+        });
+        expect(mosaicInsets.left).toBeCloseTo(inlinePadding, 1);
+        expect(mosaicInsets.right).toBeCloseTo(inlinePadding, 1);
+        expect(mosaicInsets.top).toBeCloseTo(140, 1);
+        expect(mosaicInsets.bottom).toBeCloseTo(140, 1);
+        await expect(mosaic).toHaveCSS('padding-top', '140px');
+        await expect(mosaic).toHaveCSS('padding-bottom', '140px');
       }
       const gaps = await page.locator(`.${slug}-spread`).evaluateAll(nodes => nodes.map(el => {
         const [left, right] = [...el.children].map(node => node.getBoundingClientRect());
@@ -91,7 +103,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
   });
 }
 
-test('logobook closing uses its natural height without outer padding on a short desktop', async ({ page }) => {
+test('logobook closing uses its natural height with frame padding on a short desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 300 });
   await page.goto('/projects/logobook');
   const mosaic = page.locator('.logobook-mosaic');
@@ -106,7 +118,7 @@ test('logobook closing uses its natural height without outer padding on a short 
   });
   expect(bounds.height).toBeGreaterThan(0);
   expect(bounds.top).toBeGreaterThanOrEqual(0);
-  await expect(mosaic).toHaveCSS('padding', '0px');
+  await expect(mosaic).toHaveCSS('padding', '140px');
 });
 
 test('overlay links can inherit the black tone of a light project surface', async ({ page }) => {
