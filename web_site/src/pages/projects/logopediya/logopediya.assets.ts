@@ -1,4 +1,3 @@
-import badge from '../../../assets/images/projects/logopediya/badge.webp';
 import business_card from '../../../assets/images/projects/logopediya/business-card.webp';
 import laptop_screen from '../../../assets/images/projects/logopediya/laptop-screen.webp';
 import home from '../../../assets/images/projects/logopediya/home.webp';
@@ -29,7 +28,6 @@ import faq_8 from '../../../assets/images/projects/logopediya/faq-8.webp';
 import faq_9 from '../../../assets/images/projects/logopediya/faq-9.webp';
 
 export const LOGOPEDIYA_ASSETS = {
-  'badge': { src: badge, width: 756, height: 1111, alt: 'Бейдж студии ЛОГОПЕДиЯ' },
   'business-card': { src: business_card, width: 1111, height: 638, alt: 'Визитка студии ЛОГОПЕДиЯ' },
   'laptop-screen': { src: laptop_screen, width: 1437, height: 962, alt: 'Главная страница ЛОГОПЕДиЯ на экране ноутбука' },
   'home': { src: home, width: 1920, height: 5102, alt: 'Главная страница сайта ЛОГОПЕДиЯ' },

@@ -36,8 +36,8 @@ const ScreenGallery = ({ id, title, assets, unframed = false }: { id: string; ti
 export const LogopediyaContent = () => (
   <div className="logopediya-document">
     <section className="logopediya-stage logopediya-hero" aria-labelledby="logopediya-hero-title">
-      <div className="logopediya-hero-composition">
-        <div className="logopediya-hero-back"><Screen asset="badge" eager /></div>
+      <div className="logopediya-hero-composition" aria-hidden="true">
+        <div className="logopediya-hero-back"><Screen asset="home-expanded" eager decorative /></div>
         <div className="logopediya-hero-front"><Screen asset="home" eager decorative /></div>
       </div>
       <div className="logopediya-hero-caption">
