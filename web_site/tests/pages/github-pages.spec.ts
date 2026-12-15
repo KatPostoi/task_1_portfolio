@@ -78,7 +78,7 @@ for (const width of [390, 1440]) {
 }
 
 test('all case images and home backgrounds load from the prefixed production assets', async ({ page, request }) => {
-  for (const slug of ['nebons-007', 'logobook', 'guideline', 'logopediya']) {
+  for (const slug of ['nebons-007', 'brrro', 'logobook', 'guideline', 'logopediya']) {
     await page.goto(`${prefix}/projects/${slug}/`);await page.locator('h1').waitFor();
     const urls = await page.locator('main img').evaluateAll(nodes => [...new Set((nodes as HTMLImageElement[]).map(el => el.src))]);
     for (const url of urls) {
@@ -112,4 +112,18 @@ test('unknown paths return a real 404 with working app navigation', async ({ pag
   await page.getByRole('dialog').getByRole('link', { name: 'Контакты', exact: true }).click();
   await expect(page).toHaveURL(`${prefix}/#contacts`);
   await expect(page.locator('#contacts')).toBeFocused();
+});
+
+test('BRRRO video and poster load beneath the Pages prefix', async ({ page, request }) => {
+  await page.goto(`${prefix}/projects/brrro/`);
+  const video = page.locator('.brrro-motion');
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).videoWidth)).toBe(761);
+  for (const attribute of ['src', 'poster']) {
+    const url = await video.getAttribute(attribute);
+    expect(url).toMatch(/^\/task_1_portfolio\/assets\//);
+    const response = await request.get(url!, attribute === 'src' ? { headers: { Range: 'bytes=0-1023' } } : {});
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toMatch(attribute === 'src' ? /^video\/mp4/ : /^image\/webp/);
+  }
 });

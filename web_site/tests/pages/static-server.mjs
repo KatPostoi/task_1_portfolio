@@ -8,7 +8,7 @@ const root = resolve('dist');
 const prefix = '/task_1_portfolio/';
 const types = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
-  '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
 };
 
 createServer(async (request, response) => {

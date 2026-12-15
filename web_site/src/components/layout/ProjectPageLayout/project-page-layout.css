@@ -12,7 +12,3 @@
   font-size: clamp(1.125rem, 2vw, 1.5rem);
   line-height: 1.5;
 }
-
-.project-page__placeholder {
-  max-width: 40rem;
-}

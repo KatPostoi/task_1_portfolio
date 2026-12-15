@@ -22,7 +22,7 @@ export const PROJECTS = {
     path: '/projects/brrro',
     year: 2024,
     isDateApproximate: true,
-    description: 'Проект «BRRRO» в портфолио Екатерины Постой. Подробное описание готовится.',
+    description: 'Редизайн сайта BRRRO: каталог амуниции для собак, выразительная графика, анимация и иконки — проект Екатерины Постой.',
   },
   logobook: {
     tags: ['Graphic design', 'Logo', 'Target audience', 'Mockup', '2024'],
