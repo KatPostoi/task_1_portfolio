@@ -3,7 +3,7 @@ import { BRRRO_IMAGES } from './brrro.assets';
 import { BrrroMotion } from './BrrroMotion';
 import './brrro.css';
 
-type WindowView = 'full' | 'hero' | 'catalog' | 'categories' | 'footer';
+type WindowView = 'full' | 'catalog' | 'categories';
 
 const BrowserWindow = ({ view = 'full', alt }: { view?: WindowView; alt: string }) => (
   <div className={`brrro-window brrro-window--${view}`}>
@@ -92,18 +92,6 @@ export const BrrroContent = () => (
       <ul className="brrro-palette" aria-label="Цвета проекта">
         {palette.map(color => <li className={`brrro-swatch brrro-swatch--${color.className}`} key={color.hex}><span>{color.name}</span><span>{color.hex}</span></li>)}
       </ul>
-    </section>
-
-    <section className="brrro-stage brrro-details" aria-labelledby="brrro-details-title">
-      <div className="brrro-section-heading">
-        <h2 className="brrro-title" id="brrro-details-title">Интерфейс в деталях</h2>
-        <p>Скруглённые карточки, крупные изображения и лаконичные элементы навигации.</p>
-      </div>
-      <div className="brrro-screen-collage">
-        <BrowserWindow view="hero" alt="Первый экран сайта BRRRO с поиском, логотипом и иллюстрацией собаки" />
-        <BrowserWindow view="catalog" alt="Карточки аксессуаров BRRRO в каталоге" />
-        <BrowserWindow view="footer" alt="Нижняя часть макета BRRRO: информация о магазине и контакты" />
-      </div>
     </section>
 
     <section className="brrro-stage brrro-closing" aria-labelledby="brrro-closing-title">
