@@ -85,7 +85,7 @@ Nginx возвращает index.html для клиентских маршрут
 
 Адрес: https://katpostoi.github.io/task_1_portfolio/.
 
-[Workflow](../.github/workflows/deploy-pages.yml) запускается при push в main или вручную в Actions → Deploy portfolio to GitHub Pages → Run workflow. Source в Settings → Pages должен быть GitHub Actions. Сборка выполняет npm ci, lint и build с Node 22, затем публикует только web_site/dist. dist остаётся в .gitignore; выбирать эту папку в Deploy from a branch не нужно и нельзя — этот режим допускает только корень или /docs.
+[Workflow](../.github/workflows/deploy-pages.yml) запускается при push в main или вручную в Actions → Deploy portfolio to GitHub Pages → Run workflow. Source в Settings → Pages должен быть GitHub Actions. Сборка выполняет npm ci, lint и build с Node 22, затем публикует только web_site/dist. dist остаётся в .gitignore; выбирать эту папку в Deploy from a branch не нужно и нельзя — этот режим допускает только корень или /docs. Сборка/загрузка и публикация выполняются отдельными задачами build → deploy: это устраняет обращение deploy-pages к ещё не видимому артефакту сразу после upload (actions/deploy-pages#451).
 
 Путь размещения берётся из actions/configure-pages и передаётся Vite через --base. Встроенный import.meta.env.BASE_URL учитывается общими функциями src/utils/app-paths.ts при создании ссылок и определении текущего маршрута. Локальная разработка и обычный Docker build сохраняют базу /.
 
