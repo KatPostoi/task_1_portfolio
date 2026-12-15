@@ -4,10 +4,12 @@ export type ProjectMetadata = {
   readonly year: number;
   readonly isDateApproximate: boolean;
   readonly description: string;
+  readonly tags: readonly string[];
 };
 
 export const PROJECTS = {
   'nebons-007': {
+    tags: ['Redisign', 'Logo', 'UX/UI', 'Illustration', '#2023'],
     title: 'Проект «Nebons.007»',
     path: '/projects/nebons-007',
     year: 2024,
@@ -15,6 +17,7 @@ export const PROJECTS = {
     description: 'Ребрендинг компании Nebons.007 и редизайн интерфейса — проект Екатерины Постой.',
   },
   brrro: {
+    tags: ['Redisign', 'UX/UI', 'Animation', 'Icon', '2024'],
     title: 'Проект «BRRRO»',
     path: '/projects/brrro',
     year: 2024,
@@ -22,6 +25,7 @@ export const PROJECTS = {
     description: 'Проект «BRRRO» в портфолио Екатерины Постой. Подробное описание готовится.',
   },
   logobook: {
+    tags: ['Graphic design', 'Logo', 'Target audience', 'Mockup', '2024'],
     title: 'Проект «Логобук»',
     path: '/projects/logobook',
     year: 2025,
@@ -29,6 +33,7 @@ export const PROJECTS = {
     description: 'Коллекция логотипов и эмблем Екатерины Постой: стилизации животных, Protect, Arfe и два варианта логотипа «Чайка».',
   },
   guideline: {
+    tags: ['Graphic design', 'Logo', 'Identity', 'Social media', '2025'],
     title: 'Проект «Гайдлайн»',
     path: '/projects/guideline',
     year: 2025,
@@ -36,6 +41,7 @@ export const PROJECTS = {
     description: 'Гайдлайн студии «ЛОГОПЕДиЯ»: логотип, фирменные цвета и типографика, оформление носителей и веб-дизайн.',
   },
   logopediya: {
+    tags: ['UX/UI', 'Information technology', 'Website', 'Prototype', '2026'],
     title: 'Проект «ЛОГОПЕДиЯ»',
     path: '/projects/logopediya',
     year: 2026,

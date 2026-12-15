@@ -8,6 +8,14 @@ const projects = [
   ['logopediya', 'Проект «ЛОГОПЕДиЯ»'],
 ] as const;
 
+const expectedTags = {
+  'nebons-007': ['Redisign', 'Logo', 'UX/UI', 'Illustration', '#2023'],
+  'brrro': ['Redisign', 'UX/UI', 'Animation', 'Icon', '2024'],
+  'logobook': ['Graphic design', 'Logo', 'Target audience', 'Mockup', '2024'],
+  'guideline': ['Graphic design', 'Logo', 'Identity', 'Social media', '2025'],
+  'logopediya': ['UX/UI', 'Information technology', 'Website', 'Prototype', '2026'],
+};
+
 for (const width of [320, 390, 768, 1024, 1440, 2560]) {
   test(`sticky project headers keep centered tags and accessible menu controls at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -37,7 +45,7 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       expect(geometry).toEqual({ matchingInsets: true, fits: true, overflow: 0, topNavigation: 'overlay' });
       await expect(page.getByRole('main')).toHaveAccessibleName(title);
       const tags = page.getByRole('list', { name: 'Теги проекта' });
-      await expect(tags.locator('li')).toHaveText(['#design1', '#design2', '#design3', '#design4', '#design5']);
+      await expect(tags.locator('li')).toHaveText(expectedTags[slug]);
       for (const tag of await tags.locator('li').all()) {
         await expect(tag).toHaveCSS('border', '2px solid rgb(255, 255, 255)');
         await expect(tag).toHaveCSS('border-radius', '50px');

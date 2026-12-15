@@ -46,7 +46,7 @@ const App = () => {
   const project = Object.values(PROJECTS).find(item => item.path === path);
   return (
     <>
-      <SiteHeader title={project?.title} />
+      <SiteHeader title={project?.title} tags={project?.tags} />
       <RouteContent path={path} />
     </>
   );

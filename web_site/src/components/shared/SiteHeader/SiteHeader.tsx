@@ -3,8 +3,6 @@ import { createPortal } from 'react-dom';
 import { NAVIGATION_LINKS } from '../../../data/navigation';
 import './site-header.css';
 
-const PROJECT_TAGS = ['#design1', '#design2', '#design3', '#design4', '#design5'] as const;
-
 const MenuIcon = ({ expanded }: { expanded: boolean }) => (
   <span className={`site-header__icon${expanded ? ' site-header__icon--expanded' : ''}`} aria-hidden="true">
     <span />
@@ -13,7 +11,7 @@ const MenuIcon = ({ expanded }: { expanded: boolean }) => (
   </span>
 );
 
-export const SiteHeader = ({ title }: { title?: string }) => {
+export const SiteHeader = ({ title, tags = [] }: { title?: string; tags?: readonly string[] }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -140,9 +138,9 @@ export const SiteHeader = ({ title }: { title?: string }) => {
     <>
       <header className={`site-header${title ? ' site-header--project' : ''}`} ref={headerRef}>
         {title && <h1 className="site-header__title" id="project-title">{title}</h1>}
-        {title && (
+        {tags.length > 0 && (
           <ul className="site-header__tags" aria-label="Теги проекта">
-            {PROJECT_TAGS.map(tag => <li className="site-header__tag" key={tag}>{tag}</li>)}
+            {tags.map(tag => <li className="site-header__tag" key={tag}>{tag}</li>)}
           </ul>
         )}
         <button
