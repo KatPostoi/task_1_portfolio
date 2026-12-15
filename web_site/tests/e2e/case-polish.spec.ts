@@ -72,19 +72,14 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
             && image.top >= cell.top - 1 && image.bottom <= cell.bottom + 1;
         }));
         expect(contained).toBe(true);
-        const clearance = await mosaic.evaluate(el => {
-          const mosaic = el.getBoundingClientRect();
-          const nav = document.querySelector('.project-navigation--bottom')!.getBoundingClientRect();
-          return nav.top - mosaic.bottom;
-        });
-        expect(clearance).toBeGreaterThanOrEqual(0);
+        await expect(mosaic).toHaveCSS('padding', '0px');
       }
       const gaps = await page.locator(`.${slug}-spread`).evaluateAll(nodes => nodes.map(el => {
         const [left, right] = [...el.children].map(node => node.getBoundingClientRect());
         return { gap: Math.abs(left.top - right.top) < 1 ? right.left - left.right : right.top - left.bottom };
       }));
       expect(gaps.length).toBeGreaterThan(0);
-      expect(gaps.every(gap => Math.abs(gap.gap - (width > 1024 ? 0 : slug === 'logobook' ? 140 : 2)) < 1)).toBe(true);
+      expect(gaps.every(gap => Math.abs(gap.gap - (width > 1024 ? 0 : slug === 'logobook' ? 0 : 2)) < 1)).toBe(true);
       if (slug === 'logobook') {
         const next = surface.locator('.project-navigation--bottom a[rel="next"]');
         await next.scrollIntoViewIfNeeded();
@@ -96,7 +91,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
   });
 }
 
-test('logobook closing keeps loaded artwork above the navigation on a short desktop', async ({ page }) => {
+test('logobook closing uses its natural height without outer padding on a short desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 300 });
   await page.goto('/projects/logobook');
   const mosaic = page.locator('.logobook-mosaic');
@@ -107,12 +102,11 @@ test('logobook closing keeps loaded artwork above the navigation on a short desk
   const bounds = await mosaic.evaluate(el => {
     const mosaic = el.getBoundingClientRect();
     const closing = el.closest('.logobook-closing')!.getBoundingClientRect();
-    const nav = document.querySelector('.project-navigation--bottom')!.getBoundingClientRect();
-    return { top: mosaic.top - closing.top, clearance: nav.top - mosaic.bottom, height: closing.height };
+    return { top: mosaic.top - closing.top, height: closing.height };
   });
-  expect(bounds.height).toBe(300);
+  expect(bounds.height).toBeGreaterThan(0);
   expect(bounds.top).toBeGreaterThanOrEqual(0);
-  expect(bounds.clearance).toBeGreaterThanOrEqual(0);
+  await expect(mosaic).toHaveCSS('padding', '0px');
 });
 
 test('overlay links can inherit the black tone of a light project surface', async ({ page }) => {

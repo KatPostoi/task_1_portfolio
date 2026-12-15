@@ -6,191 +6,53 @@
   font-stretch: 75% 100%;
   font-display: swap;
 }
-
 .project-page.logobook-page {
   --logobook-paper: var(--color-white);
   --logobook-ink: #231f20;
   --logobook-plate: #1d1d1d;
-  --logobook-label-size: 3.337cqw;
+  --logobook-label-size: clamp(12px, 3.337cqw, 28px);
   --logobook-block-gap: 140px;
   padding: 0;
   background: var(--logobook-paper);
 }
-
 .logobook-page .project-page__content {
   display: grid;
   row-gap: var(--logobook-block-gap);
-  background: var(--logobook-paper);
   margin-top: 0;
-  padding-inline: 0;
+  padding: 0;
+  background: var(--logobook-paper);
   color: var(--logobook-ink);
   line-height: 1.2;
 }
-
-.logobook-content,
-.logobook-cover {
+.logobook-content, .logobook-cover {
   font-family: 'Logobook Bahnschrift', var(--font-family-body);
   font-weight: 300;
   font-kerning: normal;
   font-stretch: 87.5%;
   line-height: 1.2;
 }
+.logobook-content { display: grid; gap: var(--logobook-block-gap); width: 100%; }
+.logobook-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.logobook-leaf { position: relative; min-width: 0; background: var(--logobook-paper); color: var(--logobook-ink); }
+.logobook-sheet { container-type: inline-size; position: relative; width: 100%; }
+.logobook-leaf__body { font-size: var(--logobook-label-size); }
+.logobook-assignment { padding: 16px; text-align: right; font-size: var(--logobook-label-size); }
+.logobook-mockup-caption { padding: 0 16px 16px; font-size: inherit; font-weight: inherit; }
+.logobook-mockups { display: grid; }
+.logobook-mockups img { display: block; width: 100%; height: auto; }
 
-.logobook-content {
-  display: grid;
-  row-gap: var(--logobook-block-gap);
-  background: var(--logobook-paper);
-  width: 100%;
-  margin-inline: auto;
-}
-
-.logobook-spread {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  row-gap: var(--logobook-block-gap);
-  background: var(--logobook-paper);
-}
-
-.logobook-spread::before,
-.logobook-leaf::before {
-  position: absolute;
-  inset-inline: 0;
-  top: calc((var(--logobook-block-gap) + var(--project-block-gap)) / -2);
-  height: var(--project-block-gap);
-  background: var(--color-purple);
-}
-.logobook-content > .logobook-spread + .logobook-spread::before { content: ''; }
-
-.logobook-leaf {
-  position: relative;
-  min-width: 0;
-  color: var(--logobook-ink);
-  background: var(--logobook-paper);
-}
-
-.logobook-leaf--logo { overflow-x: clip; }
-.logobook-sheet, .logobook-cover__sheet { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 419.528 / 595.276; }
-.logobook-leaf__body { position: absolute; inset: 0; font-size: var(--logobook-label-size); }
-.logobook-assignment {
-  position: absolute;
-  z-index: 1;
-  top: 5.5%;
-  right: 8.5%;
-  font-size: var(--logobook-label-size);
-}
-
-.logobook-study-top { position: relative; height: 50%; background: var(--logobook-paper); }
-.logobook-logo-plate { position: relative; height: calc(var(--logobook-plate-end) - 50%); }
-/* Continue the plate to the leaf edges while the artwork stays inside its sheet. */
-.logobook-logo-plate::before { content: ''; position: absolute; inset: 0 -100vw; background: var(--logobook-plate); }
-.logobook-artwork {
-  position: absolute;
-  left: var(--art-left);
-  top: var(--art-top);
-  width: var(--art-width);
-  height: var(--art-height);
-  object-fit: contain;
-}
-.logobook-logo-plate .logobook-artwork { left: 50%; width: auto; max-width: 100%; transform: translateX(-50%); }
-.logobook-study-caption {
-  position: absolute;
-  z-index: 1;
-  left: 8.5%;
-  right: 4%;
-  bottom: 5.2%;
-  font-size: inherit;
-  font-weight: inherit;
-}
-.logobook-mockup-caption {
-  position: absolute;
-  left: 8.5%;
-  right: 8.5%;
-  top: 10.3%;
-  font-size: inherit;
-  font-weight: inherit;
-}
-.logobook-mockups { position: absolute; inset: 0; }
-
-.logobook-cover {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 100%;
-  margin-inline: auto;
-  color: #fefefe;
-  background: var(--logobook-plate);
-}
-.logobook-texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.logobook-cover__title {
-  grid-column: 2;
-  grid-row: 2;
-  min-width: 0;
-  text-align: center;
-  overflow-wrap: anywhere;
-  font-family: 'Logobook Bahnschrift', var(--font-family-body);
-  font-stretch: 100%;
-  font-size: 64px;
-  font-weight: 600;
-  line-height: 1.1;
-}
-.logobook-cover__subtitle {
-  position: absolute;
-  grid-column: 2;
-  grid-row: 1 / -1;
-  left: 0;
-  right: 0;
-  bottom: 6%;
-  font-size: clamp(12px, 2vw, 22px);
-}
-.logobook-cover { height: 100svh; }
-.logobook-cover__sheet {
-  display: grid;
-  grid-template-columns: minmax(var(--site-header-gutter), 1fr) minmax(0, max-content) minmax(var(--site-header-gutter), 1fr);
-  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-.logobook-closing { grid-template-rows: minmax(0, 1fr); padding-block: var(--project-navigation-clearance); }
-.logobook-mosaic {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 48px);
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  padding-inline: var(--site-header-gutter);
-}
-.logobook-mosaic__cell { position: relative; min-width: 0; min-height: 0; width: 100%; height: 100%; }
-/* Intrinsic image dimensions must not enlarge the mosaic's grid tracks. */
-.logobook-mosaic__image { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-@media (max-width: 360px) {
-  .logobook-cover__title { font-stretch: 87.5%; }
-}
-@media (max-width: 1024px) {
-  .logobook-closing { height: auto; min-height: 100svh; }
-  .logobook-mosaic { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
-  .logobook-mosaic__cell { aspect-ratio: 1; }
-}
-
-.logobook-protect-description { position: absolute; top: 20.6%; left: 57.2%; right: 8.5%; }
-
-.logobook-protect-mockup-caption { top: 44.3%; }
-.logobook-associations {
-  position: absolute;
-  top: 16%;
-  left: 8.5%;
-  right: 8.5%;
-  height: 26.6%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1em;
-  font-size: 1.55cqw;
-}
+/* The mockup column defines the shared height; both panels finish on its image edge. */
+.logobook-study-leaf .logobook-sheet { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; }
+.logobook-study-leaf .logobook-leaf__body { display: grid; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 0; }
+.logobook-study-top { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.logobook-construction { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.logobook-study-caption { padding: 16px; font-size: inherit; font-weight: inherit; }
+.logobook-logo-plate { position: relative; display: grid; place-items: center; min-height: 0; background: var(--logobook-plate); }
+.logobook-logo { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 72%; max-height: 72%; object-fit: contain; }
+.logobook-protect-study .logobook-study-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.logobook-protect-description { padding: 16px; text-align: left; hyphens: manual; }
+.logobook-protect-study .logobook-study-caption { grid-column: 1 / -1; }
+.logobook-associations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px; font-size: clamp(9px, 1.55cqw, 14px); }
 .logobook-association {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1.3cqw max-content 1.3cqw minmax(0, 1fr);
@@ -208,59 +70,41 @@
 .logobook-association__line--east { grid-area: line-east; }
 .logobook-association__line--south { grid-area: line-south; }
 .logobook-association__line--west { grid-area: line-west; }
-.logobook-association__line--north,
-.logobook-association__line--south { justify-self: center; height: 100%; border-left: 1px solid currentColor; }
-.logobook-association__line--east,
-.logobook-association__line--west { width: 100%; border-top: 1px solid currentColor; }
+.logobook-association__line--north, .logobook-association__line--south { justify-self: center; height: 100%; border-left: 1px solid currentColor; }
+.logobook-association__line--east, .logobook-association__line--west { width: 100%; border-top: 1px solid currentColor; }
+.logobook-protect-mockup-caption { padding-top: 16px; }
 
-.logobook-research-panel { height: 100%; }
-.logobook-concept h2,
-.logobook-research-panel h3 { font-size: inherit; font-weight: inherit; }
+.logobook-concept { padding: 0 16px 16px; }
+.logobook-concept h2, .logobook-research-panel h3 { font-size: inherit; font-weight: inherit; }
 .logobook-concept h2 { margin-bottom: 0.9em; }
-.logobook-concept p,
-.logobook-protect-description { text-align: justify; hyphens: manual; }
-.logobook-concept p { word-spacing: -0.05em; text-align-last: justify; }
-.logobook-research-panel h3 { position: absolute; top: 10.3%; left: 8.5%; }
-.logobook-audience {
-  min-height: 0;
-  flex: 1;
-  margin-top: 4.55cqw;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 41fr 59fr;
-  gap: 3.46cqw;
-  padding: 0;
-  list-style: none;
-}
-.logobook-audience li { min-width: 0; min-height: 0; }
-.logobook-audience img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.logobook-audience-caption { margin-top: 2.5cqw; }
-.logobook-research-panel--audience { display: flex; flex-direction: column; padding: 14.6% 8.5% 16.2%; }
-.logobook-moodboard {
-  position: absolute;
-  top: 16%;
-  left: 8.5%;
-  right: 8.5%;
-  height: 73%;
-  display: grid;
-  grid-template-columns: 35% minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 3.55% 3.46cqw;
-}
-.logobook-moodboard figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 2.5cqw; min-width: 0; }
-.logobook-moodboard img { width: 100%; height: 100%; object-fit: contain; object-position: left bottom; }
-.logobook-moodboard__narrow img { width: 64%; }
+.logobook-concept p { hyphens: manual; }
+.logobook-research-panel > h3 { padding: 0 16px 16px; }
+.logobook-audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
+.logobook-audience li { min-width: 0; }
+.logobook-audience img { display: block; width: 100%; height: auto; }
+.logobook-audience-caption { padding: 16px; }
+.logobook-moodboard { display: grid; grid-template-columns: 35% minmax(0, 1fr); }
+.logobook-moodboard figure { min-width: 0; }
+.logobook-moodboard img { display: block; width: 100%; height: auto; }
+.logobook-moodboard figcaption { padding: 16px; }
 
+.logobook-cover { display: grid; place-items: center; position: relative; width: 100%; height: 100svh; color: #fefefe; background: var(--logobook-plate); }
+.logobook-texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.logobook-cover__sheet { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding-inline: var(--site-header-gutter); }
+.logobook-cover__title { text-align: center; overflow-wrap: anywhere; font-family: 'Logobook Bahnschrift', var(--font-family-body); font-stretch: 100%; font-size: 128px; font-weight: 600; line-height: 1.1; }
+.logobook-cover__subtitle { position: absolute; inset-inline: var(--site-header-gutter); bottom: 6%; text-align: center; font-size: clamp(12px, 2vw, 22px); }
+.logobook-closing { height: auto; }
+.logobook-mosaic { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
+.logobook-mosaic__cell { position: relative; min-width: 0; aspect-ratio: 1; }
+.logobook-mosaic__image { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 @media (max-width: 1024px) {
   .logobook-spread { grid-template-columns: minmax(0, 1fr); }
-  .logobook-spread > .logobook-leaf + .logobook-leaf::before {
-    content: '';
-  }
+  .logobook-study-leaf .logobook-sheet { height: auto; aspect-ratio: 419.528 / 595.276; }
+  .logobook-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-
 @media (min-width: 1025px) {
-  .logobook-spread { height: 100svh; }
-  .logobook-leaf { display: grid; place-items: center; height: 100%; }
-  .logobook-sheet { width: min(100%, calc(100svh * 419.528 / 595.276)); }
+  .logobook-study-leaf .logobook-sheet { position: absolute; inset: 0; }
+}
+@media (max-width: 767px) {
+  .logobook-cover__title { font-size: clamp(52px, 16vw, 112px); }
 }

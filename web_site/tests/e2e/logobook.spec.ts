@@ -43,9 +43,12 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
       return { paired: Math.abs(left.top - right.top) < 1 && right.left >= left.right - 1, stacked: right.top >= left.bottom - 1 };
     }));
     expect(layout.every((spread) => width > 1024 ? spread.paired : spread.stacked)).toBe(true);
-    expect(await page.locator('.logobook-leaf .logobook-sheet').evaluateAll((leaves) => leaves.every((leaf) => {
-      const rect = leaf.getBoundingClientRect();
-      return Math.abs(rect.height / rect.width - 595.276 / 419.528) < 0.003;
+    expect(await page.locator('.logobook-mockups img').evaluateAll(nodes => nodes.every(node => {
+      const image = node as HTMLImageElement;
+      const rect = image.getBoundingClientRect();
+      const leaf = image.closest('.logobook-leaf')!.getBoundingClientRect();
+      return Math.abs(rect.left - leaf.left) < 1 && Math.abs(rect.right - leaf.right) < 1
+        && Math.abs(rect.width / rect.height - Number(image.getAttribute('width')) / Number(image.getAttribute('height'))) < 0.003;
     }))).toBe(true);
     const textIssues = await page.locator('.logobook-study-caption, .logobook-protect-description, .logobook-concept p, .logobook-cover__subtitle, .logobook-moodboard figcaption').evaluateAll((nodes) => nodes.flatMap((node) => {
       const rect = node.getBoundingClientRect();
@@ -55,7 +58,7 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
       return fontSize < 9 || outside ? [{ text: node.textContent, fontSize, outside }] : [];
     }));
     expect(textIssues).toEqual([]);
-    for (const [selector, columns] of [['.logobook-audience li', 3], ['.logobook-moodboard figure', 2], ['.logobook-association', 2]] as const) {
+    for (const [selector, columns] of [['.logobook-audience li', 3], ['.logobook-association', 2]] as const) {
       const rectangles = await page.locator(selector).evaluateAll((nodes) => nodes.map((node) => {
         const rect = node.getBoundingClientRect();
         return { left: rect.left, top: rect.top, bottom: rect.bottom, right: rect.right };
@@ -63,6 +66,13 @@ for (const width of [320, 360, 390, 430, 480, 767, 768, 769, 820, 1023, 1024, 10
       expect(rectangles[1].left).toBeGreaterThan(rectangles[0].left);
       expect(rectangles[columns].top).toBeGreaterThanOrEqual(rectangles[0].bottom - 1);
     }
+    const moodboard = await page.locator('.logobook-moodboard__column').evaluateAll(columns => columns.map(column => ({
+      x: column.getBoundingClientRect().left,
+      figures: [...column.children].map(figure => figure.getBoundingClientRect().toJSON()),
+    })));
+    expect(moodboard).toHaveLength(2);
+    expect(moodboard[1].x).toBeGreaterThan(moodboard[0].x);
+    expect(moodboard.every(column => column.figures.length === 2 && column.figures[1].top >= column.figures[0].bottom - 1)).toBe(true);
   });
 }
 

@@ -11,16 +11,16 @@ const audience: readonly { asset: LogobookAssetId; alt: string }[] = [
   { asset: 'audience-red-outfit', alt: 'Девушка в красном свитере' },
 ];
 const moodboard = [
-  { asset: 'moodboard-information', caption: '// информация', alt: 'Красный интерьер кофейни и винтажная мебель', narrow: false },
-  { asset: 'moodboard-style', caption: '// стиль', alt: 'Высокий зал с хрустальными люстрами', narrow: true },
-  { asset: 'moodboard-cuisine', caption: '// кухня', alt: 'Разнообразные блюда на сервированном столе', narrow: false },
-  { asset: 'moodboard-artistry', caption: '// артистизм', alt: 'Кофе и завтрак на декоративной посуде кафе Arfe', narrow: false },
+  { asset: 'moodboard-information', caption: '// информация', alt: 'Красный интерьер кофейни и винтажная мебель' },
+  { asset: 'moodboard-style', caption: '// стиль', alt: 'Высокий зал с хрустальными люстрами' },
+  { asset: 'moodboard-cuisine', caption: '// кухня', alt: 'Разнообразные блюда на сервированном столе' },
+  { asset: 'moodboard-artistry', caption: '// артистизм', alt: 'Кофе и завтрак на декоративной посуде кафе Arfe' },
 ] as const;
 
 export const ArfeResearchSpread = () => (
   <LogobookSpread id="arfe-research" labelledBy="logobook-arfe-research-title">
     <LogobookLeaf assignment="Задание 3">
-      <div className="logobook-research-panel logobook-research-panel--audience">
+      <div className="logobook-research-panel">
         <div className="logobook-concept">
           <h2 id="logobook-arfe-research-title">/ концепция заведения</h2>
           <p>Кофейня «Arfe» - это уютное место с высокими окнами, хру&shy;стальными люстрами и винтажной мебелью. Здесь можно по&shy;завтракать, пообедать или провести время в компании друзей.</p>
@@ -35,11 +35,15 @@ export const ArfeResearchSpread = () => (
       <div className="logobook-research-panel">
         <h3>/ мудборд</h3>
         <div className="logobook-moodboard">
-          {moodboard.map((item) => (
-            <figure className={item.narrow ? 'logobook-moodboard__narrow' : undefined} key={item.asset}>
-              <LogobookImage asset={item.asset} alt={item.alt} />
-              <figcaption>{item.caption}</figcaption>
-            </figure>
+          {[[moodboard[0], moodboard[2]], [moodboard[1], moodboard[3]]].map(column => (
+            <div className="logobook-moodboard__column" key={column[0].asset}>
+              {column.map(item => (
+                <figure key={item.asset}>
+                  <LogobookImage asset={item.asset} alt={item.alt} />
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           ))}
         </div>
       </div>

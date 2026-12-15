@@ -42,7 +42,7 @@ for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
 }
 
 for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
-  test(`PDF cases fill the width with purple page separators and no page numbers at ${width}px`, async ({ page }) => {
+  test(`cases fill the width with their current spacing and no page numbers at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const [slug, selector, folio] of [['logobook', '[data-logobook-block]', '.logobook-folio'], ['guideline', '[data-guideline-block]', '.guideline-folio']] as const) {
       await page.goto(`/projects/${slug}`);await page.locator('h1').waitFor();
@@ -52,7 +52,8 @@ for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
         const r = node.getBoundingClientRect();return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: r.height };
       }));
       expect(blocks.every(block => Math.abs(block.left) < 1 && Math.abs(block.right - availableWidth) < 1)).toBe(true);
-      if (width > 1024) expect(blocks.every(block => Math.abs(block.height - 900) < 1)).toBe(true);
+      if (width > 1024 && slug === 'guideline') expect(blocks.every(block => Math.abs(block.height - 900) < 1)).toBe(true);
+      if (slug === 'logobook') expect(blocks[0].height).toBe(900);
       for (let i = 1; i < blocks.length; i++) {
         const expectedGap = slug === 'logobook' ? 140 : i === 1 ? 0 : 2;
         expect(Math.abs(blocks[i].top - blocks[i - 1].bottom - expectedGap)).toBeLessThan(1);
@@ -61,12 +62,12 @@ for (const width of [320, 390, 769, 1024, 1025, 1440, 2560]) {
   });
 }
 
-test('desktop case screens follow viewport height without cropping the original sheets', async ({ page }) => {
+test('guideline screens and logobook cover follow viewport height while content stays within its leaves', async ({ page }) => {
   for (const height of [500, 1080]) {
     await page.setViewportSize({ width: 1440, height });
     for (const slug of ['logobook', 'guideline']) {
       await page.goto(`/projects/${slug}`);await page.locator('h1').waitFor();
-      const result = await page.locator(`[data-${slug}-block]`).evaluateAll(blocks => blocks.every(block => Math.abs(block.getBoundingClientRect().height - innerHeight) < 1));
+      const result = await page.locator(slug === 'logobook' ? '#logobook-cover' : '[data-guideline-block]').evaluateAll(blocks => blocks.every(block => Math.abs(block.getBoundingClientRect().height - innerHeight) < 1));
       expect(result).toBe(true);
       const sheetsFit = await page.locator(slug === 'logobook' ? '.logobook-sheet, .logobook-cover__sheet' : '.guideline-sheet, .guideline-cover__sheet').evaluateAll(sheets => sheets.every(sheet => {
         const box = sheet.getBoundingClientRect(), parent = sheet.parentElement!.getBoundingClientRect();

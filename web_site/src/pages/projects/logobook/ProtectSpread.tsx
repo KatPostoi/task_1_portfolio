@@ -1,4 +1,4 @@
-import { PlacedImage } from './LogobookImage';
+import { LogobookImage } from './LogobookImage';
 import { LogobookLeaf, LogobookSpread } from './LogobookSpread';
 import { PROTECT_ART } from './logobook.data';
 
@@ -10,14 +10,14 @@ const associations = [
 ];
 
 export const ProtectSpread = () => (
-  <LogobookSpread id="protect" labelledBy="logobook-protect-title" logoPlateEnd={PROTECT_ART.mockup.frame.top + PROTECT_ART.mockup.frame.height}>
-    <LogobookLeaf assignment="Задание 2" tone="logo">
+  <LogobookSpread id="protect" labelledBy="logobook-protect-title">
+    <LogobookLeaf assignment="Задание 2" className="logobook-study-leaf logobook-protect-study">
       <div className="logobook-study-top">
-        <PlacedImage image={PROTECT_ART.construction} />
+        <LogobookImage {...PROTECT_ART.construction} className="logobook-construction" />
         <p className="logobook-protect-description">«Protect» - бренд, специ&shy;ализирующийся на про&shy;изводстве одежды, обуви и аксессуаров для актив&shy;ного отдыха, спорта и ту&shy;ризма.</p>
         <h2 className="logobook-study-caption" id="logobook-protect-title">Сюжетный символьный логотип / перемена, шаг, костер, замок</h2>
       </div>
-      <div className="logobook-logo-plate"><PlacedImage image={PROTECT_ART.logo} /></div>
+      <div className="logobook-logo-plate"><LogobookImage {...PROTECT_ART.logo} className="logobook-logo" /></div>
     </LogobookLeaf>
     <LogobookLeaf assignment="Задание 2">
       <h3 className="logobook-mockup-caption">/ карта ассоциаций</h3>
@@ -31,7 +31,7 @@ export const ProtectSpread = () => (
         ))}
       </div>
       <p className="logobook-mockup-caption logobook-protect-mockup-caption">/ mockup</p>
-      <div className="logobook-mockups"><PlacedImage image={PROTECT_ART.mockup} /></div>
+      <div className="logobook-mockups"><LogobookImage {...PROTECT_ART.mockup} /></div>
     </LogobookLeaf>
   </LogobookSpread>
 );
