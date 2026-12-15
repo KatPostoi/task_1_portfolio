@@ -21,13 +21,13 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
     expect(Math.abs(pair[0].top - pair[1].top)).toBeLessThan(1);
     expect(pair[1].left).toBeGreaterThanOrEqual(pair[0].right);
     for (const section of await page.locator('.nebons-section').all()) {
-      await expect(section).toHaveCSS('padding-top', '140px');
-      await expect(section).toHaveCSS('padding-bottom', '140px');
+      await expect(section).toHaveCSS('padding-top', '0px');
+      await expect(section).toHaveCSS('padding-bottom', '0px');
       if (width > 768) {
         await expect(section).toHaveCSS('padding-left', '140px');
         await expect(section).toHaveCSS('padding-right', '140px');
       }
-      const frame = section.locator('.nebons-stage');
+      const frame = section.locator('.nebons-designs, :scope > .nebons-stage').first();
       const insets = await frame.evaluate(el => {
         const frame = el.getBoundingClientRect();
         const section = el.parentElement!.getBoundingClientRect();
@@ -43,6 +43,15 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
         });
       })).toBe(true);
     }
+    const cards = await page.locator('.nebons-website, .nebons-mobile-card').evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()));
+    if (width > 1024) {
+      expect(Math.abs(cards[0].top - cards[1].top)).toBeLessThan(1);
+      expect(cards[1].left - cards[0].right).toBeCloseTo(30, 0);
+    } else {
+      expect(cards[1].top - cards[0].bottom).toBeCloseTo(140, 0);
+    }
+    const gaps = await page.locator('.nebons-document > .nebons-section, .nebons-document > .nebons-lineup').evaluateAll(nodes => nodes.slice(1).map((el, i) => el.getBoundingClientRect().top - nodes[i].getBoundingClientRect().bottom));
+    expect(gaps.every(gap => Math.abs(gap - 140) < 1)).toBe(true);
     await expect(page.locator('.nebons-lineup')).toHaveCSS('padding-inline', '0px');
     const lineup = await page.locator('.nebons-phone-lineup').boundingBox();
     expect(lineup!.width).toBe(width);

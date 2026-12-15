@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { NAVIGATION_LINKS } from '../../../data/navigation';
 import './site-header.css';
 
-const PROJECT_TAGS = ['#design1', '#design2', '#design3'] as const;
+const PROJECT_TAGS = ['#design1', '#design2', '#design3', '#design4', '#design5'] as const;
 
 const MenuIcon = ({ expanded }: { expanded: boolean }) => (
   <span className={`site-header__icon${expanded ? ' site-header__icon--expanded' : ''}`} aria-hidden="true">

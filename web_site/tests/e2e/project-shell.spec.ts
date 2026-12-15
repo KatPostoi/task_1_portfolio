@@ -37,7 +37,7 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       expect(geometry).toEqual({ matchingInsets: true, fits: true, overflow: 0, topNavigation: 'overlay' });
       await expect(page.getByRole('main')).toHaveAccessibleName(title);
       const tags = page.getByRole('list', { name: 'Теги проекта' });
-      await expect(tags.locator('li')).toHaveText(['#design1', '#design2', '#design3']);
+      await expect(tags.locator('li')).toHaveText(['#design1', '#design2', '#design3', '#design4', '#design5']);
       for (const tag of await tags.locator('li').all()) {
         await expect(tag).toHaveCSS('border', '2px solid rgb(255, 255, 255)');
         await expect(tag).toHaveCSS('border-radius', '50px');

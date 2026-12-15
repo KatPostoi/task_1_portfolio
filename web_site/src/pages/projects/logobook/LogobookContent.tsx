@@ -1,5 +1,4 @@
 import { ArfeResearchSpread } from './ArfeResearchSpread';
-import { LogobookClosing } from './LogobookClosing';
 import { LogoStudySpread } from './LogoStudySpread';
 import { ProtectSpread } from './ProtectSpread';
 import { LOGO_STUDIES } from './logobook.data';
@@ -17,6 +16,5 @@ export const LogobookContent = () => (
     <LogoStudySpread study={LOGO_STUDIES['arfe-logo']} />
     <LogoStudySpread study={LOGO_STUDIES['seagull-handwritten']} />
     <LogoStudySpread study={LOGO_STUDIES['seagull-geometric']} />
-    <LogobookClosing />
   </div>
 );

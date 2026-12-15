@@ -10,24 +10,28 @@ export const NebonsContent = () => (
   <div className="nebons-document">
     <link rel="license" href={fontLicense} />
     <div className="nebons-stripe" aria-hidden="true" />
-    <section className="nebons-section" aria-labelledby="nebons-title" data-nebons-block="website">
-      <div className="nebons-stage nebons-intro">
-        <h2 className="nebons-title" id="nebons-title" lang="en">DIFFERENT EXTENSIONS</h2>
-        <figure className="nebons-card nebons-website">
-          <Artwork asset="desktop-monitor" alt="Главная страница Nebons.007 на мониторе: буровые работы и навигация по разделам" className="nebons-monitor" eager />
-          <figcaption className="nebons-caption" lang="en">Website design</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section className="nebons-section" aria-label="Мобильная версия сайта" data-nebons-block="mobile">
-      <div className="nebons-stage nebons-mobile">
-        <figure className="nebons-card nebons-mobile-card">
-          <div className="nebons-phone-pair">
-            <Artwork asset="contact-phone" alt="Контактная информация Nebons.007 в мобильной версии сайта" className="nebons-contact-phone" />
-            <Artwork asset="faq-phone" alt="Вопросы и ответы о буровых работах в мобильной версии" className="nebons-faq-phone" />
+    <section className="nebons-section nebons-intro-group" aria-labelledby="nebons-title">
+      <h2 className="nebons-title" id="nebons-title" lang="en">DIFFERENT EXTENSIONS</h2>
+      <div className="nebons-designs">
+        <section aria-label="Дизайн сайта" data-nebons-block="website">
+          <div className="nebons-stage">
+            <figure className="nebons-card nebons-website">
+              <Artwork asset="desktop-monitor" alt="Главная страница Nebons.007 на мониторе: буровые работы и навигация по разделам" className="nebons-monitor" eager />
+              <figcaption className="nebons-caption" lang="en">Website design</figcaption>
+            </figure>
           </div>
-          <figcaption className="nebons-caption" lang="en">Mobile app design</figcaption>
-        </figure>
+        </section>
+        <section aria-label="Мобильная версия сайта" data-nebons-block="mobile">
+          <div className="nebons-stage">
+            <figure className="nebons-card nebons-mobile-card">
+              <div className="nebons-phone-pair">
+                <Artwork asset="contact-phone" alt="Контактная информация Nebons.007 в мобильной версии сайта" className="nebons-contact-phone" />
+                <Artwork asset="faq-phone" alt="Вопросы и ответы о буровых работах в мобильной версии" className="nebons-faq-phone" />
+              </div>
+              <figcaption className="nebons-caption" lang="en">Mobile app design</figcaption>
+            </figure>
+          </div>
+        </section>
       </div>
     </section>
     <section className="nebons-section" aria-label="Дизайн страниц и иллюстрации" data-nebons-block="pages">

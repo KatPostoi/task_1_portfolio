@@ -39,6 +39,12 @@ for (const width of [320, 390, 768, 1024, 1025, 1440, 2560]) {
       return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
     }));
     expect(verticalPadding.every(padding => padding === 0)).toBe(true);
+    const textGaps = await page.locator('.logobook-sheet, .logobook-leaf__body, .logobook-research-panel, .logobook-moodboard figure, .logobook-moodboard__column').evaluateAll(nodes => nodes.flatMap(el => {
+      const boxes = [...el.children].map(child => child.getBoundingClientRect());
+      return boxes.slice(1).map((box, i) => box.top - boxes[i].bottom);
+    }));
+    expect(textGaps.length).toBeGreaterThan(0);
+    expect(textGaps.every(gap => gap >= 15.9)).toBe(true);
     const plates = page.locator('.logobook-logo-plate');
     await expect(plates).toHaveCount(10);
     for (const plate of await plates.all()) {

@@ -11,6 +11,8 @@
   --nebons-peach: #fdeddd;
   --nebons-cream: #fdfdf1;
   --nebons-pink: #e32c6e;
+  display: grid;
+  row-gap: var(--project-frame-padding);
   container-type: inline-size;
   overflow: clip;
   width: 100%;
@@ -18,7 +20,7 @@
   color: #000;
   line-height: 1.1;
 }
-.nebons-section { padding: var(--project-frame-padding) var(--project-frame-padding-inline); }
+.nebons-section { padding-inline: var(--project-frame-padding-inline); }
 /* Artwork keeps the original card coordinates inside the inset frame. */
 .nebons-stage { --nebons-unit: calc(100cqw / 1342); position: relative; container-type: inline-size; width: 100%; }
 .nebons-document img { position: absolute; display: block; height: auto; }
@@ -26,10 +28,11 @@
 .nebons-card { position: relative; width: 100%; background: var(--nebons-cream); border-radius: calc(48 * var(--nebons-unit)); }
 .nebons-title { text-align: center; font-size: calc(96 * var(--nebons-unit)); font-weight: 700; letter-spacing: -0.045em; }
 .nebons-caption { position: absolute; bottom: calc(80 * var(--nebons-unit)); inset-inline: 0; font-family: 'Nebons Comic Neue', cursive; font-size: calc(64 * var(--nebons-unit)); font-weight: 700; text-align: center; color: var(--nebons-pink); }
-.nebons-intro { display: grid; gap: var(--project-frame-padding); }
-.nebons-website { aspect-ratio: 1342 / 1367; }
+.nebons-intro-group { --nebons-unit: calc(100cqw / 1342); container-type: inline-size; display: grid; gap: var(--project-frame-padding); }
+.nebons-designs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 140px 30px; }
+.nebons-designs > section { min-width: 0; }
+.nebons-website, .nebons-mobile-card { aspect-ratio: 1342 / 1367; }
 .nebons-monitor { left: calc(140 * var(--nebons-unit)); top: calc(138 * var(--nebons-unit)); width: calc(1099 * var(--nebons-unit)); }
-.nebons-mobile-card { aspect-ratio: 1; }
 .nebons-phone-pair { position: absolute; inset: calc(128 * var(--nebons-unit)) calc(121 * var(--nebons-unit)) auto; display: flex; justify-content: space-between; }
 .nebons-phone-pair img { position: static; width: calc(447 * var(--nebons-unit)); }
 .nebons-pages { aspect-ratio: 1342 / 2064; }
@@ -40,7 +43,7 @@
 .nebons-news-page { left: calc(493 * var(--nebons-unit)); top: calc(628 * var(--nebons-unit)); width: calc(418 * var(--nebons-unit)); }
 .nebons-contact-page { left: calc(700 * var(--nebons-unit)); top: calc(731 * var(--nebons-unit)); width: calc(521 * var(--nebons-unit)); }
 .nebons-workers { left: calc(206 * var(--nebons-unit)); top: calc(1317 * var(--nebons-unit)); width: calc(676 * var(--nebons-unit)); }
-.nebons-lineup { padding-block: var(--project-frame-padding); background: linear-gradient(var(--nebons-peach) 40%, var(--nebons-pink) 40%); }
+.nebons-lineup { background: linear-gradient(var(--nebons-peach) 40%, var(--nebons-pink) 40%); }
 .nebons-lineup .nebons-phone-lineup { position: static; width: 100%; }
 .nebons-responsive-card { aspect-ratio: 1; }
 .nebons-laptop { left: calc(66 * var(--nebons-unit)); top: calc(365 * var(--nebons-unit)); width: calc(1149 * var(--nebons-unit)); }
@@ -51,6 +54,9 @@
 .nebons-partners-screen { left: calc(649 * var(--nebons-unit)); top: calc(279 * var(--nebons-unit)); width: calc(433 * var(--nebons-unit)); }
 .nebons-video-screen { left: calc(1033 * var(--nebons-unit)); top: calc(334 * var(--nebons-unit)); width: calc(309 * var(--nebons-unit)); }
 .nebons-pencil { left: calc(431 * var(--nebons-unit)); top: calc(1469 * var(--nebons-unit)); width: calc(492 * var(--nebons-unit)); }
+@media (max-width: 1024px) {
+  .nebons-designs { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 768px) {
   .nebons-stage { aspect-ratio: auto; }
   .nebons-document img { position: static; width: 100%; height: auto; }

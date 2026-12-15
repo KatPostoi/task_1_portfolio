@@ -80,7 +80,7 @@
 .site-menu__links { display: grid; gap: 24px; padding: 0; list-style: none; }
 .site-menu__link { display: inline-block; padding-block: 8px; font-size: clamp(24px, 3vw, 36px); line-height: 1.2; }
 .site-menu__link:hover { color: var(--color-purple); }
-@media (max-width: 1199px) {
+@media (max-width: 1439px) {
   .site-header--project { grid-template-columns: minmax(0, 1fr) 48px; row-gap: 8px; padding-bottom: 12px; }
   .site-header--project > .site-header__toggle { grid-column: 2; }
   .site-header__tags { grid-column: 1 / -1; grid-row: 2; }

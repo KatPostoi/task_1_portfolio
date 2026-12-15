@@ -72,6 +72,7 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 2560]) {
             && image.top >= cell.top - 1 && image.bottom <= cell.bottom + 1;
         }));
         expect(contained).toBe(true);
+        await expect(mosaic).toHaveCSS('gap', '30px');
         const inlinePadding = await mosaic.evaluate(el => parseFloat(getComputedStyle(el).paddingLeft));
         expect(inlinePadding).toBeCloseTo(width > 768 ? 140 : Math.max(24, Math.min(48, width * 0.06)), 1);
         const mosaicInsets = await mosaic.evaluate(el => {

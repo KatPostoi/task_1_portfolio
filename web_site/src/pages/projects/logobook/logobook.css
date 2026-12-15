@@ -12,6 +12,7 @@
   --logobook-plate: #1d1d1d;
   --logobook-label-size: clamp(12px, 3.337cqw, 28px);
   --logobook-block-gap: 280px;
+  --logobook-content-gap: clamp(16px, 3cqw, 30px);
   --logobook-gutter: 8.5%;
   --logobook-divider-thickness: 2px;
   padding: 0;
@@ -19,7 +20,7 @@
 }
 .logobook-page .project-page__content {
   display: grid;
-  row-gap: var(--logobook-block-gap);
+  row-gap: 140px;
   margin-top: 0;
   padding: 0;
   background: var(--logobook-paper);
@@ -44,8 +45,8 @@
   background: var(--color-purple);
 }
 .logobook-leaf { position: relative; min-width: 0; background: var(--logobook-paper); color: var(--logobook-ink); }
-.logobook-sheet { container-type: inline-size; position: relative; width: 100%; }
-.logobook-leaf__body { font-size: var(--logobook-label-size); }
+.logobook-sheet { display: grid; gap: var(--logobook-content-gap); container-type: inline-size; position: relative; width: 100%; }
+.logobook-leaf__body { display: grid; gap: var(--logobook-content-gap); font-size: var(--logobook-label-size); }
 .logobook-assignment { padding-inline: var(--logobook-gutter); text-align: right; font-size: var(--logobook-label-size); }
 .logobook-mockup-caption { padding-inline: var(--logobook-gutter); font-size: inherit; font-weight: inherit; }
 .logobook-mockups { display: grid; }
@@ -54,7 +55,7 @@
 /* The mockup column defines the shared height; both panels finish on its image edge. */
 .logobook-study-leaf .logobook-sheet { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; }
 .logobook-study-leaf .logobook-leaf__body { display: grid; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 0; }
-.logobook-study-top { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.logobook-study-top { display: grid; row-gap: var(--logobook-content-gap); grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
 .logobook-construction { display: block; align-self: start; width: 44.7%; height: auto; max-height: 100%; min-height: 0; margin-inline: auto; object-fit: contain; }
 .logobook-study-caption { padding-inline: var(--logobook-gutter) 4%; font-size: inherit; font-weight: inherit; }
 .logobook-logo-plate { position: relative; display: grid; place-items: center; min-height: 0; background: var(--logobook-plate); }
@@ -86,7 +87,8 @@
 
 .logobook-concept { padding-inline: var(--logobook-gutter); }
 .logobook-concept h2, .logobook-research-panel h3 { font-size: inherit; font-weight: inherit; }
-.logobook-concept h2 { margin-bottom: 0.9em; }
+.logobook-concept h2 { margin-bottom: var(--logobook-content-gap); }
+.logobook-research-panel, .logobook-moodboard__column, .logobook-moodboard figure { display: grid; gap: var(--logobook-content-gap); align-content: start; }
 .logobook-concept p { hyphens: manual; }
 .logobook-research-panel > h3 { padding-inline: var(--logobook-gutter); }
 .logobook-audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3.46cqw; margin-inline: var(--logobook-gutter); padding: 0; list-style: none; }
@@ -105,7 +107,7 @@
 .logobook-cover__title { text-align: center; overflow-wrap: anywhere; font-family: 'Logobook Bahnschrift', var(--font-family-body); font-stretch: 100%; font-size: 128px; font-weight: 600; line-height: 1.1; }
 .logobook-cover__subtitle { position: absolute; inset-inline: var(--site-header-gutter); bottom: 6%; text-align: center; font-size: clamp(12px, 2vw, 22px); }
 .logobook-closing { height: auto; }
-.logobook-mosaic { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding: var(--project-frame-padding) var(--project-frame-padding-inline); }
+.logobook-mosaic { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px; width: 100%; padding: var(--project-frame-padding) var(--project-frame-padding-inline); }
 .logobook-mosaic__cell { position: relative; min-width: 0; aspect-ratio: 1; }
 .logobook-mosaic__image { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 @media (max-width: 1024px) {
