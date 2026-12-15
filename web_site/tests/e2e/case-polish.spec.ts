@@ -134,7 +134,7 @@ for (const width of [390, 1440]) {
   test(`scroll to top stays at the right edge on home and cases at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const path of ['/', '/projects/logobook', '/projects/guideline']) {
+    for (const path of ['/', '/projects/nebons-007', '/projects/logobook', '/projects/guideline']) {
       await page.goto(path);
       await page.locator('h1').waitFor();
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

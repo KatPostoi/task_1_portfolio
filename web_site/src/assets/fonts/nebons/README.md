@@ -1,0 +1,1 @@
+Comic Neue Bold из Google Fonts (https://github.com/google/fonts/tree/main/ofl/comicneue). Используется только для двух подписей Nebons.007. Лицензия SIL Open Font License 1.1 находится в OFL.txt. Исходный макет не содержит шрифта; Comic Neue выбран как близкое свободное рукописное начертание.
