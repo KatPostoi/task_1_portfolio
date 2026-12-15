@@ -9,7 +9,7 @@ const projects = [
 ] as const;
 
 const expectedTags = {
-  'nebons-007': ['Redisign', 'Logo', 'UX/UI', 'Illustration', '#2023'],
+  'nebons-007': ['Redisign', 'Logo', 'UX/UI', 'Illustration', '2023'],
   'brrro': ['Redisign', 'UX/UI', 'Animation', 'Icon', '2024'],
   'logobook': ['Graphic design', 'Logo', 'Target audience', 'Mockup', '2024'],
   'guideline': ['Graphic design', 'Logo', 'Identity', 'Social media', '2025'],

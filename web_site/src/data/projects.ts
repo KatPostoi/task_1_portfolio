@@ -9,7 +9,7 @@ export type ProjectMetadata = {
 
 export const PROJECTS = {
   'nebons-007': {
-    tags: ['Redisign', 'Logo', 'UX/UI', 'Illustration', '#2023'],
+    tags: ['Redisign', 'Logo', 'UX/UI', 'Illustration', '2023'],
     title: 'Проект «Nebons.007»',
     path: '/projects/nebons-007',
     year: 2024,
