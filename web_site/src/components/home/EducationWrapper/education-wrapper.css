@@ -24,15 +24,17 @@
 }
 
 .education-wrapper__step {
-  display: flex;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
 .education-wrapper__card {
   display: grid;
-  grid-template-rows: auto auto auto 1fr;
-  flex: 1 1 auto;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
   gap: var(--indent-m);
   inline-size: 100%;
   min-inline-size: 0;

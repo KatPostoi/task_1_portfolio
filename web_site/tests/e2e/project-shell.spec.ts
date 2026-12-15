@@ -15,7 +15,7 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       await page.goto(`/projects/${slug}`);
       const heading = page.getByRole('heading', { level: 1 });
       await expect(heading).toHaveText(title);
-      await expect(heading).toHaveCSS('font-size', '64px');
+      await expect(heading).toHaveCSS('font-size', '28px');
       await expect(heading).toHaveCSS('color', 'rgb(255, 255, 255)');
       const geometry = await heading.evaluate(el => {
         const header = el.closest('header')!;
@@ -30,10 +30,10 @@ for (const width of [320, 390, 768, 1024, 1440, 2560]) {
             return r.left >= title.left - 1 && r.right <= (besideButton ? toggle.left - 1 : title.right + 1);
           }),
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          topNavigation: header.nextElementSibling?.className,
+          topNavigation: document.querySelector('main > .project-navigation--top') ? 'overlay' : null,
         };
       });
-      expect(geometry).toEqual({ matchingInsets: true, fits: true, overflow: 0, topNavigation: 'project-navigation' });
+      expect(geometry).toEqual({ matchingInsets: true, fits: true, overflow: 0, topNavigation: 'overlay' });
       await expect(page.getByRole('main')).toHaveAccessibleName(title);
       const button = page.getByRole('button', { name: 'Открыть меню', exact: true });
       const before = await button.boundingBox();

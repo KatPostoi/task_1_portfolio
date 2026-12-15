@@ -1,6 +1,9 @@
 .project-page {
+  --project-navigation-clearance: 80px;
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
-  padding: clamp(2rem, 5vw, 4.5rem) var(--project-gutter);
+  padding: calc(var(--project-navigation-clearance) + clamp(2rem, 5vw, 4.5rem)) var(--project-gutter);
   background-color: var(--color-black);
 }
 

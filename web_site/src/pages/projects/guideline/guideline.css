@@ -11,8 +11,8 @@
   background: var(--guideline-paper);
 }
 .guideline-page .project-page__content { margin-top: 0; padding-inline: 0; }
-.guideline-document { display: grid; gap: 0; width: 100%; margin-inline: auto; font-family: var(--font-family-body); font-weight: 400; font-stretch: 100%; font-kerning: normal; line-height: 1.2; color: var(--guideline-ink); }
-.guideline-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.guideline-document { display: grid; gap: var(--project-block-gap); background: var(--color-purple); width: 100%; margin-inline: auto; font-family: var(--font-family-body); font-weight: 400; font-stretch: 100%; font-kerning: normal; line-height: 1.2; color: var(--guideline-ink); }
+.guideline-spread { display: grid; gap: var(--project-block-gap); background: var(--color-purple); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .guideline-leaf, .guideline-cover { position: relative; min-width: 0; background: var(--guideline-paper); }
 .guideline-sheet, .guideline-cover__sheet { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1; }
 .guideline-cover { display: grid; place-items: center; width: 100%; margin-inline: auto; color: var(--color-white); background: #223a8f; }

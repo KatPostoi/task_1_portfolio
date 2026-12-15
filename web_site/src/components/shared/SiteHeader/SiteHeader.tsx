@@ -116,7 +116,7 @@ export const SiteHeader = ({ title }: { title?: string }) => {
 
   return (
     <>
-      <header className={`site-header${title ? ' site-header--project' : ''}`}>
+      <header className="site-header">
         <button
           className="site-header__toggle"
           type="button"
@@ -132,7 +132,7 @@ export const SiteHeader = ({ title }: { title?: string }) => {
       </header>
       {createPortal(
         <dialog
-          className={`site-menu${title ? ' site-menu--project' : ''}${isVisible ? ' site-menu--visible' : ''}`}
+          className={`site-menu${isVisible ? ' site-menu--visible' : ''}`}
           id="site-menu"
           aria-label="Навигация по сайту"
           ref={dialogRef}

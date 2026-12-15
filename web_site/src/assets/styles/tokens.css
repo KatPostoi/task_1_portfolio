@@ -19,6 +19,7 @@
   --card-radius: 20px;
   --z-floating: 20;
   --z-modal: 30;
+  --project-block-gap: 10px;
   --site-header-height: 80px;
   --site-header-gutter: clamp(16px, 3vw, 32px);
 }

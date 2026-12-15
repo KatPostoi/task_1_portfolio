@@ -54,6 +54,9 @@
   flex-shrink: 0;
 }
 
+/* Leave the project navigation arrows at the left/right edges unobstructed. */
+.project-page ~ .scroll-to-top-button { right: calc(50% - 28px); }
+
 @media (max-width: 768px) {
   .scroll-to-top-button {
     right: 16px;
@@ -66,6 +69,7 @@
     width: 20px;
     height: 20px;
   }
+  .project-page ~ .scroll-to-top-button { right: calc(50% - 24px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

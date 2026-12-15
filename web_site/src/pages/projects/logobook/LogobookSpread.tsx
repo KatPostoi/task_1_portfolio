@@ -10,7 +10,7 @@ export const LogobookSpread = ({ id, labelledBy, children }: SpreadProps) => (
 type LeafProps = {
   assignment?: string;
   children: ReactNode;
-  tone?: 'paper' | 'logo' | 'texture' | 'composition';
+  tone?: 'paper' | 'logo';
 };
 export const LogobookLeaf = ({ assignment, children, tone = 'paper' }: LeafProps) => (
   <div className={`logobook-leaf logobook-leaf--${tone}`}>

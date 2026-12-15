@@ -5,12 +5,11 @@
   padding-inline: var(--site-header-gutter);
   background: var(--color-black);
 }
-.site-header--project, .site-menu--project { --site-header-height: 96px; }
 .site-header__title {
-  padding-block: calc((var(--site-header-height) - 1.1em) / 2);
+  padding-block: calc((var(--site-header-height) - 1em) / 2);
   color: var(--color-white);
-  font-size: 64px;
-  line-height: 1.1;
+  font-size: 28px;
+  line-height: 1;
   overflow-wrap: anywhere;
 }
 .site-header > .site-header__toggle {

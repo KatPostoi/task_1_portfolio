@@ -111,28 +111,15 @@ export const PROTECT_ART = {
   mockup: { asset: "protect-mockup", alt: "Логотип Protect на туристическом рюкзаке", frame: { left: 8.58108, top: 50.00003, width: 82.85453, height: 39.00473 } },
 } as const satisfies Record<string, PlacedLogobookImage>;
 
-export const COMPOSITION_IMAGES = [
-  { asset: "chameleon-color", alt: "", frame: { left: 8.58107, top: 11.13013, width: 27.04945, height: 22.77637 } },
-  { asset: "salamander-color", alt: "", frame: { left: 41.04732, top: 11.13013, width: 27.04945, height: 22.88736 } },
-  { asset: "frog-color", alt: "", frame: { left: 73.51357, top: 11.09535, width: 17.64381, height: 22.86166 } },
-  { asset: "seagull-geometric-black", alt: "", frame: { left: 51.81873, top: 36.58728, width: 25.73681, height: 25.8029 } },
-  { asset: "stag-beetle-black", alt: "", frame: { left: 8.63189, top: 36.58728, width: 18.81753, height: 14.60608 } },
-  { asset: "dragonfly-black", alt: "", frame: { left: 31.18767, top: 36.58728, width: 17.02747, height: 14.60596 } },
-  { asset: "ant-black", alt: "", frame: { left: 8.65162, top: 52.11208, width: 39.56357, height: 10.52618 } },
-  { asset: "protect-color", alt: "", frame: { left: 8.58107, top: 65.24234, width: 33.66521, height: 23.62953 } },
-  { asset: "arfe-color", alt: "", frame: { left: 61.21618, top: 65.16759, width: 30.20276, height: 23.71555 } },
-  { asset: "seagull-handwritten-black", alt: "", frame: { left: 79.09031, top: 36.58728, width: 12.3285, height: 14.68541 } },
-] as const satisfies readonly PlacedLogobookImage[];
-
 export const CLOSING_IMAGES = [
-  { asset: "salamander-monochrome", alt: "", frame: { left: 8.58107, top: 70.46295, width: 12.27665, height: 10.47632 } },
-  { asset: "frog-monochrome", alt: "", frame: { left: 28.20962, top: 70.50581, width: 7.96411, height: 10.45493 } },
-  { asset: "chameleon-monochrome", alt: "", frame: { left: 43.67122, top: 70.48428, width: 12.65755, height: 10.47646 } },
-  { asset: "stag-beetle-white", alt: "", frame: { left: 61.14858, top: 70.55099, width: 13.62593, height: 10.40975 } },
-  { asset: "dragonfly-white", alt: "", frame: { left: 79.59469, top: 70.48435, width: 11.82414, height: 10.45491 } },
-  { asset: "ant-white", alt: "", frame: { left: 8.58107, top: 88.20352, width: 21.23789, height: 5.66418 } },
-  { asset: "protect-monochrome", alt: "", frame: { left: 33.3549, top: 83.51487, width: 14.72961, height: 10.22663 } },
-  { asset: "arfe-monochrome", alt: "", frame: { left: 51.62056, top: 83.41277, width: 13.22041, height: 10.45493 } },
-  { asset: "seagull-geometric-white", alt: "", frame: { left: 80.9909, top: 83.41278, width: 10.42791, height: 10.45469 } },
-  { asset: "seagull-handwritten-white", alt: "", frame: { left: 68.37719, top: 83.41278, width: 9.00484, height: 10.45492 } },
-] as const satisfies readonly PlacedLogobookImage[];
+  { asset: "salamander-monochrome", alt: "" },
+  { asset: "frog-monochrome", alt: "" },
+  { asset: "chameleon-monochrome", alt: "" },
+  { asset: "stag-beetle-white", alt: "" },
+  { asset: "dragonfly-white", alt: "" },
+  { asset: "ant-white", alt: "" },
+  { asset: "protect-monochrome", alt: "" },
+  { asset: "arfe-monochrome", alt: "" },
+  { asset: "seagull-geometric-white", alt: "" },
+  { asset: "seagull-handwritten-white", alt: "" },
+] as const satisfies readonly Pick<PlacedLogobookImage, 'asset' | 'alt'>[];

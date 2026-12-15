@@ -32,7 +32,7 @@ for (const width of [390, 1440]) {
         await expect(contacts).toHaveCount(1);
         await expect(contacts.getByRole('heading', { name: 'Контакты' })).toHaveCSS('padding', '0px');
         await expect(contacts.getByRole('link')).toHaveCount(3);
-        expect(await contacts.evaluate(el => el.previousElementSibling?.className)).toBe('project-navigation');
+        expect(await contacts.evaluate(el => el.previousElementSibling?.tagName)).toBe('MAIN');
         await expect(contacts).toHaveCSS('color', 'rgb(255, 255, 255)');
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);

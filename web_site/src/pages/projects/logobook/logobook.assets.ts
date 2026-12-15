@@ -40,12 +40,6 @@ import seagullHandwrittenWhite from '../../../assets/images/projects/logobook/se
 import seagullGeometricConstruction from '../../../assets/images/projects/logobook/seagull-geometric-construction.png';
 import seagullGeometricMockup from '../../../assets/images/projects/logobook/seagull-geometric-mockup.webp';
 import seagullGeometricWhite from '../../../assets/images/projects/logobook/seagull-geometric-white.png';
-import antBlack from '../../../assets/images/projects/logobook/ant-black.png';
-import compositionTexture from '../../../assets/images/projects/logobook/composition-texture.png';
-import dragonflyBlack from '../../../assets/images/projects/logobook/dragonfly-black.png';
-import seagullGeometricBlack from '../../../assets/images/projects/logobook/seagull-geometric-black.png';
-import seagullHandwrittenBlack from '../../../assets/images/projects/logobook/seagull-handwritten-black.png';
-import stagBeetleBlack from '../../../assets/images/projects/logobook/stag-beetle-black.png';
 import arfeMonochrome from '../../../assets/images/projects/logobook/arfe-monochrome.png';
 import chameleonMonochrome from '../../../assets/images/projects/logobook/chameleon-monochrome.png';
 import closingTexture from '../../../assets/images/projects/logobook/closing-texture.png';
@@ -102,12 +96,6 @@ export const LOGOBOOK_ASSETS = {
   'seagull-geometric-construction': { src: seagullGeometricConstruction, width: 766, height: 781 },
   'seagull-geometric-mockup': { src: seagullGeometricMockup, width: 1165, height: 1448 },
   'seagull-geometric-white': { src: seagullGeometricWhite, width: 1046, height: 1488 },
-  'ant-black': { src: antBlack, width: 1094, height: 413 },
-  'composition-texture': { src: compositionTexture, width: 842, height: 595 },
-  'dragonfly-black': { src: dragonflyBlack, width: 1084, height: 1323 },
-  'seagull-geometric-black': { src: seagullGeometricBlack, width: 1046, height: 1488 },
-  'seagull-handwritten-black': { src: seagullHandwrittenBlack, width: 831, height: 1369 },
-  'stag-beetle-black': { src: stagBeetleBlack, width: 751, height: 833 },
   'arfe-monochrome': { src: arfeMonochrome, width: 1327, height: 1489 },
   'chameleon-monochrome': { src: chameleonMonochrome, width: 926, height: 1094 },
   'closing-texture': { src: closingTexture, width: 595, height: 842 },
