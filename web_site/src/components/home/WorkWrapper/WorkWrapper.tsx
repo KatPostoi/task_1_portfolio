@@ -1,6 +1,7 @@
 import { HOME_SECTION_IDS } from '../../../data/navigation';
 import type { CSSProperties } from 'react';
 import { PROJECTS } from '../../../data/projects';
+import { withBasePath } from '../../../utils/app-paths';
 import backgroundImage from '../../../assets/images/background_3.png';
 import { ScrollDrivenHorizontalSection } from '../../shared/ScrollDrivenHorizontalSection';
 import { WORK_TIMELINE_EVENTS, WORK_TIMELINE_YEARS } from './work-timeline.data';
@@ -80,7 +81,7 @@ export const WorkWrapper = () => {
               <span className="work-wrapper__event-stem" aria-hidden="true" />
               <a
                 className="work-wrapper__event-card work-wrapper__event-link"
-                href={project.path}
+                href={withBasePath(project.path)}
                 aria-label={String(project.year) + ': ' + project.title}
               >
                 <p className="work-wrapper__event-description text-block__m">{project.title}</p>

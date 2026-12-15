@@ -79,7 +79,27 @@ npm run preview
 
 Внешние порты compose можно переопределить переменными WEBSITE_DEV_PORT и WEBSITE_PROD_PORT. Healthcheck разработки принимает только успешные ответы 2xx.
 
-Nginx возвращает index.html для клиентских маршрутов. Неизвестный адрес отображает NotFoundPage, но HTTP-статус при таком SPA fallback остаётся 200. Серверный HTTP 404, prerender и превью социальных сетей требуют отдельного решения при публикации.
+Nginx возвращает index.html для клиентских маршрутов. Неизвестный адрес отображает NotFoundPage, но HTTP-статус при таком SPA fallback остаётся 200. Для этой Nginx-конфигурации серверный HTTP 404, prerender и превью социальных сетей требуют отдельного решения. GitHub Pages публикуется отдельным workflow, описанным ниже.
+
+## GitHub Pages
+
+Адрес: https://katpostoi.github.io/task_1_portfolio/.
+
+[Workflow](../.github/workflows/deploy-pages.yml) запускается при push в main или вручную в Actions → Deploy portfolio to GitHub Pages → Run workflow. Source в Settings → Pages должен быть GitHub Actions. Сборка выполняет npm ci, lint и build с Node 22, затем публикует только web_site/dist. dist остаётся в .gitignore; выбирать эту папку в Deploy from a branch не нужно и нельзя — этот режим допускает только корень или /docs.
+
+Путь размещения берётся из actions/configure-pages и передаётся Vite через --base. Встроенный import.meta.env.BASE_URL учитывается общими функциями src/utils/app-paths.ts при создании ссылок и определении текущего маршрута. Локальная разработка и обычный Docker build сохраняют базу /.
+
+build/static-pages.ts добавляет в dist HTML-входы для пяти проектов и /home из каталога PROJECTS, а также 404.html для NotFoundPage. Все входы используют один JS/CSS bundle. Поэтому прямые ссылки и обновление страницы работают на статическом Pages без SPA rewrite; неизвестные адреса возвращают HTTP 404. Статический сервер может добавлять завершающий слеш к адресу проекта.
+
+Проверка размещения под именем репозитория:
+
+~~~bash
+npm run test:pages
+~~~
+
+Сценарий собирает с --base /task_1_portfolio/ и проверяет сайт через отдельный HTTP-сервер на 4175 с реальными файлами, directory redirects и 404, без SPA fallback. Проверяются все проекты, reload, query/hash, таймлайн, меню, изображения, мобильная/десктопная ширина и неизвестный URL. Для обычной корневой сборки остаётся npm run test:e2e; каждый сценарий сначала пересобирает dist для своей базы.
+
+Для добавления нового кейса по-прежнему нужны metadata в PROJECTS и компонент/маршрут в App; статический HTML появится автоматически при сборке.
 
 ## Организация исходников
 
@@ -87,6 +107,7 @@ Nginx возвращает index.html для клиентских маршрут
 src/
   App.tsx
   main.tsx
+  utils/app-paths.ts
   data/
     projects.ts
     navigation.ts
@@ -128,7 +149,7 @@ tokens.css хранит палитру, типографические разм�
 | Гайдлайн | /projects/guideline |
 | ЛОГОПЕДиЯ | /projects/logopediya |
 
-App.tsx явно сопоставляет пути компонентам. Сохраняются /, алиас /home и завершающие слеши. Обычные ссылки выполняют полную навигацию; собственного перехвата history API нет. Каждая активная страница задаёт один title и description средствами React.
+App.tsx явно сопоставляет пути компонентам. Сохраняются /, алиас /home и завершающие слеши. Обычные ссылки выполняют полную навигацию с учётом базы размещения; собственного перехвата history API нет. Каждая активная страница задаёт один title и description средствами React.
 
 Временными остаются годы BRRRO, Логобука и Гайдлайна; их признак isDateApproximate хранится в каталоге. Годы остальных проектов сохранены из исходной версии.
 

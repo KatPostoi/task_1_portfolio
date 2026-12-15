@@ -2,6 +2,12 @@
 
 Сайт на React, TypeScript и Vite: главная страница с интерактивным таймлайном и пять отдельных страниц проектов. «Логобук» и «Гайдлайн» наполнены материалами авторских PDF; остальные три кейса подготовлены для дальнейшей вёрстки.
 
+## Сайт
+
+https://katpostoi.github.io/task_1_portfolio/
+
+Публикация через GitHub Actions при push в main. Сборка dist создаётся в workflow и не коммитится. Настройки Pages: Source → GitHub Actions. Подробности и локальная проверка размещения — в [web_site/README.md](web_site/README.md#github-pages).
+
 ## Запуск разработки
 
 Основной способ — Docker:

@@ -7,9 +7,10 @@ import { BrrroPage } from './pages/projects/BrrroPage';
 import { LogobookPage } from './pages/projects/LogobookPage';
 import { LogopediyaPage } from './pages/projects/LogopediyaPage';
 import { NebonsPage } from './pages/projects/NebonsPage';
+import { getRoutePath } from './utils/app-paths';
 
 const RouteContent = () => {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const path = getRoutePath(window.location.pathname);
   switch (path) {
     case '/':
     case '/home': {
